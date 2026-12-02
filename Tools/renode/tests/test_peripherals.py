@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # AP_FLAKE8_CLEAN
 
 """Exercise reset and flash behavior in Renode without vehicle firmware."""
@@ -89,7 +90,7 @@ cpu VectorTableOffset
     ('stm32f105_base.repl', 0x08020800, 2048),
 ])
 def test_f1_flash_page_geometry(renode, platform_name, address, page_size):
-    includes = (HERE / 'scripts/ardupilot_f103.resc').read_text().split('mach create')[0]
+    includes = (HERE / 'scripts/abyssal_f103.resc').read_text().split('mach create')[0]
     output = renode('''
 $repo=@%s
 include $repo/Tools/renode/peripherals/common/AP_SigrokInterface.cs

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -375,7 +376,7 @@ private:
                              uint32_t &log_bit) override;
 
     // system.cpp
-    void init_ardupilot() override;
+    void init_abyssal() override;
     void startup_ground(void);
     void update_ahrs_flyforward();
     bool gcs_mode_enabled(const Mode::Number mode_num) const;

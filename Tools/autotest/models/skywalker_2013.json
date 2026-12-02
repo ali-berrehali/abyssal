@@ -1,5 +1,5 @@
-# This is an example plane coeffient file used in Ardupilot SITL.
-# This allows ArduPilot developers to change SITL plane aerodynamic properties
+# This is an example plane coeffient file used in Abyssal SITL.
+# This allows Abyssal developers to change SITL plane aerodynamic properties
 # without having to change the hard-coded source code values directly.
 
 # These coefficients are from last_letter skywalker_2013/aerodynamics.yaml.

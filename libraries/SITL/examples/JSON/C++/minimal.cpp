@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -14,7 +15,7 @@
  *
  */
 
-// This is very minimal example of using libAP_JSON to send simulator data to ArduPilot SITL
+// This is very minimal example of using libAP_JSON to send simulator data to Abyssal SITL
 
 #include <time.h>
 #include <chrono>
@@ -31,7 +32,7 @@ uint64_t micros() {
 }
 
 int main() {
-    // init the ArduPilot connection
+    // init the Abyssal connection
     libAP_JSON ap;
     if (ap.InitSockets("127.0.0.1", 9002))
     {

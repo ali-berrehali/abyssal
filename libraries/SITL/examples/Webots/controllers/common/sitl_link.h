@@ -1,5 +1,6 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  Connection to ArduPilot's SIM_Webots backend, shared by the Webots
+  Connection to Abyssal's SIM_Webots backend, shared by the Webots
   controllers.
 
   The controller listens on a TCP port; SITL connects to it.  Each simulation
@@ -12,8 +13,8 @@
   Webots.
 */
 
-#ifndef ARDUPILOT_SITL_LINK_H
-#define ARDUPILOT_SITL_LINK_H
+#ifndef ABYSSAL_SITL_LINK_H
+#define ABYSSAL_SITL_LINK_H
 
 /* Webots' own bool (a char in C), so these prototypes match the controllers,
    which include the Webots headers first */
@@ -49,4 +50,4 @@ void sitl_link_close(void);
 void vehicle_pose_save(void);
 void vehicle_pose_restore(void);
 
-#endif  /* ARDUPILOT_SITL_LINK_H */
+#endif  /* ABYSSAL_SITL_LINK_H */

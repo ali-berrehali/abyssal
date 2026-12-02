@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -215,7 +216,7 @@ static void _sta_event_handler(void* arg, esp_event_base_t event_base,
 void WiFiUdpDriver::initialize_wifi()
 {
 #ifndef WIFI_PWD
-    #define WIFI_PWD "ardupilot1"
+    #define WIFI_PWD "abyssal1"
 #endif
     //Initialize NVS
     esp_err_t ret = nvs_flash_init();
@@ -236,7 +237,7 @@ void WiFiUdpDriver::initialize_wifi()
 */
 #if !WIFI_STATION
 #ifndef WIFI_SSID
-    #define WIFI_SSID "ardupilot"
+    #define WIFI_SSID "abyssal"
 #endif
 #ifndef WIFI_CHANNEL
 	#define WIFI_CHANNEL 1
@@ -270,10 +271,10 @@ void WiFiUdpDriver::initialize_wifi()
 */
 #else
 #ifndef WIFI_SSID_STATION
-    #define WIFI_SSID_STATION "ardupilot"
+    #define WIFI_SSID_STATION "abyssal"
 #endif
 #ifndef WIFI_HOSTNAME
-    #define WIFI_HOSTNAME "ArduPilotESP32"
+    #define WIFI_HOSTNAME "AbyssalESP32"
 #endif
     s_wifi_event_group = xEventGroupCreate();
     esp_netif_t *netif = esp_netif_create_default_wifi_sta();

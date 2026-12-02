@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # flake8: noqa
 
 import json
@@ -5,7 +6,7 @@ import copy
 from emit import Emit
 
 
-# Emit ArduPilot documentation in JSON format
+# Emit Abyssal documentation in JSON format
 class JSONEmit(Emit):
     def output_fname(self):
         return 'apm.pdef.json'

@@ -1,7 +1,8 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
  support takeoff and landing on moving platforms for VTOL planes
 
- See this post for details: https://discuss.ardupilot.org/t/ship-landing-support
+ See this post for details: https://discuss.abyssal.org/t/ship-landing-support
 --]]
 
 ---@diagnostic disable: param-type-mismatch

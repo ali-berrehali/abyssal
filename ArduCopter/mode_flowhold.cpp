@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Copter.h"
 #include <utility>
 
@@ -213,7 +214,7 @@ void ModeFlowHold::flowhold_flow_to_angle(Vector2f &bf_angles_rad, bool stick_in
 #if HAL_LOGGING_ENABLED
 // @LoggerMessage: FHLD
 // @Description: FlowHold mode messages
-// @URL: https://ardupilot.org/copter/docs/flowhold-mode.html
+// @URL: https://abyssal.org/copter/docs/flowhold-mode.html
 // @Field: TimeUS: Time since system startup
 // @Field: SFx: Filtered flow rate, X-Axis
 // @Field: SFy: Filtered flow rate, Y-Axis

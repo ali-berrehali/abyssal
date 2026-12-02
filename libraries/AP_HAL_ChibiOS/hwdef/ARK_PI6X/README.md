@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ARK Pi6X Flight Controller
 
 [ARK Electronics](https://arkelectron.com/product/ark-pi6x/)
@@ -144,12 +145,12 @@ Ports marked _Internal_ are connected directly to the Raspberry Pi.
 
 ## RC Input
 
-RC input is configured on the RX6 (UART6_RX) pin. It supports all RC protocols except PPM. See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details for a specific RC system. [SERIAL5_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial5-protocol-serial5-protocol-selection) is set to “23”, by default, to enable this.
+RC input is configured on the RX6 (UART6_RX) pin. It supports all RC protocols except PPM. See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details for a specific RC system. [SERIAL5_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial5-protocol-serial5-protocol-selection) is set to “23”, by default, to enable this.
 
 - SBUS/DSM/SRXL connects to the RX6 pin.
-- FPort requires connection to TX6 and [SERIAL5_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial5-options-serial5-options) be set to “7”.
+- FPort requires connection to TX6 and [SERIAL5_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial5-options-serial5-options) be set to “7”.
 - CRSF also requires a TX6 connection, in addition to RX6, and automatically provides telemetry.
-- SRXL2 requires a connection to TX6 and automatically provides telemetry. Set [SERIAL5_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial5-options-serial5-options) to “4”.
+- SRXL2 requires a connection to TX6 and automatically provides telemetry. Set [SERIAL5_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial5-options-serial5-options) to “4”.
 
 ## Battery Monitoring
 
@@ -173,4 +174,4 @@ All outputs are capable of PWM and DShot. Motors 1-4 are configured as Bidirecti
 
 ## Loading Firmware
 
-Firmware can be loaded directly with SWD using the 10pin DEBUG port. Alternatively you can update the firmware over the USB interface which is connected directly to the Raspberry Pi. You can use the [uploader.py](https://github.com/ArduPilot/ardupilot/blob/master/Tools/scripts/uploader.py) flashing script from the Pi, or use the [software tools providied by ARK](https://github.com/ARK-Electronics/ARK-OS).
+Firmware can be loaded directly with SWD using the 10pin DEBUG port. Alternatively you can update the firmware over the USB interface which is connected directly to the Raspberry Pi. You can use the [uploader.py](https://github.com/Abyssal/abyssal/blob/master/Tools/scripts/uploader.py) flashing script from the Pi, or use the [software tools providied by ARK](https://github.com/ARK-Electronics/ARK-OS).

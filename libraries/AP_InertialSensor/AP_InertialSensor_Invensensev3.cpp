@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -842,7 +843,7 @@ uint16_t AP_InertialSensor_Invensensev3::calculate_fast_sampling_backend_rate(ui
 
   The AAF for gyros needs to be high enough to avoid group delay and low enough to have
   (ideally) 40dB at the nyquist frequency so that noise above this is not folded into the
-  range seen by ArduPilot. A reasonable approximation for the former is 1Khz and for the latter
+  range seen by Abyssal. A reasonable approximation for the former is 1Khz and for the latter
   1/4 of the sample frequency, so for 1/4 sample frequency > 1Khz we pick 1Khz and for 1/4 sample
   frequency < 1Khz we use 1/4 sample frequency.
 

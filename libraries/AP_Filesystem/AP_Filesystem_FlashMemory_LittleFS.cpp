@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -13,7 +14,7 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  ArduPilot filesystem interface for systems using the LittleFS filesystem in
+  Abyssal filesystem interface for systems using the LittleFS filesystem in
   flash memory
 
   Original littlefs integration by Tamas Nepusz <ntamas@gmail.com>
@@ -325,7 +326,7 @@ void *AP_Filesystem_FlashMemory_LittleFS::opendir(const char *pathdir)
     // LittleFS has issues with opendir where filesystem operations that trigger
     // writes while a directory is open can break the iteration and cause
     // LittleFS to report filesystem corruption. We hope readdir loops don't do
-    // writes (none do in ArduPilot at the time of writing), but also take the
+    // writes (none do in Abyssal at the time of writing), but also take the
     // lock again so other threads can't write until the corresponding release
     // in closedir. This is safe here since the lock is recursive; recursion
     // also lets the thread with the directory open do reads. Hopefully this

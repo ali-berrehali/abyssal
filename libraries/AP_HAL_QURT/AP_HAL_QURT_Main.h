@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,5 +15,5 @@
  */
 #pragma once
 
-#define AP_MAIN qurt_ardupilot_main
+#define AP_MAIN qurt_abyssal_main
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
 Script to build the current checkout for a set of boards - potentially
@@ -8,9 +9,9 @@ done.  A summary of failed builds is printed at exit.
 AP_FLAKE8_CLEAN
 
 How to use?
-Starting in the ardupilot directory.
-~/ardupilot $ python Tools/scripts/build_boards.py --board=MatekF405-Wing --vehicle=plane
-~/ardupilot $ python Tools/scripts/build_boards.py --all-boards --all-vehicles --parallel-copies=4
+Starting in the abyssal directory.
+~/abyssal $ python Tools/scripts/build_boards.py --board=MatekF405-Wing --vehicle=plane
+~/abyssal $ python Tools/scripts/build_boards.py --all-boards --all-vehicles --parallel-copies=4
 '''
 
 import argparse
@@ -186,7 +187,7 @@ class BuildBoards(BuildScriptBase):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='build ArduPilot for a set of boards')
+    parser = argparse.ArgumentParser(description='build Abyssal for a set of boards')
     parser.add_argument("--board",
                         action='append',
                         default=[],

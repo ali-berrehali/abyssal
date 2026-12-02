@@ -1,5 +1,5 @@
 //
-// Independent watchdog model. ArduPilot arms the IWDG by default, which
+// Independent watchdog model. Abyssal arms the IWDG by default, which
 // interferes with debugging when Renode advances peripheral time while the
 // CPU is paused. Reset enforcement therefore remains opt-in. Flash crashdump
 // tests enable it because the legacy flash backend relies on the watchdog to

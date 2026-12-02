@@ -1,7 +1,8 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Onboard FMU on Airvolute DCS2.Pilot board
 
 DroneCore 2.0 is a modular AI-driven open architecture autopilot designed for complex use cases that combines high computational processing power, redundant connectivity, small size, and low weight.The autopilot represents a one-stop-solution for developers integrating the functionality of carrier board, companion computer, and power distribution board into a single compact form factor.
-This system usually uses a "CUBE" autopilot as its primary FMU, but can use an onboard STM32H743 as the FMU. This board definition and firmware on [the ArduPilot firmware server](https://firmware.ardupilot.org) is for this secondary FMU
+This system usually uses a "CUBE" autopilot as its primary FMU, but can use an onboard STM32H743 as the FMU. This board definition and firmware on [the Abyssal firmware server](https://firmware.abyssal.org) is for this secondary FMU
 For more information on DCS2.Pilot board see:
 [Airvolute documentation](https://docs.airvolute.com/dronecore-autopilot/dcs2)
 
@@ -25,13 +26,13 @@ info@airvolute.com
 
 ## DCS2.Pilot peripherals diagram
 
-![DC2 Pilot peripherals](https://github.com/vrsanskytom/ardupilot/blob/hwdef_for_airvolute_dcs2/libraries/AP_HAL_ChibiOS/hwdef/Airvolute-DCS2/DC2.Pilot%20peripherals.png)
+![DC2 Pilot peripherals](https://github.com/vrsanskytom/abyssal/blob/hwdef_for_airvolute_dcs2/libraries/AP_HAL_ChibiOS/hwdef/Airvolute-DCS2/DC2.Pilot%20peripherals.png)
 
 ## DCS2.Pilot onboard FMU related connectors pinout
 
 ### Top side
 
-![DCS2 Pilot Top Side](https://github.com/vrsanskytom/ardupilot/blob/hwdef_for_airvolute_dcs2/libraries/AP_HAL_ChibiOS/hwdef/Airvolute-DCS2/DCS2.Pilot_TopSide.png)
+![DCS2 Pilot Top Side](https://github.com/vrsanskytom/abyssal/blob/hwdef_for_airvolute_dcs2/libraries/AP_HAL_ChibiOS/hwdef/Airvolute-DCS2/DCS2.Pilot_TopSide.png)
 
 #### PPM connector (RC input)
 
@@ -50,7 +51,7 @@ RC input is configured on the PPM_SBUS_PROT pin as part of the PPM connector. Pi
 
 ### Bottom side
 
-![DCS2 Pilot Bottom Side](https://github.com/vrsanskytom/ardupilot/blob/hwdef_for_airvolute_dcs2/libraries/AP_HAL_ChibiOS/hwdef/Airvolute-DCS2/DCS2.Pilot_BottomSide.png)
+![DCS2 Pilot Bottom Side](https://github.com/vrsanskytom/abyssal/blob/hwdef_for_airvolute_dcs2/libraries/AP_HAL_ChibiOS/hwdef/Airvolute-DCS2/DCS2.Pilot_BottomSide.png)
 
 #### FMU SEC. connector
 

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AP_Scripting
 
 ## Enabling Scripting Support in Builds
@@ -25,7 +26,7 @@ Once you have a vehicle flashed with scripting you need to set the `SCR_ENABLE` 
 ## Adding Scripts
 
 The vehicle will automatically look for and launch any scripts that are contained in the `scripts` folder when it starts.
-On real hardware this should be inside of the `APM` folder of the SD card. In SITL this should be in the working directory (typically the main `ardupilot` directory).
+On real hardware this should be inside of the `APM` folder of the SD card. In SITL this should be in the working directory (typically the main `abyssal` directory).
 
 An example script is given below:
 
@@ -49,11 +50,11 @@ return update, 1000   -- request "update" to be the first time 1000 milliseconds
 
 ## Examples
 
-See the [code examples folder](https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/examples)
+See the [code examples folder](https://github.com/Abyssal/abyssal/tree/master/libraries/AP_Scripting/examples)
 
-## MAVLink module upgrade for ArduPilot 4.8
+## MAVLink module upgrade for Abyssal 4.8
 
-When upgrading to ArduPilot 4.8, replace `APM/scripts/modules/MAVLink` on the SD card
+When upgrading to Abyssal 4.8, replace `APM/scripts/modules/MAVLink` on the SD card
 with the firmware's matching `libraries/AP_Scripting/modules/MAVLink` directory.
 The internal message layout changed to support 32-bit system IDs. Older installed
 copies of `mavlink_msgs.lua` cannot decode this layout, even with system IDs below 256.

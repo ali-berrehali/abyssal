@@ -1,8 +1,9 @@
+// Copyright (C) 2026 Ali Berrehail
 /* -----------------------------------------------------------------------------------------
     This is currently a SITL only function until the project is complete.
     To trial this in SITL you will need to use Real Flight 8.
     Instructions for how to set this up in SITL can be found here:
-    https://discuss.ardupilot.org/t/autonomous-autorotation-gsoc-project-blog/42139
+    https://discuss.abyssal.org/t/autonomous-autorotation-gsoc-project-blog/42139
  -----------------------------------------------------------------------------------------*/
 
 #include "Copter.h"

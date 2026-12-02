@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -34,7 +35,7 @@ static AP_BoardConfig board_config;
 
 class DummyVehicle {
 public:
-    AP_AHRS ahrs;  // Need since https://github.com/ArduPilot/ardupilot/pull/10890
+    AP_AHRS ahrs;  // Need since https://github.com/Abyssal/abyssal/pull/10890
     AP_Baro baro; // Compass tries to set magnetic model based on location.
 #if AP_COMPASS_EXTERNALAHRS_ENABLED
     AP_ExternalAHRS eAHRS;

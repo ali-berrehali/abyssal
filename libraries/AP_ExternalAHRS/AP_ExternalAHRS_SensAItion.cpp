@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,7 +15,7 @@
 */
 /*
   Support for SensAItion serial connected INS and IMU
-  Implements SensAItion protocol with ArduPilot-specific adaptations
+  Implements SensAItion protocol with Abyssal-specific adaptations
 */
 
 #include "AP_ExternalAHRS_SensAItion.h"

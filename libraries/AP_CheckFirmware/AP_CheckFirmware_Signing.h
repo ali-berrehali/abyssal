@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include <stdint.h>
@@ -142,7 +143,7 @@ static inline void ap_extf_signature_check_init(crypto_check_ctx_abstract *ctx,
                                                 uint32_t len1, uint32_t len2,
                                                 uint32_t extf_length)
 {
-    static const uint8_t signature_domain[] = "ArduPilotFwSig2";
+    static const uint8_t signature_domain[] = "AbyssalFwSig2";
     const uint32_t image_lengths[] { len1, len2, extf_length };
     crypto_check_init(ctx, signature, public_key);
     crypto_check_update(ctx, signature_domain, sizeof(signature_domain)-1);

@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- switches between AHRS/EKF sources based on the pilot's source selection switch or using an automatic source selection algorithm
 -- this script is intended to help vehicles move between GPS and Non-GPS environments
 --
@@ -130,7 +131,7 @@ function update()
     sw_source_pos_prev = sw_source_pos           -- record new switch position so we can detect changes
     auto_switch = false                          -- disable auto switching of source
     if source_prev ~= sw_source_pos then         -- check if switch position does not match source (there is a one-to-one mapping of switch to source)
-      source_prev = sw_source_pos                -- record what source should now be (changed by ArduPilot vehicle code)
+      source_prev = sw_source_pos                -- record what source should now be (changed by Abyssal vehicle code)
       gcs:send_text(0, "Pilot switched to Source " .. string.format("%d", source_prev+1))
     else
       gcs:send_text(0, "Pilot switched but already Source " .. string.format("%d", source_prev+1))

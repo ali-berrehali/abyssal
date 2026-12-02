@@ -1,6 +1,7 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[----------------------------------------------------------------------------
 
-advance-wp ArduPilot Lua script
+advance-wp Abyssal Lua script
 
 Set WAYPT_ADVANCE to an aux function number (e.g. 300).
 Set RCx_OPTION to the chosen aux function number (preferably on a momentary switch).

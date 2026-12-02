@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
    a dynamic motor mixer for an X8 coax multicopter with co-rotating
    motors on each of the arms
@@ -11,7 +12,7 @@ local PARAM_TABLE_PREFIX = "MOT_X8C_"
 -- add a parameter and bind it to a variable
 local function bind_add_param(name, idx, default_value)
     assert(param:add_param(PARAM_TABLE_KEY, idx, name, default_value), string.format('could not add param %s', name))
-    -- use the old style of param constructor to be compatible with very old ArduPilot versions (tested on 4.2.x)
+    -- use the old style of param constructor to be compatible with very old Abyssal versions (tested on 4.2.x)
     local p = Parameter()
     p:init(PARAM_TABLE_PREFIX .. name)
     return p;

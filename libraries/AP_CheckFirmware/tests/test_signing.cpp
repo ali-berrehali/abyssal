@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <AP_gtest.h>
 
 #include "../AP_CheckFirmware_Signing.h"
@@ -132,7 +133,7 @@ TEST(AP_CheckFirmware, ExternalSignatureBindsImageBoundaries)
     const std::array<uint8_t, 5> flash2 { 5, 6, 7, 8, 9 };
     const std::array<uint8_t, 3> extf { 10, 11, 12 };
     const uint32_t lengths[] { flash1.size(), flash2.size(), extf.size() };
-    static const uint8_t domain[] = "ArduPilotFwSig2";
+    static const uint8_t domain[] = "AbyssalFwSig2";
     std::array<uint8_t, sizeof(domain)-1+sizeof(lengths)+flash1.size()+flash2.size()+extf.size()> transcript {};
     uint8_t *out = transcript.data();
     memcpy(out, domain, sizeof(domain)-1);

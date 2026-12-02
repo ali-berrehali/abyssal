@@ -1,5 +1,6 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- test get_target_location functions for copter
--- https://discuss.ardupilot.org/t/vehicle-get-target-location-in-lua-copter/108901
+-- https://discuss.abyssal.org/t/vehicle-get-target-location-in-lua-copter/108901
 
 function update()
     local next_WP = vehicle:get_target_location()

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -12,7 +13,7 @@
  */
 
 /*
- * ArduPilot device driver for Inno-Maker LD06 LiDAR
+ * Abyssal device driver for Inno-Maker LD06 LiDAR
  *
  * ALL INFORMATION REGARDING PROTOCOL WAS DERIVED FROM LD06 DATASHEET:
  *

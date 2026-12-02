@@ -35,7 +35,7 @@ namespace Antmicro.Renode.Peripherals.MTD
 
         public override void WriteDoubleWord(long offset, uint value)
         {
-            // ArduPilot clears all status bits with ~0. Pass only implemented
+            // Abyssal clears all status bits with ~0. Pass only implemented
             // clear fields to the stock model to avoid a warning per flash line.
             if(offset == ClearControlBank1 || offset == ClearControlBank2)
             {

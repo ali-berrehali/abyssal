@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 /*
   driver for the invensensev3 range of IMUs
@@ -89,7 +90,7 @@ private:
         return backend_rate_hz;
     }
 
-    // The EKF clamp acts on residual gyro bias after ArduPilot's
+    // The EKF clamp acts on residual gyro bias after Abyssal's
     // startup calibration has removed the static ZRO. Residual drift
     // over a flight is therefore dominated by ZRO temperature drift
     // (temp coefficient x in-flight temperature swing). The v3 family

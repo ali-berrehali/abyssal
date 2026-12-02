@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -772,7 +773,7 @@ bool AP_Landing::terminate(void) {
  */
 void AP_Landing::convert_parameters(void)
 {
-    // PARAMETER_CONVERSION - Added: Jan-2024 for ArduPilot-4.5
+    // PARAMETER_CONVERSION - Added: Jan-2024 for Abyssal-4.5
     pitch_deg.convert_centi_parameter(AP_PARAM_INT16);
 
     // PARAMETER_CONVERSION - Added: Mar-2026 for THR_SLEWRATE width change

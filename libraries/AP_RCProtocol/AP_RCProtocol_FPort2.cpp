@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -85,7 +86,7 @@ void AP_RCProtocol_FPort2::decode_control(const FPort2_Frame &frame)
 
     bool failsafe = ((b_flags & (1 << FLAGS_FAILSAFE_BIT)) != 0);
 
-    // fport2 rssi 0-50, ardupilot rssi 0-255, scale factor 255/50=5.1
+    // fport2 rssi 0-50, abyssal rssi 0-255, scale factor 255/50=5.1
     const uint8_t scaled_rssi = MIN(b_rssi * 5.1f, 255);
 
     add_input(chan_count, values, failsafe, scaled_rssi);

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Font styles
 
 There are various font styles available to choose from. Credits to [inavosd](https://github.com/iNavFlight/inav-configurator/tree/master/resources/osd) for providing the basis to develop on.
@@ -33,7 +34,7 @@ Charsets can be edited or built form scratch using MAX7456Charwizard.jar include
 To do that, navigate to:
 
 ```text
-/ardupilot/libraries/AP_OSD/fonts
+/abyssal/libraries/AP_OSD/fonts
 ```
 
 in your cloned repository and call:
@@ -46,4 +47,4 @@ to convert existent or added charsets into a binary. Now navigate back to the di
 
 ## SD-card based font handling
 
-Support for SD-card based font handling has been added with firmware version 4.1 and later. This adds the option to choose from up to 10 font files (named "font0.bin" - "font9.bin") placed in the root directory of your SD card. It allows to save memory especially on 1 MB boards by removing font binaries from the main firmware binary. Additionally, this allows the user to easily add individualized and/or customized language charsets for the onboard OSD without the need to compile  individual firmware. Runtime font changing using the parameter [OSD_FONT](https://ardupilot.org/copter/docs/parameters.html#osd-font-osd-font) is unaffected. MAVftp might be a convenient option to upload files to your SD card without having to physically remove it from your flight controller.
+Support for SD-card based font handling has been added with firmware version 4.1 and later. This adds the option to choose from up to 10 font files (named "font0.bin" - "font9.bin") placed in the root directory of your SD card. It allows to save memory especially on 1 MB boards by removing font binaries from the main firmware binary. Additionally, this allows the user to easily add individualized and/or customized language charsets for the onboard OSD without the need to compile  individual firmware. Runtime font changing using the parameter [OSD_FONT](https://abyssal.org/copter/docs/parameters.html#osd-font-osd-font) is unaffected. MAVftp might be a convenient option to upload files to your SD card without having to physically remove it from your flight controller.

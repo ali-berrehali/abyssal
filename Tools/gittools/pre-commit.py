@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
 A script suitable for use as a git pre-commit hook to ensure your
 files are flake8-compliant before committing them.
 
-Use this by copying it to a file called $ARDUPILOT_ROOT/.git/hooks/pre-commit
+Use this by copying it to a file called $ABYSSAL_ROOT/.git/hooks/pre-commit
 
  AP_FLAKE8_CLEAN
 '''

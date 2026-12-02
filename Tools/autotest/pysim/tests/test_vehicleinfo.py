@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 """Checks for vehicleinfo.json and vehicleinfo.py.
 
 sim_vehicle.py and autotest read vehicleinfo.json through vehicleinfo.py,
@@ -8,7 +9,7 @@ vehicleinfo_schema.md documents, that the files it names exist and, for
 SITL's defaults, are embedded in ROMFS, and that VehicleInfo looks frames
 up as expected.
 
-Run from the ArduPilot root:
+Run from the Abyssal root:
     python3 -m pytest Tools/autotest/pysim/tests/test_vehicleinfo.py
 
 AP_FLAKE8_CLEAN
@@ -33,7 +34,7 @@ SCHEMA = os.path.join(PYSIM, 'vehicleinfo_schema.md')
 SCRIPTING_EXAMPLES = os.path.join(ROOT, 'libraries', 'AP_Scripting', 'examples')
 
 # the files SITL embeds in ROMFS from these Tools/autotest directories, see
-# SITLBoard.configure_env() in Tools/ardupilotwaf/boards.py
+# SITLBoard.configure_env() in Tools/abyssalwaf/boards.py
 SITL_ROMFS_PATTERNS = {
     'default_params': ['*.parm'],
     'models': ['*.json', '*.parm', 'mt11_*.h264'],

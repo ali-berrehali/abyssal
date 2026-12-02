@@ -6,7 +6,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/objects/floors/protos/Floor.proto"
 
 WorldInfo {
-  title "Crazyflie Ardupilot"
+  title "Crazyflie Abyssal"
   basicTimeStep 2
   FPS 30
 }
@@ -28,7 +28,7 @@ Crazyflie {
   translation -1.2560172892842563e-17 0.2 0.014998773749999996
   rotation 0.0006423841504381482 0.0009061380955760532 -0.9999993831279872 3.0862235845634213e-16
   name "Crazyflie 0"
-  controller "ardupilot_vehicle_controller"
+  controller "abyssal_vehicle_controller"
   controllerArgs [
     "--reversed-motors"
     "1, 2"
@@ -54,7 +54,7 @@ Crazyflie {
   translation -3.7742147020501796e-18 -1.921003416687696e-17 0.014998773749999996
   rotation -0.0017125758688741218 0.0002306643848911165 -0.9999985069378028 3.183501628356045e-16
   name "Crazyflie 1"
-  controller "ardupilot_vehicle_controller"
+  controller "abyssal_vehicle_controller"
   controllerArgs [
     "--reversed-motors"
     "1, 2"

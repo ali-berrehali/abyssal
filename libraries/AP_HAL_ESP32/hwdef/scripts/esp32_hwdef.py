@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 '''
 setup board.h for ESP32
 
@@ -147,12 +148,12 @@ class ESP32HWDef(hwdef.HWDef):
     class ADCPin():
         pin : int
         gain : float
-        ardupilotpin : int
+        abyssalpin : int
 
     # ESP32_ADC support:
     def process_line_esp32_adc(self, line, depth, a):
-        (pin, gain, ardupilotpin) = a[1:]
-        self.esp32_adcs.append(self.ADCPin(pin, gain, ardupilotpin))
+        (pin, gain, abyssalpin) = a[1:]
+        self.esp32_adcs.append(self.ADCPin(pin, gain, abyssalpin))
 
     def write_SPI_device_table(self, f):
         '''write SPI device table'''
@@ -223,7 +224,7 @@ class ESP32HWDef(hwdef.HWDef):
 
         outlist = []
         for e in self.esp32_adcs:
-            outlist.append(f"{{ .channel={e.pin}, .scaling={e.gain}, .ardupin={e.ardupilotpin} }}")
+            outlist.append(f"{{ .channel={e.pin}, .scaling={e.gain}, .ardupin={e.abyssalpin} }}")
 
         self.write_device_table(f, 'ADC pins', 'HAL_ESP32_ADC_PINS', outlist)
 

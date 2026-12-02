@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ARKV6S Flight Controller
 
 [ARK Electronics](https://arkelectron.com/product/arkv6s/)
@@ -39,7 +40,7 @@ The ARKV6S pinout conforms to the [Pixhawk V6X standard](https://github.com/pixh
 
 ![PinOut](pinout.png)
 
-_**Note:** HW_VER_SENSE, HW_VER_REV_DRIVE, and PD15 are unused by Ardupilot._
+_**Note:** HW_VER_SENSE, HW_VER_REV_DRIVE, and PD15 are unused by Abyssal._
 
 ## UART Mapping
 
@@ -74,7 +75,7 @@ A microSD socket on the carrier board is supported with the FATFS filesystem, us
 
 ## RC Input
 
-By default, RC input is configured on the USART6 RX pin (labeled `USART6_RX_FROM_IO__RC_INPUT`). It supports all unidirectional RC protocols except PPM. Bi-directional protocols (CRSF/ELRS, etc.) also require connection to the USART6 TX pin (labeled `USART6_TX_TO_IO__NC`). See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details on a specific RC system.
+By default, RC input is configured on the USART6 RX pin (labeled `USART6_RX_FROM_IO__RC_INPUT`). It supports all unidirectional RC protocols except PPM. Bi-directional protocols (CRSF/ELRS, etc.) also require connection to the USART6 TX pin (labeled `USART6_TX_TO_IO__NC`). See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details on a specific RC system.
 
 A separate timer input (labeled `FMU_PPM_INPUT`) is also available for unidirectional RC protocols, including PPM.
 
@@ -100,9 +101,9 @@ PWM outputs are provided through the module connector (labeled `FMU_CHx`). PWM 1
 
 ## Loading Firmware
 
-The ARKV6S ships with the PX4 bootloader pre-installed, which is ArduPilot compatible and allows loading of \*.apj firmware files with any ArduPilot compatible ground station. Firmware for this board can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled "ARKV6S".
+The ARKV6S ships with the PX4 bootloader pre-installed, which is Abyssal compatible and allows loading of \*.apj firmware files with any Abyssal compatible ground station. Firmware for this board can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled "ARKV6S".
 
-If desired, the ArduPilot bootloader can be installed after ArduPilot firmware has been loaded by having the ground station update the bootloader (in Mission Planner: SETUP -> Install Firmware -> Bootloader Update, or `flashbootloader` in MAVProxy). Alternatively, the ArduPilot bootloader can be flashed directly using an ST-LINK. Pre-built bootloader binaries can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org/Tools/Bootloaders/).
+If desired, the Abyssal bootloader can be installed after Abyssal firmware has been loaded by having the ground station update the bootloader (in Mission Planner: SETUP -> Install Firmware -> Bootloader Update, or `flashbootloader` in MAVProxy). Alternatively, the Abyssal bootloader can be flashed directly using an ST-LINK. Pre-built bootloader binaries can be found at the [Abyssal firmware server](https://firmware.abyssal.org/Tools/Bootloaders/).
 
 ```bash
 st-flash write ARKV6S_bl.bin 0x08000000

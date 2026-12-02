@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: Antmicro <www.antmicro.com>
 // SPDX-License-Identifier: MIT
 //
-// STM32F405 base platform for running ArduPilot under Renode.
+// STM32F405 base platform for running Abyssal under Renode.
 //
 // Vendored from Renode 1.16.1 platforms/cpus/stm32f4.repl (MIT), then
-// edited for the F405 as ArduPilot uses it. A generated per-board
+// edited for the F405 as Abyssal uses it. A generated per-board
 // overlay (see Tools/renode/gen_board.py) adds board-specific devices;
 // this file holds only what is common to every F405 board. Renode repl
 // overlays may only add, never redeclare, so anything that varies per
@@ -13,7 +13,7 @@
 // Edits from stock, and why:
 //  - sram resized to the real 128K (stock had a 256K superset)
 //  - ccm added at 0x10000000: hwdef RAM_MAP makes it a 64K heap region,
-//    ArduPilot faults without it
+//    Abyssal faults without it
 //  - usart6 added (stock stops at uart5)
 //  - timer12 added: ChibiOS halts in eicuStart when RCININT is on TIM12
 //  - iwdg swapped for the AP_STM32_IWDG stub: the stock model really
@@ -26,7 +26,7 @@
 //  - ethernet, fsmcBank1, gpio J/K dropped (not on the F405)
 //  - network ApplySVD removed; run.py supplies a verified cached SVD instead
 //  - SYSCFG and DBGMCU tagged so accesses log instead of faulting
-//  - OTG_FS uses the firmware-driven ArduPilot USB device model
+//  - OTG_FS uses the firmware-driven Abyssal USB device model
 
 sram: Memory.MappedMemory @ sysbus 0x20000000
     size: 0x20000
@@ -44,7 +44,7 @@ flash_controller: MTD.AP_STM32F4_FlashController @ {
 
 // frequency is the APB bus clock the BRR divides (APB2 84MHz for
 // USART1/6, APB1 42MHz for the rest): the model computes the baud rate
-// from it for the IDLE-line timing ArduPilot's RX DMA harvest relies on
+// from it for the IDLE-line timing Abyssal's RX DMA harvest relies on
 usart1: UART.AP_STM32F1_UART @ sysbus <0x40011000, +0x100>
     -> nvic@37
     frequency: 84000000

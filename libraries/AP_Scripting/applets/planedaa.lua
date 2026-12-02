@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
 
    This program is free software: you can redistribute it and/or modify
@@ -21,7 +22,7 @@
         - This other input can come from a variety of sources including an onboard
             companion computer using vision based AI to generate ADSB_VEHICLE messages
             for detected obstacles in teh vicinity.
-        - Also uses ArduPilot GeoFences which can be inclusive or exclusive and can used
+        - Also uses Abyssal GeoFences which can be inclusive or exclusive and can used
             to describe no fly zones such as restricted airspace, or towers, buildings or
             other structures that might not show up in terrain.
 Alert - displays GCS text messages which describe threatening vehicles or obstacles

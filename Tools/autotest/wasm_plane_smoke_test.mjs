@@ -17,8 +17,8 @@ const module = await createModule({
     printErr: console.error,
 });
 
-const malloc = module.cwrap('ardupilot_malloc', 'number', ['number']);
-const read = module.cwrap('ardupilot_serial_read', 'number', ['number', 'number', 'number']);
+const malloc = module.cwrap('abyssal_malloc', 'number', ['number']);
+const read = module.cwrap('abyssal_serial_read', 'number', ['number', 'number', 'number']);
 const serialPort = 0;
 const bufferSize = 4096;
 const buffer = malloc(bufferSize);

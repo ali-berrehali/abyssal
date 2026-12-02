@@ -3,7 +3,7 @@
 // level signal: if the stream is disabled when a byte arrives, the
 // request is simply pending and serviced the moment the stream is
 // re-enabled. Renode's STM32_UART instead emits an edge (Blink) at
-// receive time only - and ArduPilot's RX path routinely has the stream
+// receive time only - and Abyssal's RX path routinely has the stream
 // disabled for a bounce-buffer harvest (IDLE interrupt) when traffic
 // arrives. Each byte that lands in such a window loses its request,
 // the stream runs permanently behind the fifo, and RX eventually goes

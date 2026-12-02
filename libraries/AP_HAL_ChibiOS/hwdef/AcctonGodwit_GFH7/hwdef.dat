@@ -122,7 +122,7 @@ PB10 TIM2_CH3 TIM2 PWM(9)    GPIO(58)
 # 123079) plus NeoPixel (bit 8) so the strip works without setting NTF_LED_TYPES
 define DEFAULT_NTF_LED_TYPES 123335
 
-# PD14 is wired to the ICM-42688-P CLKIN pin via TIM4_CH3. ArduPilot's
+# PD14 is wired to the ICM-42688-P CLKIN pin via TIM4_CH3. Abyssal's
 # Invensensev3 driver only supports external CLKIN on IIM42652 / ICM45686,
 # so the pin is left as an unused GPIO rather than being driven.
 PD14 IMU_CLKIN OUTPUT LOW GPIO(88)

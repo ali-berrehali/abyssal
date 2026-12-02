@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    Simulator for an MT11 MAVLink camera and gimbal
 */
@@ -36,7 +37,7 @@ protected:
     static uint64_t next_frame_time_us(uint64_t previous_us, uint64_t now_us);
 
 private:
-    const char *get_vendor_name() const override { return "ArduPilot"; }
+    const char *get_vendor_name() const override { return "Abyssal"; }
     const char *get_model_name() const override { return "MT11"; }
     uint32_t get_firmware_version() const override { return 1; }
     uint32_t get_cap_flags() const override {
@@ -53,7 +54,7 @@ private:
     float get_yaw_min_rad() const override { return radians(-180.0f); }
     float get_yaw_max_rad() const override { return radians(180.0f); }
 
-    const char *get_camera_vendor_name() const override { return "ArduPilot"; }
+    const char *get_camera_vendor_name() const override { return "Abyssal"; }
     const char *get_camera_model_name() const override { return "MT11"; }
     uint32_t get_camera_firmware_version() const override { return 1; }
     uint32_t get_camera_cap_flags() const override {

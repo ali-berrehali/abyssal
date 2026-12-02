@@ -116,7 +116,7 @@ val_in_sig_names = {};
 val_in_sig = {};
 
 % Call the config script to read the necessary signals for the evaluation
-% and the names of their counterparts in the Ardupilot code
+% and the names of their counterparts in the Abyssal code
 sid_controller_validation_cfg
 
 %% Run simulation

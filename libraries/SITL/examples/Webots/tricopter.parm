@@ -1,7 +1,7 @@
 # Webots tricopter, matching worlds/webots_tricopter.wbt
 #
 # The world's rotors are calibrated for a thrust-to-weight of about 2.2, so
-# hover sits near 45% throttle, and ardupilot_SITL_TRICOPTER.c linearises the
+# hover sits near 45% throttle, and abyssal_SITL_TRICOPTER.c linearises the
 # propeller curve.  Yaw comes from the tilting tail rotor; the world keeps the
 # propellers' own reaction torque negligible.
 #
@@ -11,7 +11,7 @@
 # and its two front rotor arms had no Solid/Physics of their own at all, so
 # they contributed no mass or inertia either.  Both are now fixed in the world
 # (a boundingObject on the Robot, and a nacelle Solid per arm, sized like the
-# quad worlds' arms). ArduPilot's stock roll/pitch ATC gains fly the corrected
+# quad worlds' arms). Abyssal's stock roll/pitch ATC gains fly the corrected
 # airframe well.
 #
 # Yaw is a different story: it drives the tail rotor through a real,

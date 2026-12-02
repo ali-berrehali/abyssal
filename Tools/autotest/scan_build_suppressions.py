@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 Filtering for clang-scan-build findings.
 
@@ -93,7 +94,7 @@ EXCLUDE_DIRS = [
 SUPPRESSIONS = [
     # The AK8963/AK09916/HMC5843 auxiliary bus drivers read the _started
     # member in their destructor and block_read() before any code sets it.
-    # They are always heap-allocated via NEW_NOTHROW, and ArduPilot's
+    # They are always heap-allocated via NEW_NOTHROW, and Abyssal's
     # operator new (libraries/AP_Common/c++.cpp) uses calloc(), so _started
     # is reliably false.  The analyser does not model the zeroing allocator.
     ('libraries/AP_Compass/AP_Compass_AK09916.cpp', {16: 'f7eb1fcb5260ad3ca150dcf86a14e4d8', 17: 'f7eb1fcb5260ad3ca150dcf86a14e4d8', 18: 'f7eb1fcb5260ad3ca150dcf86a14e4d8', 19: 'f7eb1fcb5260ad3ca150dcf86a14e4d8', 20: 'f7eb1fcb5260ad3ca150dcf86a14e4d8'}, 'calloc-zeroed _started'),  # noqa:E501
@@ -243,7 +244,7 @@ SUPPRESSIONS = [
 
     # A genuinely dead store, not a false positive: the stop_vehicle handling
     # sits past the return.  The fix is carried by its own pull request,
-    # ArduPilot/ardupilot#33899, so this branch does not duplicate the patch.
+    # Abyssal/abyssal#33899, so this branch does not duplicate the patch.
     # REMOVE this entry when that PR merges; until it is removed the
     # stale-suppression check will fail.
     ('libraries/AR_WPNav/AR_WPNav_OA.cpp', {14: '1b84540936de8ef0da729d004b6c7e11', 15: '1b84540936de8ef0da729d004b6c7e11', 16: '1b84540936de8ef0da729d004b6c7e11', 17: '1b84540936de8ef0da729d004b6c7e11', 18: '1b84540936de8ef0da729d004b6c7e11', 19: '1b84540936de8ef0da729d004b6c7e11', 20: '1b84540936de8ef0da729d004b6c7e11'}, 'fixed by #33899; remove entry when that merges'),  # noqa:E501

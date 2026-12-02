@@ -2,6 +2,7 @@
 ** $Id: lmathlib.c,v 1.119.1.1 2017/04/19 17:20:42 roberto Exp $
 ** Standard mathematical library
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define lmathlib_c
@@ -18,7 +19,7 @@
 #include "lauxlib.h"
 #include "lualib.h"
 
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
 #pragma GCC diagnostic ignored "-Wfloat-equal"
 #endif
 

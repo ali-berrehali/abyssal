@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # JFB-110 Flight Controller
 
 The JFB-110 flight controller is sold by [JAE](https://www.jae.com/Motion_Sensor_Control/eVTOL/FlightController/)
@@ -33,7 +34,7 @@ The Telem1 and Telem2 ports have RTS/CTS pins, the other UARTs do not
 have RTS/CTS.
 
 The USART3 connector is labelled debug, but is available as a general
-purpose UART with ArduPilot.
+purpose UART with Abyssal.
 
 ## RC Input
 
@@ -82,7 +83,7 @@ PWM by setting the BRD_PWM_COUNT to a number less than 6. For example
 if you set BRD_PWM_COUNT to 4 then PWM5 and PWM6 will be available for
 use as GPIOs.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - PWM(1)  50
 - PWM(2)  51
@@ -122,10 +123,10 @@ The JFB-110 has 9 analog inputs
 The JFB-110 has 4 I2C interfaces.
 I2C 3 is for internal only.
 
-- the internal I2C port  is bus 3 in ArduPilot (I2C3 in hardware)
-- the port labelled I2CA is bus 4 in ArduPilot (I2C4 in hardware)
-- the port labelled I2CB is bus 2 in ArduPilot (I2C2 in hardware)
-- the port labelled GPS  is bus 1 in ArduPilot (I2C1 in hardware)
+- the internal I2C port  is bus 3 in Abyssal (I2C3 in hardware)
+- the port labelled I2CA is bus 4 in Abyssal (I2C4 in hardware)
+- the port labelled I2CB is bus 2 in Abyssal (I2C2 in hardware)
+- the port labelled GPS  is bus 1 in Abyssal (I2C1 in hardware)
 
 ## CAN
 
@@ -137,6 +138,6 @@ The JFB-110 supports SWD debugging on the debug port
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.

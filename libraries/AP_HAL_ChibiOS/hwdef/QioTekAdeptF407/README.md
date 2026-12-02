@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # QioTek AdeptF407 Flight Controller
 
 The Qiotek AdeptF407 an autopilot produced by [QioTek](https://www.qiotek.io).
@@ -214,5 +215,5 @@ Initial firmware load can be done with DFU by plugging in USB with the
 bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
-The AdeptF407 auto pilot pre-installed with an ArduPilot compatible bootloader.
+The AdeptF407 auto pilot pre-installed with an Abyssal compatible bootloader.
 Updates should be done with the *.apj firmware files.

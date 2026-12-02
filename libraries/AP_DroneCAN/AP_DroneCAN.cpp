@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -326,7 +327,7 @@ void AP_DroneCAN::init(uint8_t driver_index)
         node = AP_DRONECAN_DEFAULT_NODE;
     }
 
-    node_info_rsp.name.len = hal.util->snprintf((char*)node_info_rsp.name.data, sizeof(node_info_rsp.name.data), "org.ardupilot:%u", driver_index);
+    node_info_rsp.name.len = hal.util->snprintf((char*)node_info_rsp.name.data, sizeof(node_info_rsp.name.data), "org.abyssal:%u", driver_index);
 
     node_info_rsp.software_version.major = AP_DRONECAN_SW_VERS_MAJOR;
     node_info_rsp.software_version.minor = AP_DRONECAN_SW_VERS_MINOR;

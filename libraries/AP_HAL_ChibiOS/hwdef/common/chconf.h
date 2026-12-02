@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -110,7 +111,7 @@ extern "C" {
  * @brief   System tick frequency.
  * @details Frequency of the system timer that drives the system ticks. This
  *          setting also defines the system tick time unit. We set this to 1000000
- *          in ArduPilot so we get maximum resolution for timing of delays
+ *          in Abyssal so we get maximum resolution for timing of delays
  */
 #ifndef CH_CFG_ST_FREQUENCY
 #define CH_CFG_ST_FREQUENCY                 1000000

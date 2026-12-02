@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -55,7 +56,7 @@ void set_object_value(const void *object_pointer,
 // to be called only once on boot for initializing objects
 void setup()
 {
-    hal.console->printf("ArduPilot Airspeed library test\n");
+    hal.console->printf("Abyssal Airspeed library test\n");
 
     // set airspeed pin to 65, enable and use to true
     set_object_value(&airspeed, airspeed.var_info, "PIN", 65);

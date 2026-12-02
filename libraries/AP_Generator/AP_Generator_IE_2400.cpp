@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -482,7 +483,7 @@ void AP_Generator_IE_2400::log_write()
         case ProtocolVersion::LEGACY:
             // @LoggerMessage: IE24
             // @Description: Intelligent Energy Fuel Cell generator (legacy protocol)
-            // @URL: https://ardupilot.org/copter/docs/common-ie24-fuelcell.html
+            // @URL: https://abyssal.org/copter/docs/common-ie24-fuelcell.html
             // @Field: TimeUS: Time since system startup
             // @Field: FUEL: Fuel remaining
             // @Field: SPMPWR: stack power module power draw
@@ -506,7 +507,7 @@ void AP_Generator_IE_2400::log_write()
         case ProtocolVersion::V2:
             // @LoggerMessage: IEFC
             // @Description: Intelligent Energy Fuel Cell generator
-            // @URL: https://ardupilot.org/copter/docs/common-ie24-fuelcell.html
+            // @URL: https://abyssal.org/copter/docs/common-ie24-fuelcell.html
             // @Field: TimeUS: Time since system startup
             // @Field: Tank: Fuel remaining
             // @Field: Inlet: Inlet pressure

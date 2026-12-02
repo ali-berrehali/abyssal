@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AC_Fence.h"
 
 #if AP_FENCE_ENABLED
@@ -560,7 +561,7 @@ bool AC_Fence::pre_arm_check(char *failure_msg, const uint8_t failure_msg_len) c
     }
     
     // if AUTOENABLE = 1 or 2 warn now, but fail in a later release
-    // PARAMETER_CONVERSION - Added: Jul-2024 for ArduPilot-4.6
+    // PARAMETER_CONVERSION - Added: Jul-2024 for Abyssal-4.6
     if (_auto_enabled == 1 || _auto_enabled == 2) {
         static uint32_t last_autoenable_warn_ms;
         const uint32_t now_ms = AP_HAL::millis();

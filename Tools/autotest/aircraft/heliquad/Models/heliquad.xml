@@ -1,10 +1,11 @@
 <?xml version="1.0"?>
+<!-- Copyright (C) 2026 Ali Berrehail -->
 <!--
   Schematic model of the heliquad variable-pitch quad helicopter
   (Copter FRAME_CLASS 13, AP_MotorsHeli_Quad): four fixed rotors
   with collective pitch, no wings or control surfaces.
 
-  Driven by the FGNetFDM packet ArduPilot SITL sends with the fg-view
+  Driven by the FGNetFDM packet Abyssal SITL sends with the fg-view
   option (see SITL_State::_output_to_flightgear); the standard packet
   has no field for blade collective, so it arrives in an overloaded
   per-engine field:

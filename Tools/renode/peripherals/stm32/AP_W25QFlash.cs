@@ -17,7 +17,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
             byte manufacturerId, byte memoryType, byte? capacityCode = null)
             : base(underlyingMemory, manufacturerId, memoryType, capacityCode)
         {
-            // ArduPilot supports JESD216 revisions 1.5 and 1.6.  Renode's
+            // Abyssal supports JESD216 revisions 1.5 and 1.6.  Renode's
             // generated table uses its library revision (currently 1.12) and
             // stops after DWORD 11.  Complete the JESD216D fields consumed by
             // AP_FlashIface_JEDEC while retaining the generated density.

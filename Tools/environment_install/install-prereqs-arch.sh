@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 set -e
 set -x
 
@@ -32,11 +33,11 @@ PYTHON_PKGS="lxml pymavlink MAVProxy pexpect argparse matplotlib pyparsing geoco
 # (see https://launchpad.net/gcc-arm-embedded/)
 ARM_ROOT="gcc-arm-none-eabi-10-2020-q4-major"
 ARM_TARBALL="$ARM_ROOT-x86_64-linux.tar.bz2"
-ARM_TARBALL_URL="https://firmware.ardupilot.org/Tools/STM32-tools/$ARM_TARBALL"
+ARM_TARBALL_URL="https://firmware.abyssal.org/Tools/STM32-tools/$ARM_TARBALL"
 ARM_TARBALL_CHECKSUM="21134caa478bbf5352e239fbc6e2da3038f8d2207e089efc96c3b55f1edcd618" 
 
-# Ardupilot Tools
-ARDUPILOT_TOOLS="ardupilot/Tools/autotest"
+# Abyssal Tools
+ABYSSAL_TOOLS="abyssal/Tools/autotest"
 
 function maybe_prompt_user() {
     if $ASSUME_YES; then
@@ -55,20 +56,20 @@ sudo usermod -a -G uucp "$USER"
 
 sudo pacman -Syu --noconfirm --needed $BASE_PKGS $SITL_PKGS $PX4_PKGS
 
-python3 -m venv --system-site-packages "$HOME"/venv-ardupilot
+python3 -m venv --system-site-packages "$HOME"/venv-abyssal
 
 # activate it:
-SOURCE_LINE="source $HOME/venv-ardupilot/bin/activate"
+SOURCE_LINE="source $HOME/venv-abyssal/bin/activate"
 $SOURCE_LINE
 
-if [[ -z "${DO_PYTHON_VENV_ENV}" ]] && maybe_prompt_user "Make ArduPilot venv default for python [N/y]?" ; then
+if [[ -z "${DO_PYTHON_VENV_ENV}" ]] && maybe_prompt_user "Make Abyssal venv default for python [N/y]?" ; then
     DO_PYTHON_VENV_ENV=1
 fi
 
 if [[ $DO_PYTHON_VENV_ENV -eq 1 ]]; then
     echo "$SOURCE_LINE" >> ~/.bashrc
 else
-    echo "Please use \`$SOURCE_LINE\` to activate the ArduPilot venv"
+    echo "Please use \`$SOURCE_LINE\` to activate the Abyssal venv"
 fi
 
 python3 -m pip -q install -U $PYTHON_PKGS
@@ -126,13 +127,13 @@ if ! grep -Fxq "$exportline" ~/.bashrc ; then
     fi
 fi
 
-exportline2="export PATH=$CWD/$ARDUPILOT_TOOLS:\$PATH";
+exportline2="export PATH=$CWD/$ABYSSAL_TOOLS:\$PATH";
 if  ! grep -Fxq "$exportline2" ~/.bashrc ; then
-    if maybe_prompt_user "Add $CWD/$ARDUPILOT_TOOLS to your PATH [N/y]?" ; then
+    if maybe_prompt_user "Add $CWD/$ABYSSAL_TOOLS to your PATH [N/y]?" ; then
         echo "$exportline2" >> ~/.bashrc
         . "$HOME/.bashrc"
     else
-        echo "Skipping adding $CWD/$ARDUPILOT_TOOLS to PATH."
+        echo "Skipping adding $CWD/$ABYSSAL_TOOLS to PATH."
     fi
 fi
 

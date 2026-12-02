@@ -15,7 +15,7 @@ fi
 
 # Make sure the run scripts are executable
 cd /usr/bin
-chmod a+x voxl-ardupilot
+chmod a+x voxl-abyssal
 
 # Check to see if a DSP test signature exists
 if /bin/ls /usr/lib/rfsa/adsp/testsig-*.so &> /dev/null; then

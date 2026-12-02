@@ -1,8 +1,9 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * Simple tool to dump the AP_Param contents from an EEPROM dump
  * Andrew Tridgell February 2012
  *
- * Build Command (Assuming starting directory is ardupilot)
+ * Build Command (Assuming starting directory is abyssal)
  *    gcc -o eedump_ap_param libraries/AP_Param/tools/eedump_apparam.c
  *    gcc -g -o eedump_ap_param libraries/AP_Param/tools/eedump_apparam.c   // With Debugging symbols
  *

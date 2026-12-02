@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2026 Ali Berrehail
 
 # after this has run you should be able to:
 
@@ -48,14 +49,14 @@ git config --global user.name "Your Name"
 mkdir -p APM
 pushd APM
 
-# clone ArduPilot and related repos
+# clone Abyssal and related repos
 if test -e APM; then
    pushd APM
    git fetch origin
    git reset --hard origin/master
    popd
 else
-  git clone https://github.com/ardupilot/ardupilot APM
+  git clone https://github.com/abyssal/abyssal APM
 fi
 
 for i in MAVProxy pymavlink; do
@@ -65,7 +66,7 @@ for i in MAVProxy pymavlink; do
        git reset --hard origin/master
      popd
   else
-    git clone https://github.com/ardupilot/$i
+    git clone https://github.com/abyssal/$i
   fi
 done
 

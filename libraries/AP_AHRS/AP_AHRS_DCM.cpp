@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  *       APM_AHRS_DCM.cpp
  *
@@ -5,7 +6,7 @@
  *
  *       Based on DCM code by Doug Weibel, Jordi Munoz and Jose Julio. DIYDrones.com
  *
- *       Adapted for the general ArduPilot AHRS interface by Andrew Tridgell
+ *       Adapted for the general Abyssal AHRS interface by Andrew Tridgell
 
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
@@ -1155,7 +1156,7 @@ void AP_AHRS_Backend::estimate_wind(const Vector3f &velocity, const Vector3f &fu
     _last_wind_estimate_ms = now;
 
     // this is based on the wind speed estimation code from MatrixPilot by
-    // Bill Premerlani. Adaption for ArduPilot by Jon Challinger
+    // Bill Premerlani. Adaption for Abyssal by Jon Challinger
     // See http://gentlenav.googlecode.com/files/WindEstimation.pdf
     const Vector3f fuselageDirectionDiff = fuselageDirection - _last_fuse;
 

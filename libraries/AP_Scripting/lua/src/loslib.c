@@ -2,6 +2,7 @@
 ** $Id: loslib.c,v 1.65.1.1 2017/04/19 17:29:57 roberto Exp $
 ** Standard Operating System library
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define loslib_c
@@ -81,7 +82,7 @@ static time_t l_checktime (lua_State *L, int arg) {
 ** where it uses gmtime_r/localtime_r
 */
 
-#if defined(ARDUPILOT_BUILD) || defined(LUA_USE_POSIX)	/* { */
+#if defined(ABYSSAL_BUILD) || defined(LUA_USE_POSIX)	/* { */
 
 #define l_gmtime(t,r)		gmtime_r(t,r)
 #define l_localtime(t,r)	localtime_r(t,r)
@@ -107,9 +108,9 @@ static time_t l_checktime (lua_State *L, int arg) {
 ** ===================================================================
 */
 
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
 
-/* os lib is not available in ArduPilot, and tmpnam is not available on some
+/* os lib is not available in Abyssal, and tmpnam is not available on some
    platforms, so define useless but harmless lua_tmpnam to avoid needing it */
 
 #define LUA_TMPNAMBUFSIZE 1
@@ -117,7 +118,7 @@ static time_t l_checktime (lua_State *L, int arg) {
 /* always report error */
 #define lua_tmpnam(b, e) { e = 1; }
 
-#endif // defined(ARDUPILOT_BUILD)
+#endif // defined(ABYSSAL_BUILD)
 
 #if !defined(lua_tmpnam)	/* { */
 

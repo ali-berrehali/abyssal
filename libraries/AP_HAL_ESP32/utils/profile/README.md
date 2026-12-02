@@ -1,4 +1,5 @@
-# How to profile ardupilot binary on ESP32 and use result to place critical functions to the IRAM
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# How to profile abyssal binary on ESP32 and use result to place critical functions to the IRAM
 
 ## Prepare source
 

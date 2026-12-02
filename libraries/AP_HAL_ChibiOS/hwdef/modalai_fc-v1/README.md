@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ModalAI Flight Core v1 Controller
 
 The [ModalAI](http://www.modalai.com/) FlightCore is a flight controller made in the USA.
@@ -91,7 +92,7 @@ to use DShot.
 
 ## Battery Monitoring
 
-In addition to the normal range of ArduPilot power monitoring options,
+In addition to the normal range of Abyssal power monitoring options,
 the modalAI build supports two I2C power monitors, the INA231 and the
 LTC2946. The FlightCore board comes with the INA231 and you should set
 BATTERY_MONITOR to 21. For the LTC2946 based power brick you should

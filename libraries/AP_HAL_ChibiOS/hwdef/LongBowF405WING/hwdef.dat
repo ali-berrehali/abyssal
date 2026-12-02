@@ -117,7 +117,7 @@ define DEFAULT_SERIAL6_BAUD 115
 PA11 OTG_FS_DM OTG1
 PA12 OTG_FS_DP OTG1
 
-# PWM out pins. Note that channel order follows the ArduPilot motor
+# PWM out pins. Note that channel order follows the Abyssal motor
 # order conventions
 PC9  TIM8_CH4  TIM8 PWM(1) GPIO(50)
 PC8  TIM8_CH3  TIM8 PWM(2) GPIO(51)

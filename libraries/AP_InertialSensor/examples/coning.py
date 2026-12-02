@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
@@ -243,7 +244,7 @@ corrected_attitude_integrator = Tian_integrator()
 corrected_attitude_integrator_combined = Tian_integrator(integrate_separately = False)
 
 reference_attitude.add_arrows(Vector3(0,-3,0))
-uncorrected_attitude_low.add_arrows(Vector3(0,-3,0), "no correction\nlow rate integration\n30hz software LPF @ 1khz\n(ardupilot 2015-02-18)")
+uncorrected_attitude_low.add_arrows(Vector3(0,-3,0), "no correction\nlow rate integration\n30hz software LPF @ 1khz\n(abyssal 2015-02-18)")
 
 reference_attitude.add_arrows(Vector3(0,-1,0))
 uncorrected_attitude_high.add_arrows(Vector3(0,-1,0), "no correction\nhigh rate integration")

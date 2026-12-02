@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # HEEWING F405 Flight Controller
 
 [HEEWING](https://www.heewing.com/pages/t1-ranger-vtol-pnp-manual)
@@ -84,5 +85,5 @@ firmware, using your favourite DFU loading tool.
 Note that this hardware has problems going into DFU mode if a GPS is connected and powered - please disconnect your GPS when flashing for the first time.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

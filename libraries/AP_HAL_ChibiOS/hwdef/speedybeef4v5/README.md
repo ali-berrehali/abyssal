@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SpeedyBee F405 v5 Flight Controller
 
 The SpeedyBee F405 V5 is a flight controller produced by [SpeedyBee](http://www.speedybee.com/).
@@ -8,7 +9,7 @@ The SpeedyBee F405 V5 is a flight controller produced by [SpeedyBee](http://www.
 - IMU: ICM-42688P (SPI)
 - Barometer: SPA06-003
 - USB VCP Driver (all UARTs usable simultaneously; USB does not take up a UART)
-- 6 UARTS (UART1 tied internally to BT module which is not currently supported by ArduPilot)
+- 6 UARTS (UART1 tied internally to BT module which is not currently supported by Abyssal)
 - 16MBytes for logging
 
 ## Pinout
@@ -21,7 +22,7 @@ The UARTs are marked Rn and Tn in the above pinouts. The Rn pin is the
 receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 - SERIAL0 -> USB
-- SERIAL1 -> UART1 (connected to internal BT module, not currently usable by ArduPilot)
+- SERIAL1 -> UART1 (connected to internal BT module, not currently usable by Abyssal)
 - SERIAL2 -> UART2
 - SERIAL3 -> UART3 (DJI-VTX)
 - SERIAL4 -> UART4 (GPS)
@@ -31,7 +32,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 ## RC Input
 
 RC input is configured on the R6 (UART6_RX) pin for most RC unidirectional protocols except SBUS which should be applied at the SBUS pin. PPM is not supported.
-For Fport, a bi-directional inverter will be required. See [ArduPilot FPort documentation](https://ardupilot.org/plane/docs/common-connecting-sport-fport.html)
+For Fport, a bi-directional inverter will be required. See [Abyssal FPort documentation](https://abyssal.org/plane/docs/common-connecting-sport-fport.html)
 
 SBUS is supported. When using an SBUS receiver, the SBUS jumper pad on the flight controller must be soldered. The signal uses hardware inversion and is connected to USART6_RX. SBUS is available on both a dedicated solder pad and the DJI HD connector.
 
@@ -44,7 +45,7 @@ FrSky Telemetry is supported using the Tx pin of any UART including SERIAL6/UART
 
 ## OSD Support
 
-The SpeedyBee F405 v5 supports OSD using [OSD_TYPE](https://ardupilot.org/copter/docs/parameters.html#osd-type-osd-type) = 1 (MAX7456 driver). Simultaneous DisplayPort OSD operation is also pre-configured via UART3. See [MSP OSD](https://ardupilot.org/copter/docs/common-msp-osd-overview-4.2.html) for more info.
+The SpeedyBee F405 v5 supports OSD using [OSD_TYPE](https://abyssal.org/copter/docs/parameters.html#osd-type-osd-type) = 1 (MAX7456 driver). Simultaneous DisplayPort OSD operation is also pre-configured via UART3. See [MSP OSD](https://abyssal.org/copter/docs/common-msp-osd-overview-4.2.html) for more info.
 
 ## VTX Support
 
@@ -92,23 +93,23 @@ The SpeedyBee F405 v5 does not have a builtin compass, but you can attach an ext
 
 ## Camera Control
 
-The CC pin is a GPIO (pin 70) and is assigned by default to RELAY2 functionality. This pin can be controlled via GCS or by RC transmitter using the [Auxiliary Function](https://ardupilot.org/copter/docs/common-auxiliary-functions.html) feature.
+The CC pin is a GPIO (pin 70) and is assigned by default to RELAY2 functionality. This pin can be controlled via GCS or by RC transmitter using the [Auxiliary Function](https://abyssal.org/copter/docs/common-auxiliary-functions.html) feature.
 
 ## VTX Power Control
 
 GPIO 71 controls the VTX BEC output to pins marked "9V". Setting this GPIO high removes voltage supply to pins.
 
-By default RELAY3 is configured to control this pin and sets the GPIO low. This pin can be controlled via GCS or by RC transmitter using the [Auxiliary Function](https://ardupilot.org/copter/docs/common-auxiliary-functions.html) feature.
+By default RELAY3 is configured to control this pin and sets the GPIO low. This pin can be controlled via GCS or by RC transmitter using the [Auxiliary Function](https://abyssal.org/copter/docs/common-auxiliary-functions.html) feature.
 
 ## Programmable Power Switch
 
 GPIO 72 controls the programmable switch labeled “P+ / P−”, P- is connected to GND. P+ outputs 5V. Setting this GPIO low disables the voltage supply to the P+ pin.
 
-By default, RELAY4 is configured to control this GPIO and keeps it low.This pin can be controlled via GCS or by RC transmitter using the [Auxiliary Function](https://ardupilot.org/copter/docs/common-auxiliary-functions.html) feature.
+By default, RELAY4 is configured to control this GPIO and keeps it low.This pin can be controlled via GCS or by RC transmitter using the [Auxiliary Function](https://abyssal.org/copter/docs/common-auxiliary-functions.html) feature.
 
 ## Firmware
 
-Firmware for this board can be found: [here](https://firmware.ardupilot.org) in sub-folders labeled “speedybeef4v5”.
+Firmware for this board can be found: [here](https://firmware.abyssal.org) in sub-folders labeled “speedybeef4v5”.
 
 ## Loading Firmware
 
@@ -117,5 +118,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

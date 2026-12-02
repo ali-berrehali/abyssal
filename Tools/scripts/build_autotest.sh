@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 
 export PATH=$HOME/.local/bin:/usr/local/bin:$HOME/prefix/bin:$HOME/gcc/active/bin:$PATH
 export PYTHONUNBUFFERED=1
 
 cd $HOME/APM || exit 1
 
-ARDUPILOT_ROOT="$PWD/APM"
+ABYSSAL_ROOT="$PWD/APM"
 
 test -n "$FORCEBUILD" || {
   pushd APM
@@ -57,8 +58,8 @@ set -x
 
 date
 
-echo "Updating ArduPilot repository"
-pushd "$ARDUPILOT_ROOT"
+echo "Updating Abyssal repository"
+pushd "$ABYSSAL_ROOT"
 git checkout -f master
 git fetch origin
 git reset --hard origin/master
@@ -86,7 +87,7 @@ popd
 githash=$(cd APM && git rev-parse HEAD)
 hdate=$(date +"%Y-%m-%d-%H:%M")
 
-pushd $ARDUPILOT_ROOT
+pushd $ABYSSAL_ROOT
 Tools/scripts/build_parameters.sh
 Tools/scripts/build_log_message_documentation.sh
 Tools/scripts/build_docs.sh
@@ -109,7 +110,7 @@ TIMELIMIT_TIME_LIMIT=144000
 AUTOTEST_TIME_LIMIT=143000
 
 # the autotest python script:
-AUTOTEST="$ARDUPILOT_ROOT/Tools/autotest/autotest.py"
+AUTOTEST="$ABYSSAL_ROOT/Tools/autotest/autotest.py"
 
 # decide which timelimit command we are working with.  The autotest
 # server has a binary of unknown lineage in

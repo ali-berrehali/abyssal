@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
 '''
-sign an ArduPilot APJ firmware with a private key
+sign an Abyssal APJ firmware with a private key
 '''
 
 import sys
@@ -98,7 +99,7 @@ flash2 = img[offset+desc_len:]
 signature = monocypher.signature_sign(key, flash1 + flash2)
 extf_signature = b''
 if extf_img:
-    signature_domain = b'ArduPilotFwSig2'
+    signature_domain = b'AbyssalFwSig2'
     image_lengths = struct.pack('<III', len(flash1), len(flash2), len(extf_img))
     extf_transcript = signature_domain + image_lengths + flash1 + flash2 + extf_img
     extf_sig = monocypher.signature_sign(key, extf_transcript)

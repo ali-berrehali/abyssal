@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
 AP_FLAKE8_CLEAN
@@ -143,15 +144,15 @@ class ManifestGenerator():
         self.baseurl = baseurl
 
     def frame_map(self, frame):
-        '''translate from ArduPilot frame type terminology into mavlink
+        '''translate from Abyssal frame type terminology into mavlink
         terminology'''
         frame_to_mavlink_dict = {
             "quad": "QUADROTOR",
             "hexa": "HEXAROTOR",
-            "y6": "ARDUPILOT_Y6",
+            "y6": "ABYSSAL_Y6",
             "tri": "TRICOPTER",
             "octa": "OCTOROTOR",
-            "octa-quad": "ARDUPILOT_OCTAQUAD",
+            "octa-quad": "ABYSSAL_OCTAQUAD",
             "deca": "DECAROTOR",
             "heli": "HELICOPTER",
             "Plane": "FIXED_WING",
@@ -166,7 +167,7 @@ class ManifestGenerator():
         return frame
 
     def releasetype_map(self, releasetype):
-        '''translate from ArduPilot release type terminology into mavlink
+        '''translate from Abyssal release type terminology into mavlink
         terminology'''
         if releasetype == 'stable':
             return 'OFFICIAL'
@@ -558,7 +559,7 @@ class ManifestGenerator():
                                                 vehicletype,
                                                 releasetype=tag)
 
-        # convert from ardupilot-naming conventions to common JSON format:
+        # convert from abyssal-naming conventions to common JSON format:
         firmware_json = []
         features_json = []  # a structure containing summarised features per firmware
 
@@ -689,7 +690,7 @@ if __name__ == "__main__":
 
     parser.add_argument('--outfile', type=str, default=None, help='output file, default stdout')
     parser.add_argument('--outfile-features-json', type=str, default=None, help='output file for features json file')
-    parser.add_argument('--baseurl', type=str, default="https://firmware.ardupilot.org", help='base binaries directory')
+    parser.add_argument('--baseurl', type=str, default="https://firmware.abyssal.org", help='base binaries directory')
     parser.add_argument('basedir', type=str, default="-", help='base binaries directory')
 
     args = parser.parse_args()

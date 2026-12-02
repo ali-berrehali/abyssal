@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # iFlight 2RAW H743 Flight Controller
 
 The iFlight 2RAW H743 is a flight controller produced by [iFlight](https://shop.iflight.com/Thunder-H7-Flight-Controller-Pro2200).
@@ -101,5 +102,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

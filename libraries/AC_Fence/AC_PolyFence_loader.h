@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include "AC_Fence_config.h"
@@ -11,12 +12,12 @@
 // float, and in 4.3 considering _INT invalid
 
 // CODE_REMOVAL
-// ArduPilot 4.7 no longer stores circle radiuses that look like
+// Abyssal 4.7 no longer stores circle radiuses that look like
 //   integers as integer item types, so any time a fence is saved the
 //   use of the deprecated types is fixed.
-// ArduPilot 4.8 warns if it loads an integer item, warns user to re-upload the fence
-// ArduPilot 4.9 warns if it loads an integer item, warns user to re-upload the fence
-// ArduPilot 4.10 removes support for them
+// Abyssal 4.8 warns if it loads an integer item, warns user to re-upload the fence
+// Abyssal 4.9 warns if it loads an integer item, warns user to re-upload the fence
+// Abyssal 4.10 removes support for them
 
 enum class AC_PolyFenceType : uint8_t {
     END_OF_STORAGE        = 99,

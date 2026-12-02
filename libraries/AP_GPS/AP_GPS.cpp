@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -196,7 +197,7 @@ const AP_Param::GroupInfo AP_GPS::var_info[] = {
     // @Param: _AUTO_CONFIG
     // @DisplayName: Automatic GPS configuration
     // @Description: Controls if the autopilot should automatically configure the GPS based on the parameters and default settings
-    // @Values: 0:Disables automatic configuration,1:Enable automatic configuration for Serial GPSes only,2:Enable automatic configuration for DroneCAN as well,3:Clear all configurations not set by ardupilot (UBlox only)
+    // @Values: 0:Disables automatic configuration,1:Enable automatic configuration for Serial GPSes only,2:Enable automatic configuration for DroneCAN as well,3:Clear all configurations not set by abyssal (UBlox only)
     // @User: Advanced
     AP_GROUPINFO("_AUTO_CONFIG", 13, AP_GPS, _auto_config, 1),
 
@@ -361,7 +362,7 @@ void AP_GPS::convert_parameters()
 
     // table parameters to convert without scaling
     static const AP_Param::ConversionInfoNoKey conversion_info[] {
-        // PARAMETER_CONVERSION - Added: Mar-2024 for ArduPilot-4.6
+        // PARAMETER_CONVERSION - Added: Mar-2024 for Abyssal-4.6
         { 0, AP_PARAM_INT8, "GPS1_TYPE" },
         { 1, AP_PARAM_INT8, "GPS2_TYPE" },
         { 10, AP_PARAM_INT8, "GPS1_GNSS_MODE" },
@@ -388,7 +389,7 @@ void AP_GPS::convert_parameters()
 
 #if GPS_MOVING_BASELINE
     // convert old MovingBaseline parameters
-    // PARAMETER_CONVERSION - Added: Mar-2024 for ArduPilot-4.6
+    // PARAMETER_CONVERSION - Added: Mar-2024 for Abyssal-4.6
     for (uint8_t i=0; i<MIN(2, GPS_MAX_RECEIVERS); i++) {
         // the old _MB parameters were 25 and 26:
         const uint8_t old_index = 25 + i;

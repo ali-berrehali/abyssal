@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
-Convert ArduPilot 4.6 parameter files to the 4.7 parameter names and units.
+Convert Abyssal 4.6 parameter files to the 4.7 parameter names and units.
 
-ArduPilot 4.7 renamed many Copter and QuadPlane parameters to SI units (for
+Abyssal 4.7 renamed many Copter and QuadPlane parameters to SI units (for
 example ATC_ACCEL_R_MAX in cdeg/s/s became ATC_ACC_R_MAX in deg/s/s, WPNAV_SPEED
 in cm/s became WP_SPD in m/s) and moved a few others (SRn_ stream rates to MAVn_,
 SYSID_THISMAV to MAV_SYSID, ARMING_CHECK to ARMING_SKIPCHK, two SERIALn_OPTIONS

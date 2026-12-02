@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "GCS_config.h"
 
 #if HAL_GCS_ENABLED
@@ -216,7 +217,7 @@ const AP_Param::GroupInfo GCS_MAVLINK::var_info[] = {
     // @Bitmask: 0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC, 4:Unicast
     AP_GROUPINFO("_OPTIONS",   20, GCS_MAVLINK, options, 0),
 
-    // PARAMETER_CONVERSION - Added: May-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: May-2025 for Abyssal-4.7
     // Hidden param used as a flag for param conversion
     // This allows one time conversion while allowing user to flash between versions with and without converted params
     AP_GROUPINFO_FLAGS("_OPTIONSCNV",   21, GCS_MAVLINK, options_were_converted, 0, AP_PARAM_FLAG_HIDDEN),

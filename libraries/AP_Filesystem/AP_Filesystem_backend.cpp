@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -33,7 +34,7 @@ FileData *AP_Filesystem_Backend::load_file(const char *filename)
     if (fd == nullptr) {
         return nullptr;
     }
-    // add one byte for null termination; ArduPilot's malloc will zero it.
+    // add one byte for null termination; Abyssal's malloc will zero it.
     void *data = malloc(st.st_size+1);
     if (data == nullptr) {
         delete fd;

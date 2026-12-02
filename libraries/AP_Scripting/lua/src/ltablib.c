@@ -2,6 +2,7 @@
 ** $Id: ltablib.c,v 1.93.1.1 2017/04/19 17:20:42 roberto Exp $
 ** Library for Table Manipulation
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define ltablib_c
@@ -256,7 +257,7 @@ typedef unsigned int IdxT;
 ** is to copy them to an array of a known type and use the array values.
 */
 static unsigned int l_randomizePivot (void) {
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
   return lua_random32();
 #else
   clock_t c = clock();

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -259,7 +260,7 @@ private:
     void format_and_push_gps(AeronDeferredMsgs &msgs);
 
     // Single source of truth for decoding the PLX GPS status word into an
-    // ArduPilot fix type, so the AP_GPS publication path and
+    // Abyssal fix type, so the AP_GPS publication path and
     // get_filter_status() cannot reach different conclusions from the same
     // status word.
     static AP_GPS_FixType fix_type_from_status(uint32_t status);

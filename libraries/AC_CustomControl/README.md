@@ -1,6 +1,7 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Custom Controller
 
-Custom controller library allows you to implement and easily run your own controller inside ArduPilot in a systematic way. Original-primary-mains means existing controller and custom-secondary means new controller. This library aimed to not interfere with other parts of the main controller or vehicle level code. The controller output is sent to the control allocation library, known as the mixer, the same way the main controller does.
+Custom controller library allows you to implement and easily run your own controller inside Abyssal in a systematic way. Original-primary-mains means existing controller and custom-secondary means new controller. This library aimed to not interfere with other parts of the main controller or vehicle level code. The controller output is sent to the control allocation library, known as the mixer, the same way the main controller does.
 
 ## Features
 
@@ -254,7 +255,7 @@ Add the following lines in the `AC_CustomControl_config.h` file.
 
 8. This is the bare minimum to compile and run your custom controller. You can add controller related code to `AC_CustomControl_XYZ` file without changing  anything else.
 
-9. You can add new parameters by following the directions in this [Adding a parameter to a library](https://ardupilot.org/dev/docs/code-overview-adding-a-new-parameter.html#adding-a-parameter-to-a-library) wiki page.
+9. You can add new parameters by following the directions in this [Adding a parameter to a library](https://abyssal.org/dev/docs/code-overview-adding-a-new-parameter.html#adding-a-parameter-to-a-library) wiki page.
 
 10. Initialize the class object in the backend's constructor. For example in PID backend
 

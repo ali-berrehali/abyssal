@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 Test AntennaTracker vehicle in SITL
 
@@ -347,7 +348,7 @@ class AutoTestTracker(vehicle_test_suite.TestSuite):
 
     def disabled_tests(self):
         return {
-            "ArmFeatures": "See https://github.com/ArduPilot/ardupilot/issues/10652",
+            "ArmFeatures": "See https://github.com/Abyssal/abyssal/issues/10652",
             "CPUFailsafe": " tracker doesn't have a CPU failsafe",
         }
 

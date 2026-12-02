@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CORVON405V2.1 Flight Controller
 
 The CORVON405V2.1 is a flight controller produced by CORVON.
@@ -32,15 +33,15 @@ The CORVON405V2.1 is a flight controller produced by CORVON.
 
 ## RC Input
 
-The default RC input is configured on the UART6_RX input which is inverted from the SBUS pin. Other RC  protocols  should be applied at UART1 which has DMA, and set the [SERIAL1_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial1-protocol-telem1-protocol-selection) ='23' and change [SERIAL6_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) to something other than '23'.
+The default RC input is configured on the UART6_RX input which is inverted from the SBUS pin. Other RC  protocols  should be applied at UART1 which has DMA, and set the [SERIAL1_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial1-protocol-telem1-protocol-selection) ='23' and change [SERIAL6_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) to something other than '23'.
 
 - CRSF/ELRS also requires a TX1 connection, in addition to RX1, and automatically provides telemetry.
-- FPort requires connection to TX1 and [SERIAL1_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial1-options-telem1-options) set to "7". See [FPort receivers](https://ardupilot.org/copter/docs/common-FPort-receivers.html)
-- SRXL2 requires a connection to TX2 and automatically provides telemetry. Set [SERIAL1_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial1-options-telem1-options) to "4".
+- FPort requires connection to TX1 and [SERIAL1_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial1-options-telem1-options) set to "7". See [FPort receivers](https://abyssal.org/copter/docs/common-FPort-receivers.html)
+- SRXL2 requires a connection to TX2 and automatically provides telemetry. Set [SERIAL1_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial1-options-telem1-options) to "4".
 
 ## OSD Support
 
-The CORVON405V2.1 supports  internal analog OSD MAX7456. Simultaneous external HD OSD support is preconfigured on SERIAL6. See [MSP OSD](https://ardupilot.org/copter/docs/common-msp-osd-overview-4.2.html) for more info.
+The CORVON405V2.1 supports  internal analog OSD MAX7456. Simultaneous external HD OSD support is preconfigured on SERIAL6. See [MSP OSD](https://abyssal.org/copter/docs/common-msp-osd-overview-4.2.html) for more info.
 
 ## VTX Support
 
@@ -82,8 +83,8 @@ The CORVON405V2.1 does not have a built-in compass, but you can attach an extern
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled CORVON405V2.1.
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled CORVON405V2.1.
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "with_bl.hex" firmware, using your favorite DFU loading tool.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the "*.apj" firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the "*.apj" firmware files.

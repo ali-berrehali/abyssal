@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 """
 Check that the shell completion scripts stay in sync with the options
@@ -18,7 +19,7 @@ always errors. Missing entries (accepted by the tool but not completed) are
 errors too, except for waf where the completion intentionally offers a
 curated subset, so they are only reported as warnings.
 
-Run from the ArduPilot root directory:
+Run from the Abyssal root directory:
 
   ./Tools/completion/check_completions.py
 

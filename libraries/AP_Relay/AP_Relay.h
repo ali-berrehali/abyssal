@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * AP_Relay.h
  *
@@ -29,7 +30,7 @@
 #endif
 
 /// @class	AP_Relay
-/// @brief	Class to manage the ArduPilot relay
+/// @brief	Class to manage the Abyssal relay
 class AP_Relay {
 #if AP_RELAY_DRONECAN_ENABLED
     // Allow DroneCAN to directly access private DroneCAN state

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ARK FPV Flight Controller
 
 [ARK Electronics](https://arkelectron.com/product/ark-fpv-flight-controller/)
@@ -211,12 +212,12 @@ This requires building custom firmware. See the [Loading Firmware](#loading-firm
 
 ## RC Input
 
-RC input is configured on the RX6 (UART6_RX) pin. It supports all RC protocols except PPM. See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details for a specific RC system. [SERIAL6_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) is set to “23”, by default, to enable this.
+RC input is configured on the RX6 (UART6_RX) pin. It supports all RC protocols except PPM. See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details for a specific RC system. [SERIAL6_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) is set to “23”, by default, to enable this.
 
 - SBUS/DSM/SRXL connects to the RX6 pin.
-- FPort requires connection to TX6 and [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to “7”.
-- CRSF also requires a TX6 connection, in addition to RX6, and automatically provides telemetry. Set [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options)
-- SRXL2 requires a connection to TX6 and automatically provides telemetry. Set [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) to “4”. =3.
+- FPort requires connection to TX6 and [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to “7”.
+- CRSF also requires a TX6 connection, in addition to RX6, and automatically provides telemetry. Set [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options)
+- SRXL2 requires a connection to TX6 and automatically provides telemetry. Set [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) to “4”. =3.
 
 ## Battery Monitoring
 
@@ -259,10 +260,10 @@ The VBAT pin on the same connector is a direct battery pass-through and is not c
 
 Initial firmware load can be done with DFU by plugging in USB with the
 BOOT button pressed. You can then load the bootloader using your favorite DFU tool.
-The bootloader can be found at [ArduPilot firmware server](https://firmware.ardupilot.org/Tools/Bootloaders/)
+The bootloader can be found at [Abyssal firmware server](https://firmware.abyssal.org/Tools/Bootloaders/)
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files*.
 
 Alternatively you can build the firmware from source

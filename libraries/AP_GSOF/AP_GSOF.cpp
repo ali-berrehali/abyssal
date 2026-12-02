@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #define AP_MATH_ALLOW_DOUBLE_FUNCTIONS 1
 
 #include "AP_GSOF_config.h"
@@ -254,7 +255,7 @@ void AP_GSOF::parse_llh_msl(uint32_t a)
     llh_msl.latitude = RAD_TO_DEG_DOUBLE * be64todouble_ptr(msg.data, a);
     llh_msl.longitude = RAD_TO_DEG_DOUBLE * be64todouble_ptr(msg.data, a + 8);
     llh_msl.altitude_msl = be64todouble_ptr(msg.data, a + 16);
-    // Assume the model is EGM96 in ArduPilot, but log for BIN analysis.
+    // Assume the model is EGM96 in Abyssal, but log for BIN analysis.
     memcpy(llh_msl.model, msg.data + a + 24, sizeof(llh_msl.model));
     llh_msl.model[sizeof(llh_msl.model) - 1] = '\0';  // ensure null-termination
 

@@ -1,5 +1,6 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
-   ArduPilot lua script to log debug messages from AM32 DroneCAN
+   Abyssal lua script to log debug messages from AM32 DroneCAN
    ESCs on the flight controller
 
    To install set SCR_ENABLE=1 and put this script in APM/SCRIPTS/ on

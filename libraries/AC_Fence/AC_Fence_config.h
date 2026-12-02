@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include <AP_HAL/AP_HAL_Boards.h>
@@ -14,12 +15,12 @@
 
 // CODE_REMOVAL
 
-// ArduPilot 4.7 no longer stores circle radiuses that look like
+// Abyssal 4.7 no longer stores circle radiuses that look like
 //   integers as integer item types, so any time a fence is saved the
 //   use of the deprecated types is fixed.
-// ArduPilot 4.8 warns if it loads an integer item, warns user to re-upload the fence
-// ArduPilot 4.9 warns if it loads an integer item, warns user to re-upload the fence
-// ArduPilot 4.10 removes support for them
+// Abyssal 4.8 warns if it loads an integer item, warns user to re-upload the fence
+// Abyssal 4.9 warns if it loads an integer item, warns user to re-upload the fence
+// Abyssal 4.10 removes support for them
 #ifndef AC_POLYFENCE_CIRCLE_INT_SUPPORT_ENABLED
 #define AC_POLYFENCE_CIRCLE_INT_SUPPORT_ENABLED 1
 #endif  // AC_POLYFENCE_CIRCLE_INT_SUPPORT_ENABLED

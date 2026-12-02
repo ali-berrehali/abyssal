@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
 Wrapper around elf_diff (https://github.com/noseglasses/elf_diff)
-to create a html report comparing an ArduPilot build across two
+to create a html report comparing an Abyssal build across two
 branches
 
 python3 -m pip install --user elf_diff weasyprint
@@ -10,8 +11,8 @@ python3 -m pip install --user elf_diff weasyprint
 AP_FLAKE8_CLEAN
 
 How to use?
-Starting in the ardupilot directory.
-~/ardupilot $ python Tools/scripts/size_compare_branches.py --branch=[PR_BRANCH_NAME] --vehicle=copter
+Starting in the abyssal directory.
+~/abyssal $ python Tools/scripts/size_compare_branches.py --branch=[PR_BRANCH_NAME] --vehicle=copter
 
 Output is placed into ELF_DIFF_[VEHICLE_NAME]
 '''
@@ -513,10 +514,10 @@ class SizeCompareBranches(BuildScriptBase):
                     elf_filename = 'iofirmware'
             esp32_elf_dirname = "esp-idf_build"
             if os.path.exists(os.path.join(elf_basedir, task.board, esp32_elf_dirname)):
-                bin_filename = "ardupilot.bin"
+                bin_filename = "abyssal.bin"
                 elf_dirname = esp32_elf_dirname
                 bin_dirname = elf_dirname
-                elf_filename = "ardupilot.elf"
+                elf_filename = "abyssal.elf"
             v["board_dir"] = os.path.join(elf_basedir, task.board)
             v["bin_dir"] = os.path.join(elf_basedir, task.board, bin_dirname)
             v["bin_filename"] = bin_filename

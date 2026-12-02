@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -177,7 +178,7 @@ uint16_t AP_Terrain::get_block_crc(struct grid_block &block)
     /*
       note that we exclude version_minor and any later bytes from the
       CRC to maintain backwards compatibility so old versions of
-      ArduPilot accept new terrain blocks
+      Abyssal accept new terrain blocks
      */
     uint16_t ret = crc16_ccitt((const uint8_t *)&block, offsetof(struct grid_block, version_minor), 0);
     block.crc = saved_crc;

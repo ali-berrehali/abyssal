@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -274,7 +275,7 @@ void AP_ExternalAHRS_SensAItion_Parser::decode_imu(const uint8_t* payload, Measu
     // Temp: (Raw * 0.008) + 20
     measurement.temperature_degc = ((float)temp_raw * 0.008f) + 20.0f;
 
-    // Mag: mGauss (Pass-through, ArduPilot expects mGauss)
+    // Mag: mGauss (Pass-through, Abyssal expects mGauss)
     measurement.magnetic_field_mgauss = Vector3f(mag_x_mgauss, mag_y_mgauss, mag_z_mgauss);
 
     // Baro: 0.1 Pa -> Pascal

@@ -1,4 +1,4 @@
-// Lockstep bridge between Renode virtual time and an ArduPilot physics
+// Lockstep bridge between Renode virtual time and an Abyssal physics
 // sidecar. Sensor models obtain an atomic, machine-scoped truth snapshot
 // from AP_PhysicsState so every value within a sample comes from one step.
 using System;
@@ -18,7 +18,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
 {
     public static class AP_SensorOrientation
     {
-        // ArduPilot IMU declarations describe the rotation from sensor axes
+        // Abyssal IMU declarations describe the rotation from sensor axes
         // to body axes. Physics truth is already in body axes, so peripheral
         // models need the inverse rotation when producing raw sensor samples.
         public static float[] BodyToSensor(float[] body, byte rotation)

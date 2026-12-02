@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -691,7 +692,7 @@ void AP_ADSB::handle_out_cfg(const mavlink_uavionix_adsb_out_cfg_t &packet)
 
 /*
  * handle incoming packet UAVIONIX_ADSB_OUT_CONTROL
- * allows a GCS to set the contents of the control message sent by ardupilot to the transponder
+ * allows a GCS to set the contents of the control message sent by abyssal to the transponder
  */
 void AP_ADSB::handle_out_control(const mavlink_uavionix_adsb_out_control_t &packet)
 {

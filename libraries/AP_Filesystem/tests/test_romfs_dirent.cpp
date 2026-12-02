@@ -1,8 +1,9 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   a ROMFS entry named longer than a directory entry holds must come back cut
   short and terminated, and reading it must not write outside its own entry.
   SITL embeds two such entries under autotest_fixtures/long_names, a file and
-  a directory, each with a 300 character name (see Tools/ardupilotwaf/boards.py)
+  a directory, each with a 300 character name (see Tools/abyssalwaf/boards.py)
  */
 
 #include <AP_gtest.h>

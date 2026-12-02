@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 /*
@@ -15,7 +16,7 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  Situational awareness for ArduPilot
+  Situational awareness for Abyssal
 
  - record a series of moving points in space which should be avoided
  - produce messages for GCS if a collision risk is detected

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 Fly Copter in SITL
 
@@ -8791,7 +8792,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
         )
 
     def get_system_clock_utc(self, time_seconds):
-        # this is a copy of ArduPilot's AP_RTC function!
+        # this is a copy of Abyssal's AP_RTC function!
         # separate time into ms, sec, min, hour and days but all expressed
         # in milliseconds
         time_ms = time_seconds * 1000
@@ -9735,7 +9736,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
 
     def SplineNavDelay(self):
         '''Test spline waypoint followed by NAV_DELAY with ignored time fields'''
-        # see https://github.com/ArduPilot/ardupilot/issues/34651 ;
+        # see https://github.com/Abyssal/abyssal/issues/34651 ;
         # NAV_DELAY's hour/min/sec of -1 were read as an altitude
         # for the spline's next control point
         self.start_flying_simple_relhome_mission([
@@ -10925,7 +10926,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
                     self.mav.mav.srcComponent = component
                     self.mav.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_GIMBAL, 0, 0, 0, 0)
                     self.mav.mav.gimbal_device_information_send(
-                        0, b"ArduPilot", b"Test", b"", 1, 1, component, 0, 0,
+                        0, b"Abyssal", b"Test", b"", 1, 1, component, 0, 0,
                         -math.pi, math.pi, -math.pi / 2, math.pi / 2, -math.pi, math.pi,
                         cap_flags2=mavutil.mavlink.GIMBAL_DEVICE_CAP_FLAGS_CAN_POINT_LOCATION_GLOBAL)
             finally:
@@ -11112,7 +11113,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
                 self.mav.mav.srcComponent = mavutil.mavlink.MAV_COMP_ID_GIMBAL
                 self.mav.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_GIMBAL, 0, 0, 0, 0)
                 self.mav.mav.gimbal_device_information_send(
-                    0, b"ArduPilot", b"Test", b"", 1, 1, 1, 0, 0,
+                    0, b"Abyssal", b"Test", b"", 1, 1, 1, 0, 0,
                     -math.pi, math.pi, -math.pi / 2, math.pi / 2, -math.pi, math.pi,
                     cap_flags2=mavutil.mavlink.GIMBAL_DEVICE_CAP_FLAGS_CAN_POINT_LOCATION_GLOBAL)
             finally:
@@ -11517,7 +11518,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
             collect(12)  # camera backends start looking for routes after 10s
             for name in ("camera", "private_camera"):
                 links[name].mav.camera_information_send(
-                    0, b"ArduPilot".ljust(32, b'\0'), b"RelayTest".ljust(32, b'\0'),
+                    0, b"Abyssal".ljust(32, b'\0'), b"RelayTest".ljust(32, b'\0'),
                     1, 0, 0, 0, 640, 480, 0, 0, 0, b"")
             collect()
 
@@ -11551,7 +11552,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
                 mavutil.mavlink.MAVLink_heartbeat_message(
                     mavutil.mavlink.MAV_TYPE_CAMERA, mavutil.mavlink.MAV_AUTOPILOT_INVALID, 0, 0, 0, 3),
                 mavutil.mavlink.MAVLink_camera_information_message(
-                    123, b"ArduPilot".ljust(32, b'\0'), b"RelayTest".ljust(32, b'\0'),
+                    123, b"Abyssal".ljust(32, b'\0'), b"RelayTest".ljust(32, b'\0'),
                     1, 0, 0, 0, 640, 480, 0, 0, 1, b"mftp://[;comp=200]/camera.xml", 154),
                 mavutil.mavlink.MAVLink_camera_settings_message(123, 1, 42, 17),
                 mavutil.mavlink.MAVLink_storage_information_message(123, 1, 1, 2, 100, 20, 80, 0, 0),
@@ -11597,7 +11598,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
 
             self.progress("Checking a camera in another system cannot inherit this FC's mount")
             links['private_camera'].mav.camera_information_send(
-                123, b"ArduPilot".ljust(32, b'\0'), b"Standalone".ljust(32, b'\0'),
+                123, b"Abyssal".ljust(32, b'\0'), b"Standalone".ljust(32, b'\0'),
                 1, 0, 0, 0, 640, 480, 0, 0, 0, b"", 0)
             collect(1)
             self.send_poll_message('CAMERA_INFORMATION')
@@ -11687,7 +11688,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
                 for camera in cameras:
                     camera.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_CAMERA, 0, 0, 0, 0)
                     camera.mav.camera_information_send(
-                        0, b"ArduPilot".ljust(32, b'\0'), b"Selectors".ljust(32, b'\0'),
+                        0, b"Abyssal".ljust(32, b'\0'), b"Selectors".ljust(32, b'\0'),
                         1, 0, 0, 0, 1920, 1080, 0, flags, 0, b"")
                 self.delay_sim_time(1, reason="discover cameras for selector tests")
 
@@ -11845,7 +11846,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
                 self.context_clear_collection('CAMERA_INFORMATION')
                 camera.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_CAMERA, mavutil.mavlink.MAV_AUTOPILOT_INVALID, 0, 0, 0)
                 camera.mav.camera_information_send(
-                    123, b"ArduPilot".ljust(32, b'\0'), b"ComponentTest".ljust(32, b'\0'),
+                    123, b"Abyssal".ljust(32, b'\0'), b"ComponentTest".ljust(32, b'\0'),
                     1, 0, 0, 0, 640, 480, 0, 0, 0, b"")
                 self.delay_sim_time(1, reason="collect configured camera relays")
                 for message_type in ('HEARTBEAT', 'CAMERA_INFORMATION'):
@@ -11906,7 +11907,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
                     raise NotAchievedException("Mixed camera discovery lost or duplicated the native endpoint")
 
                 camera.mav.camera_information_send(
-                    123, b"ArduPilot".ljust(32, b'\0'), b"Native".ljust(32, b'\0'),
+                    123, b"Abyssal".ljust(32, b'\0'), b"Native".ljust(32, b'\0'),
                     1, 0, 0, 0, 640, 480, 0, 0, 0, b"", 154)
                 camera.mav.camera_capture_status_send(123, 0, 1, 0, 456, 80, 7)
                 self.delay_sim_time(0.2, reason="cache native camera metadata")
@@ -11938,7 +11939,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
                             raise NotAchievedException("Native capture status mixed with FC camera")
 
                 camera.mav.camera_information_send(
-                    123, b"ArduPilot".ljust(32, b'\0'), b"Native".ljust(32, b'\0'),
+                    123, b"Abyssal".ljust(32, b'\0'), b"Native".ljust(32, b'\0'),
                     1, 0, 0, 0, 640, 480, 0, 0, 0, b"", 0)
                 self.delay_sim_time(1, reason="cache standalone camera information")
                 self.context_clear_collection('CAMERA_INFORMATION')
@@ -11969,7 +11970,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
 
         def camera_information(flags):
             camera_send(lambda: self.mav.mav.camera_information_send(
-                0, b"ArduPilot".ljust(32, b'\0'), b"Test".ljust(32, b'\0'), 1,
+                0, b"Abyssal".ljust(32, b'\0'), b"Test".ljust(32, b'\0'), 1,
                 0, 0, 0, 1920, 1080, 0, flags, 0, b""))
 
         for _ in range(15):
@@ -12063,7 +12064,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
                         self.mav.mav.srcComponent = mavutil.mavlink.MAV_COMP_ID_CAMERA + instance
                         self.mav.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_CAMERA, 0, 0, 0, 0)
                         self.mav.mav.camera_information_send(
-                            0, b"ArduPilot".ljust(32, b'\0'), b"Streams".ljust(32, b'\0'), 1,
+                            0, b"Abyssal".ljust(32, b'\0'), b"Streams".ljust(32, b'\0'), 1,
                             0, 0, 0, 1920, 1080, 0, 0, 0, b"")
                     self.delay_sim_time(1, reason="discover stream test cameras")
             finally:
@@ -12180,7 +12181,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
             lines = [
                 "%s %s RTSP/1.0" % (method, request_uri),
                 "CSeq: %u" % cseq,
-                "User-Agent: ArduPilot-AutoTest",
+                "User-Agent: Abyssal-AutoTest",
             ]
             if headers is not None:
                 lines.extend(headers)
@@ -12602,7 +12603,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
         definition = root.find('definition')
         if (root.tag != 'mavlinkcamera' or definition is None or
                 definition.get('version') != str(info.cam_definition_version) or
-                definition.findtext('model') != 'MT11' or definition.findtext('vendor') != 'ArduPilot'):
+                definition.findtext('model') != 'MT11' or definition.findtext('vendor') != 'Abyssal'):
             raise NotAchievedException("Invalid MT11 camera definition: %s" % data)
         burst_replies = [m for m in replies if m.payload[3] == mavftp_op.OP_Ack and
                          m.payload[5] == mavftp_op.OP_BurstReadFile]
@@ -12687,7 +12688,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
         info = self.poll_camera_message('CAMERA_INFORMATION', p2=1)
         vendor = bytes(info.vendor_name).split(b'\x00')[0].decode('utf-8')
         model = bytes(info.model_name).split(b'\x00')[0].decode('utf-8')
-        if vendor != "ArduPilot" or model != "MT11":
+        if vendor != "Abyssal" or model != "MT11":
             raise NotAchievedException(
                 "Unexpected MT11 identity: vendor=%s model=%s" %
                 (vendor, model))
@@ -15224,7 +15225,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
         '''
 
         '''
-        Reproduces https://github.com/ArduPilot/ardupilot/issues/33588 : starting from
+        Reproduces https://github.com/Abyssal/abyssal/issues/33588 : starting from
         a settled PosHold/LOITER hold, a single sustained roll or pitch stick input
         produces a non-monotonic, two-stage desired-attitude response - the desired
         attitude moves in the commanded direction, briefly reverses back towards its
@@ -16907,7 +16908,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
 
         self.start_subtest("Protocol %i: ensure that BATTERY_STATUS for electrical generator message looks right" % proto_ver)
         self.start_subsubtest("Protocol %i: Checking original voltage (electrical)" % proto_ver)
-        # ArduPilot spits out essentially uninitialised battery
+        # Abyssal spits out essentially uninitialised battery
         # messages until we read things from the battery:
         original_elec_m = self.wait_message_field_values('BATTERY_STATUS', {
             "charge_state": mavutil.mavlink.MAV_BATTERY_CHARGE_STATE_OK
@@ -16922,7 +16923,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
 
         self.start_subtest("Protocol %i: ensure that BATTERY_STATUS for fuel generator message looks right" % proto_ver)
         self.start_subsubtest("Protocol %i: Checking original voltage (fuel)" % proto_ver)
-        # ArduPilot spits out essentially uninitialised battery
+        # Abyssal spits out essentially uninitialised battery
         # messages until we read things from the battery:
         original_fuel_m = self.wait_message_field_values('BATTERY_STATUS', {
             "charge_state": mavutil.mavlink.MAV_BATTERY_CHARGE_STATE_OK
@@ -18017,7 +18018,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
             self.progress("Got (%s)" % str(m))
             want = distance_map[m.orientation]
             got = m.current_distance
-            # ArduPilot's floating point conversions make it imprecise:
+            # Abyssal's floating point conversions make it imprecise:
             delta = abs(want-got)
             if delta > 1:
                 self.progress(
@@ -20601,7 +20602,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
 
     def PositionWhenGPSIsZero(self):
         '''Ensure position doesn't zero when GPS lost'''
-        # https://github.com/ArduPilot/ardupilot/issues/14236
+        # https://github.com/Abyssal/abyssal/issues/14236
         self.progress("arm the vehicle and takeoff in Guided")
         self.takeoff(20, mode='GUIDED')
         self.progress("fly 50m North (or whatever)")
@@ -21269,7 +21270,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
 
     def RefindGPS(self):
         '''Refind the GPS and attempt to RTL rather than continue to land'''
-        # https://github.com/ArduPilot/ardupilot/issues/14236
+        # https://github.com/Abyssal/abyssal/issues/14236
         self.progress("arm the vehicle and takeoff in Guided")
         self.takeoff(50, mode='GUIDED')
         self.progress("fly 50m North (or whatever)")
@@ -21357,7 +21358,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
         '''Test GPS data injected via the GPS_INPUT MAVLink message (GPS_TYPE=MAV)'''
         # feed the first GPS instance over MAVLink rather than a simulated
         # serial backend.  Disable the simulated serial GPS so the only GPS
-        # data ArduPilot sees is what we inject below:
+        # data Abyssal sees is what we inject below:
         self.set_parameters({
             "GPS1_TYPE": 14,        # MAV
             "SIM_GPS1_ENABLE": 0,   # no simulated serial GPS
@@ -21383,7 +21384,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
                     return
                 self.count += 1
                 now_s = self.suite.get_sim_time_cached()
-                # an arbitrary but valid GPS week and ms-of-week; ArduPilot
+                # an arbitrary but valid GPS week and ms-of-week; Abyssal
                 # only requires week>0 and fix>=3 to apply jitter correction:
                 time_week = 2345
                 time_week_ms = int(now_s * 1000) % (7 * 86400 * 1000)
@@ -21410,7 +21411,7 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
         feeder = GPSInputFeeder(self)
         self.install_message_hook_context(feeder)
 
-        # confirm ArduPilot consumed the injected GPS:
+        # confirm Abyssal consumed the injected GPS:
         self.wait_gps_fix_type_gte(3, timeout=60, verbose=True)
         self.wait_gps_satellite_count("GPS_RAW_INT", 15, timeout=30)
 
@@ -28086,7 +28087,7 @@ return update, 1000
         return {
             "GroundEffectCompensation_takeOffExpected": "Flapping",
             "GroundEffectCompensation_touchDownExpected": "Flapping",
-            "FlyMissionTwice": "See https://github.com/ArduPilot/ardupilot/pull/18561",
+            "FlyMissionTwice": "See https://github.com/Abyssal/abyssal/pull/18561",
             "SMART_RTL_EnterLeave": "Causes a panic",
             "SMART_RTL_Repeat": "Currently fails due to issue with loop detection",
             "RTLStoppingDistanceSpeed": "Currently fails due to vehicle going off-course",

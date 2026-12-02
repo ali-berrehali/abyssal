@@ -1,6 +1,7 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   polynomial fitting class, originally written by Siddharth Bharat Purohit
-  re-worked for ArduPilot by Andrew Tridgell
+  re-worked for Abyssal by Andrew Tridgell
 */
 
 #include "polyfit.h"

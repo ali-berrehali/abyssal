@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Mount_config.h"
 
 #if HAL_MOUNT_STORM32SERIAL_ENABLED
@@ -180,7 +181,7 @@ void AP_Mount_SToRM32_serial::parse_reply() {
                 break;
             }
 
-            // Parse angles (Note: reversed pitch and yaw) to match ardupilot coordinate system
+            // Parse angles (Note: reversed pitch and yaw) to match abyssal coordinate system
             _current_angle.x = _buffer.data.imu1_roll;
             _current_angle.y = -_buffer.data.imu1_pitch;
             _current_angle.z = -_buffer.data.imu1_yaw;

@@ -1,14 +1,15 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 This is an example builder script that sets up a rover in Morse to
-be driven by ArduPilot.
+be driven by Abyssal.
 
-The rover has the basic set of sensors that ArduPilot needs
+The rover has the basic set of sensors that Abyssal needs
 
 To start the simulation use this:
 
   morse run rover_skid.py
 
-Then connect with ArduPilot like this:
+Then connect with Abyssal like this:
 
   sim_vehicle.py --model morse --console --map
 
@@ -38,7 +39,7 @@ camera.properties(Vertical_Flip=True)
 # we could optionally stream the video to a port
 #camera.add_stream('socket')
 
-# add sensors needed for ArduPilot operation to a vehicle
+# add sensors needed for Abyssal operation to a vehicle
 pose = Pose()
 vehicle.append(pose)
 

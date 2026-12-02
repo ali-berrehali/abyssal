@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_DDS_config.h"
 
 #if AP_DDS_ENABLED
@@ -8,7 +9,7 @@
 
 #include <AP_ExternalControl/AP_ExternalControl.h>
 
-bool AP_DDS_External_Control::handle_global_position_control(ardupilot_msgs_msg_GlobalPosition& cmd_pos)
+bool AP_DDS_External_Control::handle_global_position_control(abyssal_msgs_msg_GlobalPosition& cmd_pos)
 {
     auto *external_control = AP::externalcontrol();
     if (external_control == nullptr) {

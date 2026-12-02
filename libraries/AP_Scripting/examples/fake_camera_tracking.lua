@@ -1,10 +1,11 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
   Fake Camera Tracking
 
-  This script simulates camera tracking functionality within the ArduPilot
+  This script simulates camera tracking functionality within the Abyssal
   environment, useful for testing Ground Control Station (GCS) software. This
   script acts as a camera backend, so the user must set the CAM1_TYPE parameter
-  to 7 for this to work correctly. Additionally, since ArduPilot does not yet
+  to 7 for this to work correctly. Additionally, since Abyssal does not yet
   support CAMERA_TRACKING_IMAGE_STATUS, this handles all the MAVLink
   communication for communicating the tracking data to the GCS.
 

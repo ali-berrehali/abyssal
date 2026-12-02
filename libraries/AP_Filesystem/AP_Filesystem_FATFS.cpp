@@ -1,5 +1,6 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  ArduPilot filesystem interface for systems using the FATFS filesystem
+  Abyssal filesystem interface for systems using the FATFS filesystem
  */
 #include "AP_Filesystem_config.h"
 

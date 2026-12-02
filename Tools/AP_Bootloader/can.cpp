@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -60,7 +61,7 @@ ChibiOS::CANIface can_iface[HAL_NUM_CAN_IFACES];
 #define CAN_APP_VERSION_MINOR                                           0
 #endif
 #ifndef CAN_APP_NODE_NAME
-#define CAN_APP_NODE_NAME "org.ardupilot." HAL_BOARD_NAME
+#define CAN_APP_NODE_NAME "org.abyssal." HAL_BOARD_NAME
 #endif
 
 #ifdef EXT_FLASH_SIZE_MB

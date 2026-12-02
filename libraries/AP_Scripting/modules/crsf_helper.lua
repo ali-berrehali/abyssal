@@ -1,5 +1,6 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- crsf_helper.lua
--- A reusable helper library to simplify the creation of ArduPilot CRSF menus.
+-- A reusable helper library to simplify the creation of Abyssal CRSF menus.
 -- This library abstracts away the complexity of binary packing/unpacking and event loop management.
 -- Version 6.4: Adds default handling for COMMAND POLL requests in the event loop,
 --              ensuring state synchronization even if script callbacks ignore POLL.

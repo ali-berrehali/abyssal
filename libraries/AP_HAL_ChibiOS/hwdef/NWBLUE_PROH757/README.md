@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # NWBLUE_PROH757 Flight Controller
 
 The [NWBLUE_PROH757](https://nwblue.com/products/pro-h757-fpv-flight-controller) is a 30 x 30 mm multirotor flight controller built around the
@@ -200,7 +201,7 @@ than driving it directly.
 The default RC input is on UART4 (SERIAL4, J11). It supports all serial RC
 protocols (SBUS, CRSF/ELRS, DSM, FPort, SRXL2) except PPM. For
 bi-directional / half-duplex protocols the UART4 TX pin is also brought out on
-J11 pin 2. See [RC Systems](https://ardupilot.org/copter/docs/common-rc-systems.html)
+J11 pin 2. See [RC Systems](https://abyssal.org/copter/docs/common-rc-systems.html)
 for wiring and protocol-specific setup.
 
 - `SERIAL4_PROTOCOL` defaults to 23 (RC Input)
@@ -238,7 +239,7 @@ TIM2 and runs DShot without bi-directional telemetry.
 The 9 PWM outputs can be used as GPIOs (relays, buttons, RPM etc). To use them
 as GPIOs set the corresponding `SERVOx_FUNCTION` to -1.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - PWM1 50
 - PWM2 51
@@ -294,7 +295,7 @@ transceiver is enabled by default. CAN2 is not broken out on this carrier.
 
 ## Firmware
 
-Firmware for the NWBLUE_PROH757 can be found [here](https://firmware.ardupilot.org)
+Firmware for the NWBLUE_PROH757 can be found [here](https://firmware.abyssal.org)
 in sub-folders labeled `NWBLUE_PROH757`.
 
 ## Loading Firmware
@@ -304,5 +305,5 @@ bootloader button held. Then load the `with_bl.hex` firmware using your
 favourite DFU tool.
 
 Once the initial firmware is loaded, you can update the firmware using any
-ArduPilot ground station software. Updates should be done with the `*.apj`
+Abyssal ground station software. Updates should be done with the `*.apj`
 firmware files.

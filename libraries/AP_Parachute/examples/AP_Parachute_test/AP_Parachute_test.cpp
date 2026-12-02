@@ -1,10 +1,11 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  *       Example of AP_Parachute library.
  *       DIYDrones.com
  */
 
 #include <AP_Common/AP_Common.h>
-#include <AP_Math/AP_Math.h>            // ArduPilot Mega Vector/Matrix math Library
+#include <AP_Math/AP_Math.h>            // Abyssal Mega Vector/Matrix math Library
 #include <AP_Param/AP_Param.h>
 #include <AP_HAL/AP_HAL.h>
 #include <RC_Channel/RC_Channel.h>

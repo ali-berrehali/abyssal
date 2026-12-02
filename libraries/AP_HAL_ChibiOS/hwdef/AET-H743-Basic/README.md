@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AET-H743-Basic Flight Controller
 
 The AET-H743-Basic is a flight controller designed and produced by AeroEggTech
@@ -49,7 +50,7 @@ The AET-H743-Basic supports 2-6s Li battery input. It has 3 ways of BEC, which r
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "with_bl.hex" firmware, using your favorite DFU loading tool, such as Mission Planner.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the "\*.apj" firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the "\*.apj" firmware files.
 
 ## UART Mapping
 

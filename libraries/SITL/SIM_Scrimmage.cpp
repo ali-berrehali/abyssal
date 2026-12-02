@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -46,8 +47,8 @@ void Scrimmage::set_interface_ports(const char* address, const int port_in, cons
     fdm_port_in = port_in;
     fdm_port_out = port_out;
     fdm_address = address;
-    printf("ArduPilot sending to scrimmage on %s:%d\n",fdm_address, fdm_port_out);
-    printf("ArduPilot listening to scrimmage on %s:%d\n",fdm_address, fdm_port_in);
+    printf("Abyssal sending to scrimmage on %s:%d\n",fdm_address, fdm_port_out);
+    printf("Abyssal listening to scrimmage on %s:%d\n",fdm_address, fdm_port_in);
 
     recv_sock.bind(fdm_address, fdm_port_in);
 

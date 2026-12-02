@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CUAV-7-Nano Flight Controller
 
 The CUAV-7-Nano flight controller produced by [CUAV](https://www.cuav.net).
@@ -35,7 +36,7 @@ The TELEM1 and TELEM2 ports have RTS/CTS pins, the other UARTs do not have RTS/C
 
 ## RC Input
 
-RC input is configured on the RCIN pin, at one end of the servo rail, marked RCIN in the above diagram. All ArduPilot supported unidirectional RC protocols can be input here including PPM. For bi-directional or half-duplex protocols, such as CRSF/ELRS a full UART will have to be used.
+RC input is configured on the RCIN pin, at one end of the servo rail, marked RCIN in the above diagram. All Abyssal supported unidirectional RC protocols can be input here including PPM. For bi-directional or half-duplex protocols, such as CRSF/ELRS a full UART will have to be used.
 
 ## PWM Output
 
@@ -75,6 +76,6 @@ The CUAV-7-Nano has 6 analog inputs.
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled "CUAV-7-Nano".
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled "CUAV-7-Nano".
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.

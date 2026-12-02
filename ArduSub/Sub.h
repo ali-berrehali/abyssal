@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -500,7 +501,7 @@ private:
     void read_rangefinder(void);
     void terrain_update();
     void terrain_logging();
-    void init_ardupilot() override;
+    void init_abyssal() override;
     void get_scheduler_tasks(const AP_Scheduler::Task *&tasks,
                              uint8_t &task_count,
                              uint32_t &log_bit) override;

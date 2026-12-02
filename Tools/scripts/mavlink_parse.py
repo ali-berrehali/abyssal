@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
@@ -9,7 +10,7 @@ from itertools import chain
 from importlib import import_module
 from dataclasses import dataclass, astuple
 
-# MAVLink message sets included in ArduPilot, determined manually via recursion
+# MAVLink message sets included in Abyssal, determined manually via recursion
 # through https://mavlink.io/en/messages/ardupilotmega.html#mavlink-include-files
 class MAVLinkDialect(StrEnum):
     # in subset, superset, unknown order, for correct links
@@ -172,7 +173,7 @@ class MAVLinkDetector:
     }
         
     MAVLINK_URL = 'https://mavlink.io/en/messages/{dialect}.html#{message_name}'
-    ARDUPILOT_URL = 'https://github.com/ArduPilot/ardupilot/tree/{branch}/{source}'
+    ABYSSAL_URL = 'https://github.com/Abyssal/abyssal/tree/{branch}/{source}'
     EXPORT_FILETYPES = {
         'csv': 'csv',
         'markdown': 'md',
@@ -184,7 +185,7 @@ class MAVLinkDetector:
         ' of features and functionalities, but not all'
         ' [messages](https://mavlink.io/en/messages/) or'
         ' [commands](https://mavlink.io/en/services/command.html)'
-        ' are implemented by the ArduPilot ecosystem, or relevant to a'
+        ' are implemented by the Abyssal ecosystem, or relevant to a'
         ' particular autopilot firmware.\n\n'
         'This page is auto-generated from analysing the {vehicle} source'
         ' code, and provides an indication of which messages{commands} are'
@@ -429,7 +430,7 @@ class MAVLinkDetector:
                     ' and request individual messages be streamed at a'
                     ' specified rate.'
                 )
-            vehicle = self.vehicle.replace('ALL', 'ArduPilot')
+            vehicle = self.vehicle.replace('ALL', 'Abyssal')
              
             print(self.MARKDOWN_INTRO.format(
                 vehicle=vehicle, commands=commands, 
@@ -457,7 +458,7 @@ class MAVLinkDetector:
                     if source != 'UNSUPPORTED' and not source.startswith('SRn'):
                         folder = source.split('/')[0]
                         base = 'libraries/' if folder not in self.VEHICLES else '' 
-                        code_url = self.ARDUPILOT_URL.format(branch=branch,
+                        code_url = self.ABYSSAL_URL.format(branch=branch,
                                                              source=base+source)
                         source = f'[{source}]({code_url})'
                     if id_number is None:
@@ -467,7 +468,7 @@ class MAVLinkDetector:
 
     def export_rst(self, file, iterable, branch='master', header=None, 
                         use_intro=True, **extra_kwargs):
-        if header == 'ardupilot_wiki':
+        if header == 'abyssal_wiki':
             header = '\n'.join((
                 '.. _mavlink_support:',
                 '',
@@ -497,7 +498,7 @@ class MAVLinkDetector:
                     'It is also possible to manually request messages, and request'
                     ' individual messages be streamed at a specified rate.'
                 )
-            vehicle = self.vehicle.replace('ALL', 'ArduPilot')
+            vehicle = self.vehicle.replace('ALL', 'Abyssal')
              
             print(self.RST_INTRO.format(
                 vehicle=vehicle, commands=commands, 
@@ -527,7 +528,7 @@ class MAVLinkDetector:
                     if source != 'UNSUPPORTED' and not source.startswith('SRn'):
                         folder = source.split('/')[0]
                         base = 'libraries/' if folder not in self.VEHICLES else '' 
-                        code_url = self.ARDUPILOT_URL.format(branch=branch,
+                        code_url = self.ABYSSAL_URL.format(branch=branch,
                                                              source=base+source)
                         source = f'`{source} <{code_url}>`_'
                     if id_number is None:
@@ -602,7 +603,7 @@ if __name__ == '__main__':
             except AttributeError as e:
                 raise Exception(
                     'No --branch specified, and "git status" failed to find one.'
-                    'Please manually specify an ardupilot firmware branch for '
+                    'Please manually specify an abyssal firmware branch for '
                     'code source hyperlinks (e.g. Sub-4.1) or ensure this '
                     'repository copy is managed by git.'
                 )

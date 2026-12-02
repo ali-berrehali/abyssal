@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -70,7 +71,7 @@ const AP_Param::GroupInfo AP_MotorsHeli_Single::var_info[] = {
 
     // @Param: SW_LIN_SVO
     // @DisplayName: Linearize Swash Servos
-    // @Description: This linearizes the swashplate servo's mechanical output to account for nonlinear output due to arm rotation.  This requires a specific setup procedure to work properly.  The servo arm must be centered on the mechanical throw at the servo trim position and the servo trim position kept as close to 1500 as possible. Leveling the swashplate can only be done through the pitch links.  See the ardupilot wiki for more details on setup.
+    // @Description: This linearizes the swashplate servo's mechanical output to account for nonlinear output due to arm rotation.  This requires a specific setup procedure to work properly.  The servo arm must be centered on the mechanical throw at the servo trim position and the servo trim position kept as close to 1500 as possible. Leveling the swashplate can only be done through the pitch links.  See the abyssal wiki for more details on setup.
     // @Values: 0:Disabled,1:Enabled
     // @User: Standard
 
@@ -651,7 +652,7 @@ void AP_MotorsHeli_Single::heli_motors_param_conversions(void)
     }
 
     if (use_tail_RSC()) {
-        // PARAMETER_CONVERSION - Added: Jun-2026 for ArduPilot-4.8
+        // PARAMETER_CONVERSION - Added: Jun-2026 for Abyssal-4.8
         // New parameter added to allow users to specify Tail RSC ramp time.  Thus
         // if the tail rsc is being used then the H_RSC_RAMP_TIME is assigned to the
         // H_TAIL_RAMP_TIME parameter.

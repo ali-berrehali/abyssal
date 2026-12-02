@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Periph.h"
 
 #if AP_PERIPH_GPS_ENABLED

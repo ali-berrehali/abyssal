@@ -1,6 +1,6 @@
 include ../MatekL431/hwdef.inc
 
-define CAN_APP_NODE_NAME "org.ardupilot.MatekL431-BDShot"
+define CAN_APP_NODE_NAME "org.abyssal.MatekL431-BDShot"
 
 define HAL_USE_ADC FALSE
 

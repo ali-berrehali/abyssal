@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include <hwdef.h>
@@ -34,7 +35,7 @@
 #endif
 
 #ifndef AP_STATEDIR
-    #define HAL_BOARD_STATE_DIRECTORY "/var/lib/ardupilot"
+    #define HAL_BOARD_STATE_DIRECTORY "/var/lib/abyssal"
 #else
     #define HAL_BOARD_STATE_DIRECTORY AP_STATEDIR
 #endif

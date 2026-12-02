@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SkySakura H743 Flight Controller
 
 The SkySakura H743 is a flight controller produced by [SkySakuraRC]
@@ -101,7 +102,7 @@ PWM13 provides external NeoPixel LED support.
 
 ## Firmware
 
-Firmware can bee found on the [firmware server](https://firmware.ardupilot.org) in the "SkySakuraH743"  folders
+Firmware can bee found on the [firmware server](https://firmware.abyssal.org) in the "SkySakuraH743"  folders
 
 ## Loading Firmware
 
@@ -110,5 +111,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

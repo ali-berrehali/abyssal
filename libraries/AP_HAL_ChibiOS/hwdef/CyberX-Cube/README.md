@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CyberX-Cube Flight Controller
 
 The CyberX-Cube is manufactured by [CyberCraft International Limited](http://int.woocoo.vip/).
@@ -64,7 +65,7 @@ The TELEM1/TELEM2/TELEM3 ports have RTS/CTS flow-control pins; the other UARTs d
 
 RC input is configured on the port marked DSM/SBUS RC (via the IO co-processor) and PPM IN, and supports all unidirectional RC protocols.
 
-For bi-directional or half-duplex protocols, such as CRSF/ELRS, a full UART should be used with its `SERIALx_PROTOCOL` set to 23. See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details for each protocol.
+For bi-directional or half-duplex protocols, such as CRSF/ELRS, a full UART should be used with its `SERIALx_PROTOCOL` set to 23. See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details for each protocol.
 
 ## SBUS OUT
 
@@ -92,7 +93,7 @@ Channels within the same group need to use the same output rate. If any channel 
 
 ## GPIOs
 
-All PWM outputs can be used as GPIOs (relays, camera, RPM, etc.). To use them you need to set the output's SERVOx_FUNCTION to -1. The GPIO numbering for the PIN variables in ArduPilot is:
+All PWM outputs can be used as GPIOs (relays, camera, RPM, etc.). To use them you need to set the output's SERVOx_FUNCTION to -1. The GPIO numbering for the PIN variables in Abyssal is:
 
 - A1  50
 - A2  51
@@ -125,7 +126,7 @@ SPI6 is not enabled in the standard firmware, so the SPI6 connector can only be 
 
 ## Ethernet
 
-The board provides a 100Mbps Ethernet port (ETH connector). See [Networking](https://ardupilot.org/copter/docs/common-network.html) for setup.
+The board provides a 100Mbps Ethernet port (ETH connector). See [Networking](https://abyssal.org/copter/docs/common-network.html) for setup.
 
 ## Battery Monitoring
 
@@ -157,8 +158,8 @@ The safety switch is disabled by default.
 
 ## Firmware
 
-Firmware for the CyberX-Cube can be found [here](https://firmware.ardupilot.org/) in sub-folders labeled "CyberX-Cube".
+Firmware for the CyberX-Cube can be found [here](https://firmware.abyssal.org/) in sub-folders labeled "CyberX-Cube".
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of `*.apj` firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of `*.apj` firmware files with any Abyssal compatible ground station.

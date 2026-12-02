@@ -410,7 +410,7 @@ DEF DEF_VEHICLE Robot {
     ]
   }
   rotationStep 0.261799
-  controller "ardupilot_SITL_QUAD"
+  controller "abyssal_SITL_QUAD"
   supervisor TRUE
   controllerArgs [
     "-p"

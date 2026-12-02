@@ -2,12 +2,13 @@
  * getopt_long() -- long options parser
  *
  * Portions Copyright (c) 1987, 1993, 1994
+// Copyright (C) 2026 Ali Berrehail
  * The Regents of the University of California.  All rights reserved.
  *
  * Portions Copyright (c) 2003
  * PostgreSQL Global Development Group
  *
- * Simple conversion to C++ by Andrew Tridgell for ArduPilot. Based on
+ * Simple conversion to C++ by Andrew Tridgell for Abyssal. Based on
  * getopt_long.cpp from ccache
  *
  * Redistribution and use in source and binary forms, with or without

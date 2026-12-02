@@ -1,4 +1,4 @@
-// Receiver and analyser for ArduPilot LightTelemetry output.
+// Receiver and analyser for Abyssal LightTelemetry output.
 using System;
 using Antmicro.Renode.Core;
 using Antmicro.Renode.Peripherals.Miscellaneous;

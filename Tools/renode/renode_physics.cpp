@@ -1,5 +1,6 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  Standalone lockstep server adapting ArduPilot's existing SITL physics
+  Standalone lockstep server adapting Abyssal's existing SITL physics
   models to the Renode physics protocol.
  */
 

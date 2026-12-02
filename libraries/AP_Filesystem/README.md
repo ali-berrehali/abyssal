@@ -1,7 +1,8 @@
-# AP_Filesystem: The ArduPilot virtual filesystem layer
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# AP_Filesystem: The Abyssal virtual filesystem layer
 
-AP_Filesystem is a filesystem abstraction for ArduPilot that gives
-ArduPilot access to both local filesystems on the flight controller
+AP_Filesystem is a filesystem abstraction for Abyssal that gives
+Abyssal access to both local filesystems on the flight controller
 and a set of virtual filesystem abstractions.
 
 This document is primarily intended to document the VFS interfaces
@@ -9,7 +10,7 @@ available to ground station authors via the MAVLink FTP transport.
 
 ## MAVLink FTP
 
-ArduPilot implements the FILE_TRANSFER_PROTOCOL MAVLink message to
+Abyssal implements the FILE_TRANSFER_PROTOCOL MAVLink message to
 allow for remote file operations. This protocol allows a GCS to
 transfer files to and from a flight controller. It also allows the GCS
 to access some special purpose VFS interfaces for efficient access to

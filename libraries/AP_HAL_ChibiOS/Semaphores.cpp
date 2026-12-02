@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -92,7 +93,7 @@ BinarySemaphore::BinarySemaphore(bool initial_state) :
     auto *sem = (binary_semaphore_t *)_lock;
     /*
       the initial_state in ChibiOS binary semaphores is 'taken', so we
-      need to negate it for the ArduPilot semantics
+      need to negate it for the Abyssal semantics
      */
     chBSemObjectInit(sem, !initial_state);
 }

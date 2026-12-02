@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # VTOL QuickTune
 
 This script implements a fast VTOL tuning system for multicopters and
@@ -113,7 +114,7 @@ oscillation.
 ## Operation
 
 First you should setup harmonic notch filtering using the guide in the
-ArduPilot wiki. This tuning system relies on you already having
+Abyssal wiki. This tuning system relies on you already having
 reduced gyro noise using the harmonic notch filter. It will fail if
 your noise is too high.
 

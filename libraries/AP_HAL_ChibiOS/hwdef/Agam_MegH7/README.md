@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Agam MegH7 v1.2 Flight Controller
 
 The Agam MegH7 is a flight controller manufactured by
@@ -216,7 +217,7 @@ SRXL2, IBUS).
 
 The required `SERIALx_OPTIONS` value (invert/half-duplex/etc.) depends on
 the receiver protocol — see
-[RC Protocols](https://ardupilot.org/copter/docs/common-rc-systems.html) for
+[RC Protocols](https://abyssal.org/copter/docs/common-rc-systems.html) for
 the settings needed for your specific receiver.
 
 The Digital VTX connector also carries an SBUS input, wired to SERIAL3, for
@@ -287,7 +288,7 @@ enabled by default.
 
 The CC pin is a GPIO (pin 88) and is assigned by default to RELAY2
 functionality. This pin can be controlled via GCS, or by RC transmitter using
-the [Auxiliary Function](https://ardupilot.org/copter/docs/common-auxiliary-functions.html)
+the [Auxiliary Function](https://abyssal.org/copter/docs/common-auxiliary-functions.html)
 feature (`RCx_OPTION` = 34).
 
 ## HD VTX Support
@@ -373,11 +374,11 @@ the right-hand edge of the board:
 
 |LED  |Colour |GPIO |Function                                    |
 |-----|-------|-----|--------------------------------------------|
-|LED0 |Blue   | 90  |ArduPilot notify, and bootloader activity   |
-|LED1 |Red    | 91  |ArduPilot notify                            |
+|LED0 |Blue   | 90  |Abyssal notify, and bootloader activity   |
+|LED1 |Red    | 91  |Abyssal notify                            |
 
 Both are active low. The pins are driven low at power-up, so the LEDs light
-before ArduPilot starts and the notification patterns then take over. LED0 is
+before Abyssal starts and the notification patterns then take over. LED0 is
 also the bootloader's LED, so it is the one that flashes while firmware is
 being loaded.
 
@@ -464,12 +465,12 @@ Rated input: 2S-8S LiPo.
 ## Firmware
 
 Firmware for the Agam MegH7 is available from the
-[ArduPilot firmware server](https://firmware.ardupilot.org) under the
+[Abyssal firmware server](https://firmware.abyssal.org) under the
 `Agam_MegH7` target.
 
 ## Loading Firmware
 
-To load ArduPilot firmware, hold the boot button or pull the boot pad low
+To load Abyssal firmware, hold the boot button or pull the boot pad low
 while powering up the board. Then use the STM32CubeProgrammer app or other
 DFU utility to load the `Agam_MegH7_bl.bin` file. Subsequently, a GCS can
 update firmware using the `*.apj` files.

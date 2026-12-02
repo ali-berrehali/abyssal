@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # HGLRC H743 EVO Flight Controller
 
 The HGLRC H743 EVO is an STM32H743-based flight controller for FPV
@@ -36,7 +37,7 @@ Available from the [HGLRC flight controller store](https://www.hglrc.com/collect
 
 ## UART Mapping
 
-| ArduPilot port | Connector/function | Default use |
+| Abyssal port | Connector/function | Default use |
 |---|---|---|
 | SERIAL0 | USB | MAVLink2 |
 | SERIAL1 | UART1 | MSP DisplayPort |
@@ -56,7 +57,7 @@ SERIAL2 is configured by default for serial RC input and supports protocols such
 
 SERIAL4 RX is pinned out on the VTX connector for an optional DJI SBUS connection. To use it, set `SERIAL4_PROTOCOL` to `23` and set `SERIAL2_PROTOCOL` to a value other than `23`. PPM input is not supported.
 
-See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for other protocols and `SERIALx_OPTIONS` values.
+See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for other protocols and `SERIALx_OPTIONS` values.
 
 ## Motor and Servo Outputs
 
@@ -110,8 +111,8 @@ Relay 3 selects between the CAM1 and CAM2 video inputs. Assign an RC channel the
 
 ## Firmware
 
-Firmware for the HGLRC H743 EVO can be found at [firmware.ardupilot.org](https://firmware.ardupilot.org) under the `HGLRC_H743_EVO` folder.
+Firmware for the HGLRC H743 EVO can be found at [firmware.abyssal.org](https://firmware.abyssal.org) under the `HGLRC_H743_EVO` folder.
 
 ## Loading Firmware
 
-To load ArduPilot firmware, hold the boot button or pad low while powering up the board. Then use STM32CubeProgrammer or another DFU utility to load the `HGLRC_H743_EVO_bl.bin` file. Subsequently, a ground control station can update firmware using the `*.apj` files.
+To load Abyssal firmware, hold the boot button or pad low while powering up the board. Then use STM32CubeProgrammer or another DFU utility to load the `HGLRC_H743_EVO_bl.bin` file. Subsequently, a ground control station can update firmware using the `*.apj` files.

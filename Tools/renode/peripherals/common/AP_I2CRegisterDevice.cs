@@ -1,4 +1,4 @@
-// Reusable 8-bit register-pointer I2C peripheral for ArduPilot sensor models.
+// Reusable 8-bit register-pointer I2C peripheral for Abyssal sensor models.
 using System;
 using Antmicro.Renode.Peripherals.I2C;
 

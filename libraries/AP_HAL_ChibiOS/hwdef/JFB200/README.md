@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # JFB-200 Flight Controller
 
 JFB-200 flight controller of [JAE](https://www.jae.com/Motion_Sensor_Control/eVTOL/FlightController/)  
@@ -56,7 +57,7 @@ The TELEM1, TELEM2 and TELEM3 ports have RTS/CTS pins, the other UARTs do not ha
 RC input is configured on the port marked RCIN/UART.  
 This connector supports all RC unidirectional RC protocols. Two cables are available for this port.  
 To use software binding of Spektrum satellite receivers you need to use the Spektrum satellite cable.
-To use bi-directional protocols such as CRSF/ELRS, a full UART must be used instead. UART8 is pre-configured for these RC inputs. See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for more details.
+To use bi-directional protocols such as CRSF/ELRS, a full UART must be used instead. UART8 is pre-configured for these RC inputs. See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for more details.
 
 ## PWM Output
 
@@ -104,7 +105,7 @@ Due to potential interference the board is usually used with an external I2C com
 PWM 1-8 can be used as GPIO outputs only for relays,etc.  
 PMW 9-16 can be used as GPIOs for relays, buttons, RPM etc.  
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:  
+The numbering of the GPIOs for PIN variables in Abyssal is:  
 
 - PWM(1)  50
 - PWM(2)  51
@@ -145,10 +146,10 @@ The JFB-200 has 10 analog inputs
 The JFB-200 has 4 I2C interfaces.
 I2C 3 is for internal only.
 
-- the internal I2C port  is bus 3 in ArduPilot (I2C3 in hardware)
-- the port labelled GPS1 is bus 1 in ArduPilot (I2C1 in hardware)
-- the port labelled GPS2 is bus 2 in ArduPilot (I2C2 in hardware)
-- the port labelled I2C  is bus 4 in ArduPilot (I2C4 in hardware)
+- the internal I2C port  is bus 3 in Abyssal (I2C3 in hardware)
+- the port labelled GPS1 is bus 1 in Abyssal (I2C1 in hardware)
+- the port labelled GPS2 is bus 2 in Abyssal (I2C2 in hardware)
+- the port labelled I2C  is bus 4 in Abyssal (I2C4 in hardware)
 
 ## CAN
 
@@ -380,7 +381,7 @@ Molex picoblade 5024430670
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled "JFB200".  
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled "JFB200".  
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.  
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.  
 The JFB-200 can be booted into DFU mode using a dedicated adapter.

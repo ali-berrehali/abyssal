@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   driver for TI CC2500 radio
 
@@ -529,7 +530,7 @@ bool AP_Radio_cc2500::handle_SRT_packet(const uint8_t *packet)
     chan_new[1] = pkt->chan2 + 1000 + ((pkt->chan_high&0x30)<<4);
     chan_new[2] = pkt->chan3 + 1000 + ((pkt->chan_high&0x0C)<<6);
     chan_new[3] = pkt->chan4 + 1000 + ((pkt->chan_high&0x03)<<8);
-    // we map the buttons onto two PWM channels for ease of integration with ArduPilot
+    // we map the buttons onto two PWM channels for ease of integration with Abyssal
     chan_new[4] = 1000 + (pkt->buttons & 0x7) * 100;
     chan_new[5] = 1000 + (pkt->buttons >> 3) * 100;
 

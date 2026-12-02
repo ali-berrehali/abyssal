@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /// @file	AP_MotorsSingle.h
 /// @brief	Motor and Servo control class for Singlecopters
 #pragma once
@@ -7,7 +8,7 @@
 #if AP_MOTORS_SINGLE_ENABLED
 
 #include <AP_Common/AP_Common.h>
-#include <AP_Math/AP_Math.h>        // ArduPilot Mega Vector/Matrix math Library
+#include <AP_Math/AP_Math.h>        // Abyssal Mega Vector/Matrix math Library
 #include "AP_MotorsMulticopter.h"
 
 // feedback direction

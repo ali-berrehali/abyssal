@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Third-party notices
 
 ## Renode and Emul8-derived files
@@ -14,7 +15,7 @@ The following files are adapted from Renode or its predecessor, Emul8:
 Copyright (c) Antmicro <www.antmicro.com>. These files are distributed under
 the [MIT licence](https://github.com/antmicro/renode/blob/v1.16.1/LICENSE).
 The platform sources came from Renode 1.16.1 and
-[ArduPilot's Renode fork](https://github.com/ArduPilot/renode/tree/2a060779f4e2b87d1ae7238a041d858369818805).
+[Abyssal's Renode fork](https://github.com/Abyssal/renode/tree/2a060779f4e2b87d1ae7238a041d858369818805).
 
 ## Cortex-M debugger patch
 
@@ -35,7 +36,7 @@ read FAT images without platform-specific host utilities. pyfatfs is copyright
 ## STMicroelectronics CMSIS-SVD files
 
 The following STMicroelectronics CMSIS-SVD deliverables are hosted in the
-[ArduPilot Renode SVD data directory][svd-data] outside the source tree:
+[Abyssal Renode SVD data directory][svd-data] outside the source tree:
 
 - `STM32F103.svd.gz`, `STM32F105.svd.gz`, `STM32F303.svd.gz`
 - `STM32F405.svd.gz`, `STM32F407.svd.gz`, `STM32F412.svd.gz`,
@@ -56,9 +57,9 @@ to develop and debug software for the identified STMicroelectronics devices.
 The H723 and H757 files are sourced from the pinned
 [Open-CMSIS-Pack STM32H7 device family pack][h7-dfp-source] and distributed
 under the [Apache License 2.0][h7-dfp-license]. For H757, the CM7 description
-is used because ArduPilot executes on that core.
+is used because Abyssal executes on that core.
 
-[svd-data]: https://firmware.ardupilot.org/Tools/Renode/data/SVD/
+[svd-data]: https://firmware.abyssal.org/Tools/Renode/data/SVD/
 [cmsis-svd-source]: https://github.com/cmsis-svd/cmsis-svd-data/tree/40327a4d2dff0992682be2872aaa6e096f35d2f4/data/STMicro
 [st-eula]: https://github.com/cmsis-svd/cmsis-svd-data/blob/40327a4d2dff0992682be2872aaa6e096f35d2f4/data/STMicro/License.html
 [h7-dfp-source]: https://github.com/Open-CMSIS-Pack/STM32H7xx_DFP/tree/058af2e871a1ee2f203459f8780c02741079ba5a/CMSIS/SVD

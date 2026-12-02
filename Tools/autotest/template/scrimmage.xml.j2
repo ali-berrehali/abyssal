@@ -76,13 +76,13 @@
     <controller>DirectController</controller>
 
     <!-- Use this settings in SITL -->
-    <autonomy to_ardupilot_port="{% if e.to_ardupilot_port %}{{ e.to_ardupilot_port }}{% else %}9003{% endif %}"
-              from_ardupilot_port="{% if e.from_ardupilot_port %}{{ e.from_ardupilot_port }}{% else %}9002{% endif %}"
-              to_ardupilot_ip="{% if e.to_ardupilot_ip %}{{ e.to_ardupilot_ip }}{% else %}127.0.0.1{% endif %}"
+    <autonomy to_abyssal_port="{% if e.to_abyssal_port %}{{ e.to_abyssal_port }}{% else %}9003{% endif %}"
+              from_abyssal_port="{% if e.from_abyssal_port %}{{ e.from_abyssal_port }}{% else %}9002{% endif %}"
+              to_abyssal_ip="{% if e.to_abyssal_ip %}{{ e.to_abyssal_ip }}{% else %}127.0.0.1{% endif %}"
     {% if plane %}
-        >ArduPilot</autonomy>
+        >Abyssal</autonomy>
     <!-- Use this settings in HIL through mavproxy -->
-    <!-- <autonomy to_ardupilot_port="5501" from_ardupilot_port="5502" mavproxy_mode="true">ArduPilot</autonomy> -->
+    <!-- <autonomy to_abyssal_port="5501" from_abyssal_port="5502" mavproxy_mode="true">Abyssal</autonomy> -->
     <!-- <motion_model drawVel="0" drawAngVel="0" drawAcc="0" use_launcher="1" launch_time="60" launch_accel="200">${motion_model=JSBSimControl}</motion_model> -->
     <motion_model drawVel="0" drawAngVel="0" drawAcc="0">{% if e.motion_model %}{{ e.motion_model }}{% else %}JSBSimControl{% endif %}</motion_model>
     <script_name>rascal_no_autopilot.xml</script_name>
@@ -92,7 +92,7 @@
                [ motor_1 1 1000 +2000    346.41 1200.0 +1 ]
                [ motor_2 2 1000 +2000    346.41 1200.0 +1 ]
                [ motor_3 3 1000 +2000    346.41 1200.0 +1 ]"
-        >ArduPilot</autonomy>
+        >Abyssal</autonomy>
     <motion_model write_csv="true">{% if e.motion_model %}{{ e.motion_model }}{% else %}Multirotor{% endif %}</motion_model>
     <visual_model>{% if e.visual_model %}{{ e.visual_model }}{% else %}iris{% endif %}</visual_model>
     {% endif %}

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Lectron Pi5 Autopilot
 
 ![Lectron Pi5 Autopilot](lectron_pi5_autopilot.png)
@@ -127,7 +128,7 @@ The CM switches are located on the top face next to the GPS2 connector, labeled 
 
 Unidirectional RC protocols (PPM, S.BUS) can be connected via the SBUS/RC input connector, which auto-detects PPM or S.BUS. Spektrum satellite receivers are not supported on this connector. The SBUS/RC input connector also carries an RSSI analog input, shared with the SBUS servo output.
 
-The RCIN pin, which by default is mapped to a timer input, can be used for all ArduPilot supported receiver protocols, except CRSF/ELRS and SRXL2, which require a true UART connection. However, FPort, when connected in this manner, will only provide RC without telemetry.
+The RCIN pin, which by default is mapped to a timer input, can be used for all Abyssal supported receiver protocols, except CRSF/ELRS and SRXL2, which require a true UART connection. However, FPort, when connected in this manner, will only provide RC without telemetry.
 
 To allow CRSF and embedded telemetry available in FPort, CRSF, and SRXL2 receivers, a full UART (see [UART Mapping](#flight-controller-uart-mapping)), such as TELEM1, would need to be used for receiver connections. Below are example setups for the SERIALn parameters of the UART used.
 
@@ -137,7 +138,7 @@ To allow CRSF and embedded telemetry available in FPort, CRSF, and SRXL2 receive
 - CRSF requires `SERIALn_OPTIONS` be set to `0`.
 - SRXL2 requires `SERIALn_OPTIONS` be set to `4` and connects only the TX pin.
 
-Any UART can be used for RC system connections in ArduPilot and is compatible with all protocols except PPM. See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details.
+Any UART can be used for RC system connections in Abyssal and is compatible with all protocols except PPM. See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details.
 
 ## PWM Output
 
@@ -194,7 +195,7 @@ The IMU heater can be controlled with the `BRD_HEAT_TARG` parameter, in degrees 
 
 The auxiliary PWM ports and some pin can be used as GPIOs (relays, buttons, RPM etc).
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - FMU_CH_1 50
 - FMU_CH_2 51
@@ -216,7 +217,7 @@ The numbering of the GPIOs for PIN variables in ArduPilot is:
 
 ## Analog Inputs
 
-The only externally available analog input is the RSSI input on the SBUS/RC connector, which is read on the IO co-processor (STM32F103), not the FMU. In ArduPilot this maps to analog pin 103
+The only externally available analog input is the RSSI input on the SBUS/RC connector, which is read on the IO co-processor (STM32F103), not the FMU. In Abyssal this maps to analog pin 103
 
 To use analog RSSI: set RSSI_TYPE = 1 and RSSI_ANA_PIN = 103.
 
@@ -234,9 +235,9 @@ Pin 1 of each port is marked in red.
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled "Lectron-Pi5-H7".
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled "Lectron-Pi5-H7".
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of \*.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of \*.apj firmware files with any Abyssal compatible ground station.
 
 ### Reflashing the bootloader over SWD (advanced)
 

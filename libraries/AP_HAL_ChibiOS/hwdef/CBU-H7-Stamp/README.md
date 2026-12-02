@@ -1,6 +1,7 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CBUnmanned H743 Stamp
 
-The [CBUnmanned H743 Stamp](https://cbunmanned.com/store) is a flight controller loosely based on the FMUv6 standards & is designed for low volume OEMs as a drop in way to add ArduPilot to their custom hardware builds. It is a part of CBUnmanned's wider ["Stamp" Eco-System](https://cbunmanned.com), which brings together all the typical avionics hardware into a neat custom carrier PCB. Mounting footprints and symbols are available along with examples of basic usage on the  [Wiki](https://wiki.cbunmanned.com/).
+The [CBUnmanned H743 Stamp](https://cbunmanned.com/store) is a flight controller loosely based on the FMUv6 standards & is designed for low volume OEMs as a drop in way to add Abyssal to their custom hardware builds. It is a part of CBUnmanned's wider ["Stamp" Eco-System](https://cbunmanned.com), which brings together all the typical avionics hardware into a neat custom carrier PCB. Mounting footprints and symbols are available along with examples of basic usage on the  [Wiki](https://wiki.cbunmanned.com/).
 
 ![H743StampFront&Back](H743_SD.png "H743FB")
 
@@ -52,7 +53,7 @@ The [CBUnmanned H743 Stamp](https://cbunmanned.com/store) is a flight controller
 
 ### UART Mapping
 
- Ardupilot -> STM32
+ Abyssal -> STM32
 
 - SERIAL0 -> USB
 - SERIAL1 -> USART1
@@ -138,7 +139,7 @@ The Stamp requires a stable 5v supply input of at least 1.5A. This directly powe
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.
 
 Firmware Target = CBU-H7-Stamp
 

@@ -171,7 +171,7 @@ PD7 BARO_CS CS
 # PD10 FRAM_CS CS
 
 # SPI device table. The DEVID values are chosen to match the PX4 port
-# of ArduPilot so users don't need to re-do their accel and compass calibrations
+# of Abyssal so users don't need to re-do their accel and compass calibrations
 # when moving to ChibiOS
 SPIDEV ms5611_int  SPI2 DEVID3  BARO_CS    MODE3  20*MHZ  20*MHZ
 # SPIDEV mpu9250     SPI1 DEVID4  MPU9250_CS MODE3   2*MHZ   4*MHZ //future use

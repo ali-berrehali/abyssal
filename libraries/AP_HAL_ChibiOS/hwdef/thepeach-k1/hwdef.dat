@@ -236,7 +236,7 @@ define HAL_DEFAULT_INS_FAST_SAMPLE 3
 # one baro
 BARO MS5611 SPI:ms5611
 
-# This adds a C define which sets up the ArduPilot architecture
+# This adds a C define which sets up the Abyssal architecture
 # define. Any line starting with 'define' is copied literally as
 # a #define in the hwdef.h header.
 define HAL_CHIBIOS_ARCH_FMUV3 1
@@ -275,5 +275,5 @@ DMA_PRIORITY USART6* SPI*
 # List of files to put in ROMFS. For fmuv3 we need an IO firmware so
 # we can automatically update the IOMCU firmware on boot. The format
 # is "ROMFS ROMFS-filename source-filename". Paths are relative to the
-# ardupilot root.
+# abyssal root.
 ROMFS io_firmware.bin Tools/IO_Firmware/iofirmware_lowpolh.bin

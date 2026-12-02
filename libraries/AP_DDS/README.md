@@ -1,8 +1,9 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Testing with DDS/micro-Ros
 
 ## Architecture
 
-ArduPilot contains the DDS Client library, which can run as SITL. Then, the DDS application runs a ROS 2 node, an eProsima Integration Service, and the MicroXRCE Agent. The two systems communicate over serial or UDP.
+Abyssal contains the DDS Client library, which can run as SITL. Then, the DDS application runs a ROS 2 node, an eProsima Integration Service, and the MicroXRCE Agent. The two systems communicate over serial or UDP.
 
 ```mermaid
 ---
@@ -12,7 +13,7 @@ graph LR
 
   subgraph Linux Computer
 
-    subgraph ArduPilot SITL
+    subgraph Abyssal SITL
       veh[sim_vehicle.py] <--> xrceClient[EProsima Micro XRCE DDS Client]
       xrceClient <--> port1[udp:2019]
     end
@@ -35,7 +36,7 @@ graph LR
 
   subgraph Linux Computer
 
-    subgraph ArduPilot SITL
+    subgraph Abyssal SITL
       veh[sim_vehicle.py] <--> xrceClient[EProsima Micro XRCE DDS Client]
       xrceClient <--> port1[devUSB1]
     end
@@ -52,10 +53,10 @@ graph LR
 
 ## Installation
 
-While DDS support in ArduPilot is mostly through git submodules,
+While DDS support in Abyssal is mostly through git submodules,
 you must install Micro XRCE DDS Gen and create a workspace.
 
-Follow the wiki [here](https://ardupilot.org/dev/docs/ros2.html)
+Follow the wiki [here](https://abyssal.org/dev/docs/ros2.html)
 to set up your environment.
 
 ### Serial Only: Set up serial for SITL with DDS
@@ -67,9 +68,9 @@ sudo apt-get update
 sudo apt-get install socat
 ```
 
-## Setup ardupilot for SITL with DDS
+## Setup abyssal for SITL with DDS
 
-Set up your [SITL](https://ardupilot.org/dev/docs/setting-up-sitl-on-linux.html).
+Set up your [SITL](https://abyssal.org/dev/docs/setting-up-sitl-on-linux.html).
 Run the simulator with the following command. If using UDP, the only parameter you need to set it `DDS_ENABLE`.
 
 | Name | Description | Default |
@@ -80,7 +81,7 @@ Run the simulator with the following command. If using UDP, the only parameter y
 | SERIAL1_PROTOCOL | Set this to 45 to use DDS on the serial port | 0 |
 
 ```console
-# Wipe params till you see "AP: ArduPilot Ready"
+# Wipe params till you see "AP: Abyssal Ready"
 # Select your favorite vehicle type
 sim_vehicle.py -w -v ArduPlane --console -DG --enable-DDS
 
@@ -97,7 +98,7 @@ param set DDS_ENABLE 0
 REBOOT
 ```
 
-## Using the ROS 2 CLI to Read ArduPilot Data
+## Using the ROS 2 CLI to Read Abyssal Data
 
 After your setup is complete, do the following:
 
@@ -114,11 +115,11 @@ Next, follow the associated section for your chosen transport, and finally you c
 - Run the microROS agent
 
   ```console
-  cd ardupilot/libraries/AP_DDS
+  cd abyssal/libraries/AP_DDS
   ros2 run micro_ros_agent micro_ros_agent udp4 -p 2019
   ```
 
-- Run SITL (remember to kill any terminals running ardupilot SITL beforehand)
+- Run SITL (remember to kill any terminals running abyssal SITL beforehand)
 
   ```console
   sim_vehicle.py -v ArduPlane -DG --console --enable-DDS
@@ -138,15 +139,15 @@ Next, follow the associated section for your chosen transport, and finally you c
 - Run the microROS agent
 
   ```console
-  cd ardupilot/libraries/AP_DDS
+  cd abyssal/libraries/AP_DDS
   # assuming we are using tty/pts/2 for DDS Application
   ros2 run micro_ros_agent micro_ros_agent serial -b 115200 -D /dev/pts/2
   ```
 
-- Run SITL (remember to kill any terminals running ardupilot SITL beforehand)
+- Run SITL (remember to kill any terminals running abyssal SITL beforehand)
 
   ```console
-  # assuming we are using /dev/pts/1 for ArduPilot SITL
+  # assuming we are using /dev/pts/1 for Abyssal SITL
   sim_vehicle.py -v ArduPlane -DG --console --enable-DDS -A "--serial1=uart:/dev/pts/1"
   ```
 
@@ -156,7 +157,7 @@ You should be able to see the agent here and view the data output.
 
 ```bash
 $ ros2 node list
-/ardupilot_dds
+/abyssal_dds
 ```
 
 Depending on what's configured, you will see something similar to this:
@@ -164,7 +165,7 @@ Depending on what's configured, you will see something similar to this:
 ```bash
 $ ros2 topic list -v
 Published topics:
- * /ap/airspeed [ardupilot_msgs/msg/Airspeed] 1 publisher
+ * /ap/airspeed [abyssal_msgs/msg/Airspeed] 1 publisher
  * /ap/battery [sensor_msgs/msg/BatteryState] 1 publisher
  * /ap/clock [rosgraph_msgs/msg/Clock] 1 publisher
  * /ap/geopose/filtered [geographic_msgs/msg/GeoPoseStamped] 1 publisher
@@ -172,8 +173,8 @@ Published topics:
  * /ap/imu/experimental/data [sensor_msgs/msg/Imu] 1 publisher
  * /ap/navsat [sensor_msgs/msg/NavSatFix] 1 publisher
  * /ap/pose/filtered [geometry_msgs/msg/PoseStamped] 1 publisher
- * /ap/rc [ardupilot_msgs/msg/Rc] 1 publisher
- * /ap/status [ardupilot_msgs/msg/Status] 1 publisher
+ * /ap/rc [abyssal_msgs/msg/Rc] 1 publisher
+ * /ap/status [abyssal_msgs/msg/Status] 1 publisher
  * /ap/tf_static [tf2_msgs/msg/TFMessage] 1 publisher
  * /ap/time [builtin_interfaces/msg/Time] 1 publisher
  * /ap/twist/filtered [geometry_msgs/msg/TwistStamped] 1 publisher
@@ -181,14 +182,14 @@ Published topics:
  * /rosout [rcl_interfaces/msg/Log] 1 publisher
 
 Subscribed topics:
- * /ap/cmd_gps_pose [ardupilot_msgs/msg/GlobalPosition] 1 subscriber
+ * /ap/cmd_gps_pose [abyssal_msgs/msg/GlobalPosition] 1 subscriber
  * /ap/cmd_vel [geometry_msgs/msg/TwistStamped] 1 subscriber
  * /ap/joy [sensor_msgs/msg/Joy] 1 subscriber
  * /ap/tf [tf2_msgs/msg/TFMessage] 1 subscriber
  * /clock [rosgraph_msgs/msg/Clock] 1 subscriber
 ```
 
-For a full list of interfaces, see [here](https://ardupilot.org/dev/docs/ros2-interfaces.html).
+For a full list of interfaces, see [here](https://abyssal.org/dev/docs/ros2-interfaces.html).
 
 ```bash
 $ ros2 topic hz /ap/time
@@ -231,30 +232,30 @@ List the available services:
 
 ```bash
 $ ros2 service list -t
-/ap/arm_motors [ardupilot_msgs/srv/ArmMotors]
-/ap/mode_switch [ardupilot_msgs/srv/ModeSwitch]
+/ap/arm_motors [abyssal_msgs/srv/ArmMotors]
+/ap/mode_switch [abyssal_msgs/srv/ModeSwitch]
 /ap/prearm_check [std_srvs/srv/Trigger]
-/ap/experimental/takeoff [ardupilot_msgs/srv/Takeoff]
+/ap/experimental/takeoff [abyssal_msgs/srv/Takeoff]
 ```
 
 Call the arm motors service:
 
 ```bash
-$ ros2 service call /ap/arm_motors ardupilot_msgs/srv/ArmMotors "{arm: True}"
-requester: making request: ardupilot_msgs.srv.ArmMotors_Request(arm=True)
+$ ros2 service call /ap/arm_motors abyssal_msgs/srv/ArmMotors "{arm: True}"
+requester: making request: abyssal_msgs.srv.ArmMotors_Request(arm=True)
 
 response:
-ardupilot_msgs.srv.ArmMotors_Response(result=True)
+abyssal_msgs.srv.ArmMotors_Response(result=True)
 ```
 
 Call the mode switch service:
 
 ```bash
-$ ros2 service call /ap/mode_switch ardupilot_msgs/srv/ModeSwitch "{mode: 4}"
-requester: making request: ardupilot_msgs.srv.ModeSwitch_Request(mode=4)
+$ ros2 service call /ap/mode_switch abyssal_msgs/srv/ModeSwitch "{mode: 4}"
+requester: making request: abyssal_msgs.srv.ModeSwitch_Request(mode=4)
 
 response:
-ardupilot_msgs.srv.ModeSwitch_Response(status=True, curr_mode=4)
+abyssal_msgs.srv.ModeSwitch_Response(status=True, curr_mode=4)
 ```
 
 Call the prearm check service:
@@ -274,11 +275,11 @@ std_srvs.srv.Trigger_Response(success=True, message='Vehicle is Armable')
 Call the takeoff service:
 
 ```bash
-$ ros2 service call /ap/experimental/takeoff ardupilot_msgs/srv/Takeoff "{alt: 10.5}"
-requester: making request: ardupilot_msgs.srv.Takeoff_Request(alt=10.5)
+$ ros2 service call /ap/experimental/takeoff abyssal_msgs/srv/Takeoff "{alt: 10.5}"
+requester: making request: abyssal_msgs.srv.Takeoff_Request(alt=10.5)
 
 response:
-ardupilot_msgs.srv.Takeoff_Response(status=True)
+abyssal_msgs.srv.Takeoff_Response(status=True)
 ```
 
 ## Commanding using ROS 2 Topics
@@ -298,33 +299,33 @@ publisher: beginning loop
 publishing #1: sensor_msgs.msg.Joy(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=0, nanosec=0), frame_id=''), axes=[0.0, 0.0, 0.0, 0.0], buttons=[])
 ```
 
-- `/ap/cmd_gps_pose` (type `ardupilot_msgs/msg/GlobalPosition`): sends
+- `/ap/cmd_gps_pose` (type `abyssal_msgs/msg/GlobalPosition`): sends
 
 a waypoint to head to when the selected mode is GUIDED.
 
 ```bash
-ros2 topic pub /ap/cmd_gps_pose ardupilot_msgs/msg/GlobalPosition "{latitude: 34, longitude: 118, altitude: 1000}"
+ros2 topic pub /ap/cmd_gps_pose abyssal_msgs/msg/GlobalPosition "{latitude: 34, longitude: 118, altitude: 1000}"
 
 publisher: beginning loop
-publishing #1: ardupilot_msgs.msg.GlobalPosition(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=0, nanosec=0), frame_id=''), coordinate_frame=0, type_mask=0, latitude=34.0, longitude=118.0, altitude=1000.0, velocity=geometry_msgs.msg.Twist(linear=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.0), angular=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.0)), acceleration_or_force=geometry_msgs.msg.Twist(linear=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.0), angular=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.0)), yaw=0.0)
+publishing #1: abyssal_msgs.msg.GlobalPosition(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=0, nanosec=0), frame_id=''), coordinate_frame=0, type_mask=0, latitude=34.0, longitude=118.0, altitude=1000.0, velocity=geometry_msgs.msg.Twist(linear=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.0), angular=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.0)), acceleration_or_force=geometry_msgs.msg.Twist(linear=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.0), angular=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.0)), yaw=0.0)
 ```
 
 ## Clock Synchronisation
 
-When running in a simulated environment, The master simulation clock (usually ``/clock``) needs to be provided to Ardupilot to ensure ArduPilot's topics
+When running in a simulated environment, The master simulation clock (usually ``/clock``) needs to be provided to Abyssal to ensure Abyssal's topics
 have the correct timestamp. This ensure that any sensor fusion (or similar) nodes in ROS 2 fuse the correct data.
 
-ArduPilot SITL uses the standard ROS2 parameter of ``--use-sim-time <true|false>``. If ``true`` ArduPilot will automatically attempt
-to subscribe to ``/clock`` topic and use this for the timestamping of DDS topics. If this is unsuccessful, ArduPilot
+Abyssal SITL uses the standard ROS2 parameter of ``--use-sim-time <true|false>``. If ``true`` Abyssal will automatically attempt
+to subscribe to ``/clock`` topic and use this for the timestamping of DDS topics. If this is unsuccessful, Abyssal
 will use it's own internal clock.
 
-In either case, ArduPilot will publish the clock to ``/ap/clock`` (or ``/ap/vN/clock`` if namespacing is used).
+In either case, Abyssal will publish the clock to ``/ap/clock`` (or ``/ap/vN/clock`` if namespacing is used).
 
 ## Contributing to `AP_DDS` library
 
-### Adding DDS messages to ArduPilot
+### Adding DDS messages to Abyssal
 
-Unlike the use of ROS 2 `.msg` files, since ArduPilot supports native DDS, the message files follow [OMG IDL DDS v4.2](https://www.omg.org/spec/IDL/4.2/PDF).
+Unlike the use of ROS 2 `.msg` files, since Abyssal supports native DDS, the message files follow [OMG IDL DDS v4.2](https://www.omg.org/spec/IDL/4.2/PDF).
 This package is intended to work with any `.idl` file complying with those extensions.
 
 Over time, these restrictions will ideally go away.
@@ -332,7 +333,7 @@ Over time, these restrictions will ideally go away.
 To get a new IDL file from ROS 2, follow the below process. Note this assumes ROS 2 Jazzy. If using ROS 2 Humble, replace the ``jazzy`` with ``humble`` in the code block.
 
 ```bash
-cd ardupilot
+cd abyssal
 source /opt/ros/jazzy/setup.bash
 
 # Find the IDL file
@@ -347,8 +348,8 @@ cp /opt/ros/jazzy/share/builtin_interfaces/msg/Time.idl libraries/AP_DDS/Idl/bui
 # Build the code again with the `--enable-DDS` flag as described above
 ```
 
-If the message is custom for ardupilot, first create the ROS message in `Tools/ros2/ardupilot_msgs/msg/GlobalPosition.msg`.
-Then, build ardupilot_msgs with colcon.
+If the message is custom for abyssal, first create the ROS message in `Tools/ros2/abyssal_msgs/msg/GlobalPosition.msg`.
+Then, build abyssal_msgs with colcon.
 Finally, copy the IDL folder from the install directory into the source tree.
 
 ### Rules for adding topics and services
@@ -368,8 +369,8 @@ for DDS. The table below provides some example mappings:
 | --- | --- |
 | `rosgraph_msgs::msg::Clock` | `rosgraph_msgs::msg::dds_::Clock_` |
 | `sensor_msgs::msg::NavSatFix` | `sensor_msgs::msg::dds_::NavSatFix_` |
-| `ardupilot_msgs::srv::ArmMotors_Request` | `ardupilot_msgs::srv::dds_::ArmMotors_Request_` |
-| `ardupilot_msgs::srv::ArmMotors_Response` | `ardupilot_msgs::srv::dds_::ArmMotors_Response_` |
+| `abyssal_msgs::srv::ArmMotors_Request` | `abyssal_msgs::srv::dds_::ArmMotors_Request_` |
+| `abyssal_msgs::srv::ArmMotors_Response` | `abyssal_msgs::srv::dds_::ArmMotors_Response_` |
 
 Note that a service interface always requires a Request / Response pair.
 
@@ -396,8 +397,8 @@ The table below provides example mappings for topics and services
 | ap/navsat | rt/ap/navsat |
 | ap/arm_motors | rq/ap/arm_motorsRequest, rr/ap/arm_motorsReply |
 
-Refer to existing mappings in [`AP_DDS_Topic_Table`](https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_DDS/AP_DDS_Topic_Table.h)
-and [`AP_DDS_Service_Table`](https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_DDS/AP_DDS_Service_Table.h)
+Refer to existing mappings in [`AP_DDS_Topic_Table`](https://github.com/Abyssal/abyssal/blob/master/libraries/AP_DDS/AP_DDS_Topic_Table.h)
+and [`AP_DDS_Service_Table`](https://github.com/Abyssal/abyssal/blob/master/libraries/AP_DDS/AP_DDS_Service_Table.h)
 for additional details.
 
 ### Development Requirements
@@ -413,10 +414,10 @@ Pre-commit is used for other things like formatting python and XML code.
 This will run the tools automatically when you commit. If there are changes, just add them back your staging index and commit again.
 
 1. Install [pre-commit](https://pre-commit.com/#installation) python package.
-1. Install ArduPilot's hooks in the root of the repo, then commit like normal
+1. Install Abyssal's hooks in the root of the repo, then commit like normal
 
   ```bash
-  cd ardupilot
+  cd abyssal
   pre-commit install
   git commit
   ```
@@ -450,14 +451,14 @@ Then run the Micro ROS agent
 ```bash
 cd /path/to/ros2_ws
 source install/setup.bash
-cd src/ardupilot/libraries/AP_DDS
-ros2 run micro_ros_agent micro_ros_agent serial -b 115200 -D /dev/serial/by-id/usb-ArduPilot_Pixhawk6X_210028000151323131373139-if02
+cd src/abyssal/libraries/AP_DDS
+ros2 run micro_ros_agent micro_ros_agent serial -b 115200 -D /dev/serial/by-id/usb-Abyssal_Pixhawk6X_210028000151323131373139-if02
 ```
 
 If connection fails, instead of running the Micro ROS agent, debug the stream
 
 ```bash
-python3 -m serial.tools.miniterm /dev/serial/by-id/usb-ArduPilot_Pixhawk6X_210028000151323131373139-if02  115200 --echo --encoding hexlify
+python3 -m serial.tools.miniterm /dev/serial/by-id/usb-Abyssal_Pixhawk6X_210028000151323131373139-if02  115200 --echo --encoding hexlify
 ```
 
 The same steps can be done for physical serial ports once the above works to isolate software and hardware issues.

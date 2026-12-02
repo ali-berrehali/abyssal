@@ -1,6 +1,7 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- luacheck: globals mavlink gcs param Parameter arming i2c
 -- Exercise the actual script reply paths with narrow and wide source IDs.
--- Run by test.Rover.ScriptingMAVLink using ArduPilot's embedded Lua.
+-- Run by test.Rover.ScriptingMAVLink using Abyssal's embedded Lua.
 -- Upper-half system IDs are returned as signed 32-bit integers by this Lua.
 assert(string.packsize('j') == 4 and string.packsize('n') == 4)
 local mav = require('MAVLink/mavlink_msgs')

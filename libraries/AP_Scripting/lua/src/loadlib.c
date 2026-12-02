@@ -2,6 +2,7 @@
 ** $Id: loadlib.c,v 1.130.1.1 2017/04/19 17:20:42 roberto Exp $
 ** Dynamic library loader for Lua
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 **
 ** This module contains an implementation of loadlib for Unix systems
 ** that have dlfcn, an implementation for Windows, and a stub for other
@@ -74,7 +75,7 @@ static const int CLIBS = 0;
 /*
 ** unload library 'lib'
 */
-#if !defined(ARDUPILOT_BUILD)
+#if !defined(ABYSSAL_BUILD)
 static void lsys_unloadlib (void *lib);
 #endif
 
@@ -229,7 +230,7 @@ static lua_CFunction lsys_sym (lua_State *L, void *lib, const char *sym) {
 
 #define DLMSG	"dynamic libraries not enabled; check your Lua installation"
 
-#if !defined(ARDUPILOT_BUILD)
+#if !defined(ABYSSAL_BUILD)
 static void lsys_unloadlib (void *lib) {
   (void)(lib);  /* not used */
 }
@@ -345,7 +346,7 @@ static void addtoclib (lua_State *L, const char *path, void *plib) {
 ** __gc tag method for CLIBS table: calls 'lsys_unloadlib' for all lib
 ** handles in list CLIBS
 */
-#if !defined(ARDUPILOT_BUILD)
+#if !defined(ABYSSAL_BUILD)
 static int gctm (lua_State *L) {
   lua_Integer n = luaL_len(L, 1);
   for (; n >= 1; n--) {  /* for each handle, in reverse order */
@@ -514,7 +515,7 @@ static int searcher_Lua (lua_State *L) {
 ** fails, it also tries "luaopen_Y".) If there is no ignore mark,
 ** look for a function named "luaopen_modname".
 */
-#if !defined(ARDUPILOT_BUILD)
+#if !defined(ABYSSAL_BUILD)
 static int loadfunc (lua_State *L, const char *filename, const char *modname) {
   const char *openfunc;
   const char *mark;
@@ -576,7 +577,7 @@ static void findloader (lua_State *L, const char *name) {
   luaL_Buffer msg;  /* to build error message */
   luaL_buffinit(L, &msg);
   lua_pushstring(L, name);
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
   // since we only use lua modules there's no point
   // in searching for C or other types of modules
   // so we just call the lua searcher
@@ -757,7 +758,7 @@ static const luaL_Reg ll_funcs[] = {
   {NULL, NULL}
 };
 
-#if !defined(ARDUPILOT_BUILD)
+#if !defined(ABYSSAL_BUILD)
 static void createsearcherstable (lua_State *L) {
   static const lua_CFunction searchers[] =
     {searcher_preload, searcher_Lua, searcher_C, searcher_Croot, NULL};
@@ -797,7 +798,7 @@ LUAMOD_API int luaopen_package (lua_State *L) {
   luaL_newlib(L, pk_funcs);  /* create 'package' table */
   // createsearcherstable(L);
   /* set paths */
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
   setpath(L, "path", LUA_PATH_VAR, lua_get_modules_path());
 #else
   setpath(L, "path", LUA_PATH_VAR, LUA_PATH_DEFAULT);

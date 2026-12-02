@@ -1,6 +1,7 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- runcam_on_arm.lua: start and stop video recording on arm/disarm
 --
--- ArduPilot can turn a RUNCAM on and off with a TX switch if you set
+-- Abyssal can turn a RUNCAM on and off with a TX switch if you set
 -- its function to 78:RunCamControl. This script uses
 -- `rc:run_aux_function()' to start and stop the camera without human
 -- intervention or a separate RC channel.

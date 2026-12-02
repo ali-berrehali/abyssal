@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
    example script to test lua socket API
 --]]
@@ -536,7 +537,7 @@ local function Client(sock, idx)
       local error_message
       local response_value
 
-      if header_value(header_vars, 'x-ardupilot-webui') ~= 'parameter-set' then
+      if header_value(header_vars, 'x-abyssal-webui') ~= 'parameter-set' then
          error_message = "Invalid request"
       elseif not name or #name == 0 or #name > 16 or not string.match(name, "^[A-Z0-9_]+$") then
          error_message = "Invalid parameter name"
@@ -912,7 +913,7 @@ local function Client(sock, idx)
 
       if ACTION_PAGES[path] ~= nil then
          DEBUG(string.format("Running ACTION %s", path))
-         if header_value(header_vars, 'x-ardupilot-webui') ~= 'action' then
+         if header_value(header_vars, 'x-abyssal-webui') ~= 'action' then
             self.send_header(400, "Bad Request", {["Content-Type"]="text/plain;charset=UTF-8"})
             self.sendstring("Invalid request")
             return

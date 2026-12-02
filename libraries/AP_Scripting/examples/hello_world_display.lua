@@ -1,5 +1,6 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- This script is an example of printing to a display via scripting
--- Connect a supported display to the autopilot, and configure the NTF_DISPLAY_TYPE parameter seen at https://ardupilot.org/copter/docs/common-display-onboard.html
+-- Connect a supported display to the autopilot, and configure the NTF_DISPLAY_TYPE parameter seen at https://abyssal.org/copter/docs/common-display-onboard.html
 -- The notify:send_text(text, row) method will override default on the display, disabling the default messages
 
 local switchTimeA

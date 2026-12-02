@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Mount_config.h"
 
 #if HAL_MOUNT_SIYI_ENABLED
@@ -1164,7 +1165,7 @@ void AP_Mount_Siyi::request_thermal_minmax()
 #endif
 
 /*
-  send ArduPilot attitude and position to gimbal
+  send Abyssal attitude and position to gimbal
 */
 void AP_Mount_Siyi::send_attitude_position(void)
 {

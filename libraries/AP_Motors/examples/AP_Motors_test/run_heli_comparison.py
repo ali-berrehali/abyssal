@@ -1,7 +1,8 @@
+# Copyright (C) 2026 Ali Berrehail
 # Script that automatically runs multipoint output comparison for all AP_Motors_Heli frames
 # To prove equivalence when doing restructuring PR's
 #
-# Run from "ardupilot" directory
+# Run from "abyssal" directory
 # Run the command below. The first argument is the number of commits to rewind the HEAD to get the "old"
 # comparison point.  This should rewind back past all of the commits you have added
 #

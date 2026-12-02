@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -108,7 +109,7 @@ void AP_LTM_Telem::init() {};
 void AP_DEVO_Telem::init() {};
 #endif
 
-void ReplayVehicle::init_ardupilot(void)
+void ReplayVehicle::init_abyssal(void)
 {
     // we pass an empty log structure, filling the structure in with
     // either the format present in the log (if we do not emit the

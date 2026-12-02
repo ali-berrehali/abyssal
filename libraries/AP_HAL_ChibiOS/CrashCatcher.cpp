@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2018 Adam Green (https://github.com/adamgreen)
+// Copyright (C) 2026 Ali Berrehail
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- * Adapted for ArduPilot.
+ * Adapted for Abyssal.
  */
 
 #include <AP_HAL/AP_HAL.h>

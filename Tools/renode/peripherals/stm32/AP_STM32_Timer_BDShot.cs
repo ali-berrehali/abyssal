@@ -1,7 +1,7 @@
 //
 // Bidirectional DShot bridge for one STM32 timer group.
 //
-// Outbound DShot frames are decoded from ArduPilot's interleaved TIMx_DMAR
+// Outbound DShot frames are decoded from Abyssal's interleaved TIMx_DMAR
 // buffer when the update DMA stream is enabled and sent to an external ESC
 // simulator over UDP. Replies are turned back into input-capture edge
 // timestamps and written through the capture DMA stream the firmware armed,
@@ -19,7 +19,7 @@
 // frame (12 bit eRPM/EDT value and 4 bit CRC).
 //
 // Renode's STM32 timer does not implement DCR, so the capture channel is
-// taken from the one channel ArduPilot leaves enabled in input mode, and its
+// taken from the one channel Abyssal leaves enabled in input mode, and its
 // CCxS selection says which pin of the pair it samples.
 //
 // An external ESC runs in another process, so a reply is used by the next
@@ -497,7 +497,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         private const int DshotBits = 16;
         private const uint DshotWords = (DshotPreamble + DshotBits) * Channels;
         private const int GcrBits = 20;
-        // ArduPilot sets the capture prescaler for 16 ticks per GCR bit
+        // Abyssal sets the capture prescaler for 16 ticks per GCR bit
         private const uint CaptureTick = 16;
         private const int ReceiveTimeoutMs = 100;
         private const int ErrorRetryMs = 10;

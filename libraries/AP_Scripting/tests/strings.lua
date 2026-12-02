@@ -3,6 +3,7 @@
 --[[
 *****************************************************************************
 * Copyright (C) 1994-2016 Lua.org, PUC-Rio.
+-- Copyright (C) 2026 Ali Berrehail
 *
 * Permission is hereby granted, free of charge, to any person obtaining
 * a copy of this software and associated documentation files (the
@@ -25,7 +26,7 @@
 *****************************************************************************
 ]]
 
--- This code is copied from https://github.com/lua/tests and slightly modified to work within ArduPilot
+-- This code is copied from https://github.com/lua/tests and slightly modified to work within Abyssal
 
 -- luacheck: ignore 581 (Negation of a relational operator - operator can be flipped)
 

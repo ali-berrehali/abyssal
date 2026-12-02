@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # RadiolinkF405 Flight Controller
 
 The RadiolinkF405 is a flight controller produced by [RadioLink](https://www.radiolink.com/).
@@ -32,7 +33,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 ## RC Input
 
 RC input is configured on the R2 (UART2_RX) pin for most RC unidirectional protocols except SBUS which should be applied at the SBUS pin. PPM is not supported.
-For CRSF/ELRS/SRXL2 connection of the receiver to T2 will also be required. See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for more info
+For CRSF/ELRS/SRXL2 connection of the receiver to T2 will also be required. See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for more info
 
 ## OSD Support
 
@@ -82,7 +83,7 @@ The RadiolinkF405 does not have a builtin compass, but you can attach an externa
 
 ## Firmware
 
-Firmware for the RadiolinkF405 is available from [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the `RadiolinkF405` target.
+Firmware for the RadiolinkF405 is available from [Abyssal Firmware Server](https://firmware.abyssal.org) under the `RadiolinkF405` target.
 
 ## Loading Firmware
 

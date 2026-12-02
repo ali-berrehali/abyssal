@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -97,7 +98,7 @@
 #define AP_PARAM_FLAG_INFO_POINTER  (1<<4)
 
 // this parameter is visible to GCS via mavlink but should never be
-// set by anything other than the ArduPilot code responsible for its
+// set by anything other than the Abyssal code responsible for its
 // use.
 #define AP_PARAM_FLAG_INTERNAL_USE_ONLY (1<<5)
 

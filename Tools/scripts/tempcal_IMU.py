@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
@@ -153,7 +154,7 @@ class Coefficients:
     
 
 class OnlineIMUfit:
-    '''implement the online learning used in ArduPilot'''
+    '''implement the online learning used in Abyssal'''
     def __init__(self):
         pass
 

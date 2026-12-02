@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # FlyFishRC F405 Flight Controller
 
 The FlyFishRC F405 is a flight controller produced by [FlyFishRC](https://www.flyfishrc.com/).
@@ -56,7 +57,7 @@ one serial port can be used for RC input.
 This board has no timer-based RC input pin, so PPM is not supported.
 
 FPort requires using a Bi-directional inverter, see
-[Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html)
+[Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html)
 for details on this and on other specific RC systems.
 
 ## OSD Support
@@ -103,7 +104,7 @@ assigned by default to RELAY1. Connect the video transmitter supply between the
 adjacent `10V` pad and the `SW-G` pad, which RELAY1 switches to ground. It is off at
 boot, so the video transmitter is not powered until the relay is turned on. This relay
 can be controlled either from the GCS or using a transmitter channel (see
-[auxiliary functions](https://ardupilot.org/copter/docs/common-auxiliary-functions.html)).
+[auxiliary functions](https://abyssal.org/copter/docs/common-auxiliary-functions.html)).
 
 ## 10V / BAT Jumper
 
@@ -158,7 +159,7 @@ rails. `MCU` and `GYO` are the two autopilot-controlled status LEDs.
 ## Loading Firmware
 
 Firmware for this board can be found at the
-[ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders
+[Abyssal firmware server](https://firmware.abyssal.org) in sub-folders
 labeled "FlyFishRCF405".
 
 Initial firmware load can be done with DFU by plugging in USB with the boot

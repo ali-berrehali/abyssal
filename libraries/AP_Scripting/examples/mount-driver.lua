@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- mount-driver.lua: Example scripting gimbal driver
 --
 -- Template for writing a Lua gimbal driver using the scripting mount backend.
@@ -94,7 +95,7 @@ local function update()
   -- report gimbal attitude. Must be called periodically or the backend reports
   -- unhealthy. Ideally, populate this from a gimbal attitude message. If your
   -- gimbal doesn't report attitude but you can detect it is alive, stop calling
-  -- this when it stops responding so ArduPilot gets real health feedback. Here
+  -- this when it stops responding so Abyssal gets real health feedback. Here
   -- we just report our sim state directly since there is no real gimbal.
   mount:set_attitude_euler(MOUNT_INSTANCE, sim_state.roll_ef_deg, sim_state.pitch_ef_deg, sim_state.yaw_bf_deg)
 

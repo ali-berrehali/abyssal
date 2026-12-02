@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Sub.h"
 
 /*****************************************************************************
@@ -12,7 +13,7 @@ static void failsafe_check_static()
     sub.mainloop_failsafe_check();
 }
 
-void Sub::init_ardupilot()
+void Sub::init_abyssal()
 {
     // initialise notify system
     notify.init();

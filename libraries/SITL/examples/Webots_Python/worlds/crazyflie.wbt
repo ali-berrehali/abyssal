@@ -6,7 +6,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/objects/floors/protos/Floor.proto"
 
 WorldInfo {
-  title "Crazyflie Ardupilot"
+  title "Crazyflie Abyssal"
   basicTimeStep 2
   FPS 20
 }
@@ -23,7 +23,7 @@ TexturedBackgroundLight {
 Floor {
 }
 Crazyflie {
-  controller "ardupilot_vehicle_controller"
+  controller "abyssal_vehicle_controller"
   controllerArgs [
     "--motors"
     "m1_motor, m3_motor, m4_motor, m2_motor"

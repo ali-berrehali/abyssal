@@ -1,6 +1,7 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[----------------------------------------------------------------------------
 
-SaveTurns ArduPilot Lua script
+SaveTurns Abyssal Lua script
 
 Saves the locations of vehicle turns as waypoints in the current nav mission.
 

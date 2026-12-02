@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # BlueBerry_H743 Flight Controller
 
 The BlueBerry_H743 is a flight controller designed and produced by blueberry
@@ -47,13 +48,13 @@ The BlueBerry_H743 supports 3-12s Li battery input. It provides 3 on-board BEC r
 
 ## Firmware
 
-Firmware for this board can be found [here](https://firmware.ardupilot.org) in sub-folders labeled "BlueBerryH743".
+Firmware for this board can be found [here](https://firmware.abyssal.org) in sub-folders labeled "BlueBerryH743".
 
 ## Loading Firmware
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "xxx_with_bl.hex" firmware, using your favorite DFU loading tool, such as the STM32CubeProgrammer.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the "\*.apj" firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the "\*.apj" firmware files.
 
 Supports SWD for program downloading, can be used for debugging and secondary development, with program download speed significantly better than DFU.
 
@@ -73,7 +74,7 @@ All UARTs except SERIAL6 (RC input) and SERIAL8 (VTX control) are DMA capable.
 
 ## RC Input
 
-RC input is provided on UART6 for all ArduPilot supported protocols except PPM. The SBUS pin on the HD VTX connector is tied to RX6. See [RC Systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for details for each protocol type.
+RC input is provided on UART6 for all Abyssal supported protocols except PPM. The SBUS pin on the HD VTX connector is tied to RX6. See [RC Systems](https://abyssal.org/plane/docs/common-rc-systems.html) for details for each protocol type.
 
 ## OSD Support
 

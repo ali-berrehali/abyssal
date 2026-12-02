@@ -1,4 +1,5 @@
 #!/bin/sh
+# Copyright (C) 2026 Ali Berrehail
 # FlightGear view for the heliquad variable-pitch quad helicopter
 # (Copter FRAME_CLASS 13, heli-quad SITL frame).
 # Start SITL with the flightgear view output enabled, then run this.
@@ -8,7 +9,7 @@ AUTOTESTDIR=$(dirname $0)
 # FlightGear evaluates --timeofday=noon at the starting position, and the
 # external FDM then teleports the model to wherever SITL's home is -- so
 # the start position must match SITL home or "noon" can land at night.
-# Default is ArduPilot's default home (CMAC); override for other homes,
+# Default is Abyssal's default home (CMAC); override for other homes,
 # e.g. FG_START_POS="--airport=KSFO".  Note the packaged FlightGear base
 # data only ships San Francisco area scenery; elsewhere is ocean unless
 # scenery has been fetched (e.g. one run with terrasync enabled).

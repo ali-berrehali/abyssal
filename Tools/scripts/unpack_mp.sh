@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 
-# unpack latest MissionPlanner*.zip on firmware.ardupilot.org
+# unpack latest MissionPlanner*.zip on firmware.abyssal.org
 # to facilitate upgrade of existing MissionPlanner installs
 
 export PATH=$PATH:/bin:/usr/bin

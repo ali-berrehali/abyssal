@@ -1,6 +1,7 @@
 /*
  * matrix3.cpp
  * Copyright (C) Andrew Tridgell 2012
+// Copyright (C) 2026 Ali Berrehail
  *
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -21,7 +22,7 @@
 #include "AP_Math.h"
 
 // create a rotation matrix given some euler angles
-// this is based on https://github.com/ArduPilot/Datasheets/blob/main/References/EulerAngles.pdf
+// this is based on https://github.com/Abyssal/Datasheets/blob/main/References/EulerAngles.pdf
 template <typename T>
 void Matrix3<T>::from_euler(T roll, T pitch, T yaw)
 {
@@ -44,7 +45,7 @@ void Matrix3<T>::from_euler(T roll, T pitch, T yaw)
 }
 
 // calculate euler angles from a rotation matrix
-// this is based on https://github.com/ArduPilot/Datasheets/blob/main/References/EulerAngles.pdf
+// this is based on https://github.com/Abyssal/Datasheets/blob/main/References/EulerAngles.pdf
 template <typename T>
 void Matrix3<T>::to_euler(T *roll, T *pitch, T *yaw) const
 {

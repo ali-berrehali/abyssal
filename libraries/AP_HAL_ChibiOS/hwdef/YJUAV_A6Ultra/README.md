@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # A6Ultra Flight Controller
 
 The A6Ultra flight controller is manufactured and sold by [YJUAV](http://www.yjuav.net).
@@ -187,7 +188,7 @@ The A6Ultra flight controller is manufactured and sold by [YJUAV](http://www.yju
 
 ## RC Input
 
-The RCIN pin is mapped to a timer input instead of the UART, and can be used for all ArduPilot supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection. However, FPort, when connected in this manner, can provide RC without telemetry.
+The RCIN pin is mapped to a timer input instead of the UART, and can be used for all Abyssal supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection. However, FPort, when connected in this manner, can provide RC without telemetry.
 
 To allow CRSF and embedded telemetry available in Fport, CRSF, and SRXL2 receivers, a full UART must be used. For example, UART1 can have its protocol changed from the default GPS protocol for GPS2 to RX input protocol:
 
@@ -203,7 +204,7 @@ CRSF also requires a TX1 connection, in addition to RX1, and automatically provi
 
 SRXL2 requires a connection to TX1 and automatically provides telemetry. Set SERIAL4_OPTIONS to “4”.
 
-Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM. See Radio Control Systems for details.
+Any UART can be used for RC system connections in Abyssal also, and is compatible with all protocols except PPM. See Radio Control Systems for details.
 
 ## PWM Output
 
@@ -223,7 +224,7 @@ Channels within the same group need to use the same output rate. If any channel 
 
 All 13 PWM channels can be used for GPIO functions (relays, buttons, RPM etc).
 
-The pin numbers for these PWM channels in ArduPilot are shown below:
+The pin numbers for these PWM channels in Abyssal are shown below:
 
 | PWM Channels | Pin  | PWM Channels | Pin  |
 | ------------ | ---- | ------------ | ---- |
@@ -285,4 +286,4 @@ The compiled firmware is located in folder **"build/YJUAV_A6Ultra/bin/arducopter
 
 ## Loading Firmware
 
-The A6Ultra flight controller comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The A6Ultra flight controller comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.

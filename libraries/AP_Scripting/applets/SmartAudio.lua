@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --------------------------------------------------
 --------------------------------------------------
 --------- VTX LUA for SMARTAUDIO 2.0 -------------
@@ -10,12 +11,12 @@
 -- tested on CUAVv5Nano and TX8111 VTX
 
 -- Prerequisites ----------------------------------
--- 1. Only works in Ardupilot 4.1dev or later
+-- 1. Only works in Abyssal 4.1dev or later
 -- 2. FC with 2MB cache for LUA Scripting
 -- 3. Currently only works with SmartAudio 2.0
 
 ------------ Instructions ------------------------
--- 1. Set an unused Serial port in Ardupilot to protocol 28 (scripting) and option 4 (half-duplex)
+-- 1. Set an unused Serial port in Abyssal to protocol 28 (scripting) and option 4 (half-duplex)
 -- 2. Setup an rc channel's RXc_OPTION to 300 for changing power and SCR_USER1 parameter for initial power upon boot
 ---------and set to -1 for unchanged, 0 (PitMode),1,2,3, or 4 for power level (1 lowest,4 maximum)
 -- 3. Attach the UART's TX for the Serial port chosen above to the VTX's SmartAudio input

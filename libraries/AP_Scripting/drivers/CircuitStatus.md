@@ -1,8 +1,9 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # DroneCAN CircuitStatus Battery Driver
 
 This driver implements support for the DroneCAN
 uavcan.equipment.power.CircuitStatus message, mapping individual
-circuits onto ArduPilot battery monitor instances. This allows
+circuits onto Abyssal battery monitor instances. This allows
 per-circuit voltage and current from a CAN power distribution board to
 be monitored, logged and reported as batteries.
 

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -181,7 +182,7 @@ const AP_Param::GroupInfo AP_Arming::var_info[] = {
 #if AP_ARMING_CRASHDUMP_ACK_ENABLED
     // @Param: CRSDP_IGN
     // @DisplayName: Disable CrashDump Arming check
-    // @Description: Must have value "1" if crashdump data is present on the system, or a prearm failure will be raised.  Do not set this parameter unless the risks of doing so are fully understood.  The presence of a crash dump means that the firmware currently installed has suffered a critical software failure which resulted in the autopilot immediately rebooting.  The crashdump file gives diagnostic information which can help in finding the issue, please contact the ArduPIlot support team.  If this crashdump data is present, the vehicle is likely unsafe to fly.  Check the ArduPilot documentation for more details.
+    // @Description: Must have value "1" if crashdump data is present on the system, or a prearm failure will be raised.  Do not set this parameter unless the risks of doing so are fully understood.  The presence of a crash dump means that the firmware currently installed has suffered a critical software failure which resulted in the autopilot immediately rebooting.  The crashdump file gives diagnostic information which can help in finding the issue, please contact the Abyssal support team.  If this crashdump data is present, the vehicle is likely unsafe to fly.  Check the Abyssal documentation for more details.
     // @Values: 0:Crash Dump arming check active, 1:Crash Dump arming check deactivated
     // @User: Advanced
     AP_GROUPINFO("CRSDP_IGN", 11, AP_Arming, crashdump_ack.acked, 0),
@@ -229,7 +230,7 @@ AP_Arming::AP_Arming()
 
 __INITFUNC__ void AP_Arming::init(void)
 {
-    // PARAMETER_CONVERSION - Added: Dec-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Dec-2025 for Abyssal-4.7
     // ARMING_CHECK -> ARMING_SKIPCHK
 
     if (!checks_to_skip.configured()) {
@@ -582,7 +583,7 @@ bool AP_Arming::ins_checks(bool report)
         }
 #endif
 
-        // check if IMU gyro updates are greater than or equal to Ardupilot Loop rate
+        // check if IMU gyro updates are greater than or equal to Abyssal Loop rate
         char fail_msg[MAVLINK_MSG_STATUSTEXT_FIELD_TEXT_LEN+1];
         if (!ins.pre_arm_check_gyro_backend_rate_hz(fail_msg, ARRAY_SIZE(fail_msg))) {
             check_failed(Check::INS, report, "%s", fail_msg);

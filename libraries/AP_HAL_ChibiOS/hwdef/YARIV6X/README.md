@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # YARI V6X
 
 ## Introduction
@@ -79,7 +80,7 @@ All UARTs have DMA capability
 
 ## PWM Output
 
-The YARI V6X supports up to 16 PWM outputs (M1-8 and A1-8). All 16 outputs support all normal PWM output formats. All outputs support DShot, except A7 and A8 which only support PWM. A1-A6 and M1-M4 support BiDir DShot. DShot on M1-M8 requires [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
+The YARI V6X supports up to 16 PWM outputs (M1-8 and A1-8). All 16 outputs support all normal PWM output formats. All outputs support DShot, except A7 and A8 which only support PWM. A1-A6 and M1-M4 support BiDir DShot. DShot on M1-M8 requires [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
 
 The 8 FMU PWM outputs (A1-8) are in 4 groups:
 
@@ -91,16 +92,16 @@ FMU outputs within the same group need to use the same output rate and protocol.
 
 ## RC Input
 
-The PPM pin, which by default is mapped to a timer input, can be used for all ArduPilot supported unidirectional receiver protocols,. Half-Duplex and bi-directional protocols, such as CRSF/ELRS, Fport, and SRXL2) require a true UART connection (see below). FPort when connected to PPM will only provide RC without telemetry.
+The PPM pin, which by default is mapped to a timer input, can be used for all Abyssal supported unidirectional receiver protocols,. Half-Duplex and bi-directional protocols, such as CRSF/ELRS, Fport, and SRXL2) require a true UART connection (see below). FPort when connected to PPM will only provide RC without telemetry.
 
 To allow CRSF and embedded telemetry available in Fport, CRSF, and SRXL2 receivers, a full UART, such as SERIAL6 (UART4) would need to be used for receiver connections. Below are setups using SERIAL6.
 
-- [SERIAL6_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) should be set to “23”.
-- FPort would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to “15”.
-- CRSF/ELRS would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to “0”.
-- SRXL2 would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to “4” and connects only the TX pin.
+- [SERIAL6_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) should be set to “23”.
+- FPort would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to “15”.
+- CRSF/ELRS would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to “0”.
+- SRXL2 would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to “4” and connects only the TX pin.
 
-Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM. See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html#common-rc-systems) for details.
+Any UART can be used for RC system connections in Abyssal also, and is compatible with all protocols except PPM. See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html#common-rc-systems) for details.
 
 ## Battery Monitoring
 
@@ -118,9 +119,9 @@ The YARI V6X autopilot has a built-in compass. Due to potential interference, th
 
 ## GPIOs
 
-The 8 FMU outputs can be used as GPIOs (relays, buttons, RPM etc). To use them you need to set the output’s `SERVOx_FUNCTION` to -1. See [GPIOs](https://ardupilot.org/copter/docs/common-gpios.html#common-gpios) page for more information.
+The 8 FMU outputs can be used as GPIOs (relays, buttons, RPM etc). To use them you need to set the output’s `SERVOx_FUNCTION` to -1. See [GPIOs](https://abyssal.org/copter/docs/common-gpios.html#common-gpios) page for more information.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - A1 50
 - A2 51
@@ -142,13 +143,13 @@ The YARI V6X has 2 analog inputs, one 6V tolerant and one 3.3V tolerant
 
 - ADC Pin12 -> ADC 6.6V Sense
 - ADC Pin13 -> ADC 3.3V Sense
-- Analog 3.3V RSSI input pin = 103 . To use analog RSSI, set [RSSI_TYPE](https://ardupilot.org/copter/docs/parameters.html#rssi-type-rssi-type) = 1 and [RSSI_ANA_PIN](https://ardupilot.org/copter/docs/parameters.html#rssi-ana-pin-receiver-rssi-sensing-pin) = 103.
+- Analog 3.3V RSSI input pin = 103 . To use analog RSSI, set [RSSI_TYPE](https://abyssal.org/copter/docs/parameters.html#rssi-type-rssi-type) = 1 and [RSSI_ANA_PIN](https://abyssal.org/copter/docs/parameters.html#rssi-ana-pin-receiver-rssi-sensing-pin) = 103.
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of xxxxxx.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of xxxxxx.apj firmware files with any Abyssal compatible ground station.
 
-Firmware for YARI V6X can be found [here](https://firmware.ardupilot.org) in sub-folders labeled “YARIV6X”.
+Firmware for YARI V6X can be found [here](https://firmware.abyssal.org) in sub-folders labeled “YARIV6X”.
 
 Subsequently, you can update firmware with Mission Planner or QGroundcontrol.
 

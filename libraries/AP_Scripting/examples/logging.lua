@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- example of logging to a file on the SD card and to data flash
 local file_name = "AHRS_DATA.csv"
 local file
@@ -27,7 +28,7 @@ local function write_to_dataflash()
 
   -- care must be taken when selecting a name, must be less than four characters and not clash with an existing log type
   -- format characters specify the type of variable to be logged, see AP_Logger/README.md
-  -- https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Logger
+  -- https://github.com/Abyssal/abyssal/tree/master/libraries/AP_Logger
   -- not all format types are supported by scripting only: i, L, e, f, n, M, B, I, E, and N
   -- lua automatically adds a timestamp in micro seconds
   logger:write('SCR1','roll(deg),pitch(deg),yaw(deg)','fff',interesting_data[roll],interesting_data[pitch],interesting_data[yaw])

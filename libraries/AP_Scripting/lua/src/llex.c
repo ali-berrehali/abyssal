@@ -2,6 +2,7 @@
 ** $Id: llex.c,v 2.96.1.1 2017/04/19 17:20:42 roberto Exp $
 ** Lexical Analyzer
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define llex_c
@@ -328,7 +329,7 @@ static int readhexaesc (LexState *ls) {
   return r;
 }
 
-#if !defined(ARDUPILOT_BUILD)
+#if !defined(ABYSSAL_BUILD)
 static unsigned long readutf8esc (LexState *ls) {
   unsigned long r;
   int i = 4;  /* chars to be removed: '\', 'u', '{', and first digit */
@@ -391,7 +392,7 @@ static void read_string (LexState *ls, int del, SemInfo *seminfo) {
           case 't': c = '\t'; goto read_save;
           case 'v': c = '\v'; goto read_save;
           case 'x': c = readhexaesc(ls); goto read_save;
-#if !defined(ARDUPILOT_BUILD)
+#if !defined(ABYSSAL_BUILD)
           case 'u': utf8esc(ls);  goto no_save;
 #endif
           case '\n': case '\r':

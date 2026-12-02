@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -176,7 +177,7 @@ private:
 #endif
 
         uint8_t id;         ///< FETtec ESC ID
-        uint8_t servo_ofs;  ///< offset into ArduPilot servo array
+        uint8_t servo_ofs;  ///< offset into Abyssal servo array
         bool is_awake;
         void set_state(ESCState _state) {
             fet_debug("Moving ESC.id=%u from state=%u to state=%u", (unsigned)id, (unsigned)state, (unsigned)_state);

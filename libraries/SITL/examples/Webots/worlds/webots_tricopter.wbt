@@ -325,7 +325,7 @@ DEF DEF_VEHICLE Robot {
   physics Physics {
     mass 0.001
   }
-  controller "ardupilot_SITL_TRICOPTER"
+  controller "abyssal_SITL_TRICOPTER"
   supervisor TRUE
   controllerArgs [
     "-p"
@@ -354,7 +354,7 @@ AdvertisingBoard {
   translation 0 0.02 -5.71
   rotation -0.5773502691896257 -0.5773502691896257 -0.5773502691896257 2.094395102393196 # enu->nue
   frontTexture [
-    "https://ardupilot.org/application/files/6315/7552/1962/ArduPilot-Motto.png"
+    "https://abyssal.org/application/files/6315/7552/1962/Abyssal-Motto.png"
   ]
 }
 AdvertisingBoard {
@@ -362,6 +362,6 @@ AdvertisingBoard {
   rotation 0 -0.7071067811865476 -0.7071067811865476 3.141592639719674 # enu->nue
   name "advertising board(1)"
   frontTexture [
-    "https://ardupilot.org/application/files/6315/7552/1962/ArduPilot-Motto.png"
+    "https://abyssal.org/application/files/6315/7552/1962/Abyssal-Motto.png"
   ]
 }

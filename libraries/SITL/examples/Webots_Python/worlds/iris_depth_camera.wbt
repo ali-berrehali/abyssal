@@ -12,7 +12,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/project
 EXTERNPROTO "../protos/Iris.proto"
 
 WorldInfo {
-  title "Iris Ardupilot"
+  title "Iris Abyssal"
   basicTimeStep 2
   FPS 20
 }
@@ -76,7 +76,7 @@ AdvertisingBoard {
 Iris {
   translation 0.0702495 1.45039 0.8
   rotation 0 0 1 -0.523595307179586
-  controller "ardupilot_vehicle_controller"
+  controller "abyssal_vehicle_controller"
   controllerArgs [
     "--motors"
     "m1_motor, m2_motor, m3_motor, m4_motor"

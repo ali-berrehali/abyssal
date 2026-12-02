@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 
 set -euo pipefail
 
 destination="${1:-build/renode}"
-base_url="${RENODE_PACKAGE_BASE_URL:-https://firmware.ardupilot.org/Tools/Renode}"
+base_url="${RENODE_PACKAGE_BASE_URL:-https://firmware.abyssal.org/Tools/Renode}"
 
 if [[ "$(uname -s)" != "Linux" ]]; then
     echo "Only Linux Renode packages are supported by this helper" >&2

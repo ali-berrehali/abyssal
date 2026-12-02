@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -28,7 +29,7 @@
 
 //==============================================================================
 // AP_Follow Class
-// Target Following Logic for ArduPilot Vehicles
+// Target Following Logic for Abyssal Vehicles
 //==============================================================================
 
 class AP_Follow

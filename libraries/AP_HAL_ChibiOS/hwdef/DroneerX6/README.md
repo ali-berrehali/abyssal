@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # DroneerX6 Flight Controller
 
 The DroneerX6 is a series of flight controllers manufactured by Droneer, which is based on the open-source FMU v6X architecture and Pixhawk Autopilot Bus open source specifications.
@@ -61,7 +62,7 @@ TELEM2 and TELEM3 have RTS/CTS hardware flow control; the other UART connectors 
 
 ## RC Input
 
-The `SBUS RC` input supports ArduPilot's unidirectional receiver protocols. An FPort receiver connected only to this input can provide RC control but not its bidirectional telemetry. CRSF/ELRS, FPort telemetry and SRXL2 require a suitable UART connection.
+The `SBUS RC` input supports Abyssal's unidirectional receiver protocols. An FPort receiver connected only to this input can provide RC control but not its bidirectional telemetry. CRSF/ELRS, FPort telemetry and SRXL2 require a suitable UART connection.
 
 For example, use SERIAL6 (UART4) as follows:
 
@@ -71,7 +72,7 @@ For example, use SERIAL6 (UART4) as follows:
 - For CRSF/ELRS, set `SERIAL6_OPTIONS` to `0`, connect receiver TX to UART4 RX and receiver RX to UART4 TX, and share ground. UART4 retains RX DMA, as preferred for reliable CRSF/ELRS operation.
 - For SRXL2, set `SERIAL6_OPTIONS` to `4` (half-duplex) and connect the signal wire to the **UART4 TX** pin.
 
-The `PPM` connector is an FMU timer-based RC input (`TIM8_CH1`), rather than a UART. See the [ArduPilot RC systems documentation](https://ardupilot.org/copter/docs/common-rc-systems.html) for supported receiver types and configuration.
+The `PPM` connector is an FMU timer-based RC input (`TIM8_CH1`), rather than a UART. See the [Abyssal RC systems documentation](https://abyssal.org/copter/docs/common-rc-systems.html) for supported receiver types and configuration.
 
 The `SBUS OUT` connector outputs an SBUS-format serial control signal to compatible external devices; it is not an RC receiver input.
 
@@ -103,9 +104,9 @@ Channels in the same output group must use compatible output rates and protocols
 
 ## GPIOs
 
-PWM outputs can also be configured as GPIOs (for example, relays or camera triggers). Set the corresponding `SERVOx_FUNCTION` to `-1` before using it as a GPIO. GPIO numbers for ArduPilot `PIN` parameters are:
+PWM outputs can also be configured as GPIOs (for example, relays or camera triggers). Set the corresponding `SERVOx_FUNCTION` to `-1` before using it as a GPIO. GPIO numbers for Abyssal `PIN` parameters are:
 
-| Connector pin | GPIO number | ArduPilot output |
+| Connector pin | GPIO number | Abyssal output |
 | --- | ---: | --- |
 | MAIN1 | 101 | SERVO1 |
 | MAIN2 | 102 | SERVO2 |
@@ -168,9 +169,9 @@ The X6 flight controller supports switching between 3.3V and 5V PWM levels. Swit
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing `.apj` firmware files to be loaded using an ArduPilot-compatible ground station.
-Firmware for these boards can be found [here](https://firmware.ardupilot.org) in subfolders labelled "DroneerX6".
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing `.apj` firmware files to be loaded using an Abyssal-compatible ground station.
+Firmware for these boards can be found [here](https://firmware.abyssal.org) in subfolders labelled "DroneerX6".
 
 ## Where to Buy
 

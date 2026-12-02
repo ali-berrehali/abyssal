@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # PixPilot-V6PRO Flight Controller
 
 The PixPilot-V6PRO flight controller is sold by a range of resellers listed at [MakeFlyEasy](http://www.makeflyeasy.com)
@@ -127,7 +128,7 @@ The PixPilot-V6PRO flight controller is sold by a range of resellers listed at [
 
 ## PWM Output
 
-The first 8 outputs (MAIN) are controlled by the STM32F103 IO controller and support all PWM output formats. DShot on these outputs requires [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
+The first 8 outputs (MAIN) are controlled by the STM32F103 IO controller and support all PWM output formats. DShot on these outputs requires [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
 
 ## RC Input
 

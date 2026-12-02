@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Plane Follow
 
 This script implements follow functionality for Plane. The plane must be
@@ -116,7 +117,7 @@ No scripts are required on the target plane.
 
 Review the above parameter descriptions and decide on the right parameter values for your vehicle and operations.
 
-Most of the follow logic is in AP_Follow library, which is part of the ArduPilot c++
+Most of the follow logic is in AP_Follow library, which is part of the Abyssal c++
 code, so this script just calls the existing methods to do things like
 lookup the SYSID of the vehicle to follow and calculate the direction and distance
 to the target, which should ideally be another fixed wing plane, or VTOL in

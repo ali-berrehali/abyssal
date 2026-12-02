@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- This script is a allow to switch the standby function by the switch of the remote controller on 2 simulated fcus.
 
 -- variable to limit the number of messages sent to GCS
@@ -7,7 +8,7 @@ local last_rc_input = 0
 local switch_high = 2
 local switch_low = 0
 
--- Standby function number in ArduPilot
+-- Standby function number in Abyssal
 local standby_function = 76
 -- RC pin to use to select the FCU
 local rc_input_pin = 8

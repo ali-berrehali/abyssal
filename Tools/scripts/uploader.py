@@ -3,6 +3,7 @@
 ############################################################################
 #
 #   Copyright (c) 2012-2017 PX4 Development Team. All rights reserved.
+# Copyright (C) 2026 Ali Berrehail
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions
@@ -1040,7 +1041,7 @@ def ports_to_try(args):
     else:
         patterns = args.port.split(",")
     # use glob to support wildcard ports. This allows the use of
-    # /dev/serial/by-id/usb-ArduPilot on Linux, which prevents the
+    # /dev/serial/by-id/usb-Abyssal on Linux, which prevents the
     # upload from causing modem hangups etc
     if "linux" in _platform or "darwin" in _platform or "cygwin" in _platform:
         import glob

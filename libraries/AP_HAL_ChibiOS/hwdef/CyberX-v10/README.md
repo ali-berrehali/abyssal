@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CyberX-v10 Flight Controller
 
 The CyberX-v10 is manufactured by [CyberCraft International Limited](http://int.woocoo.vip/).
@@ -62,7 +63,7 @@ The TEL1 and TEL2 ports have RTS/CTS flow-control pins; the other UARTs do not.
 
 ## RC Input
 
-The RCin pin, which by default is mapped to a timer input, can be used for all ArduPilot supported unidirectional receiver protocols. Bi-directional protocols such as CRSF/ELRS and SRXL2 require a true UART connection. FPort, if connected to RCin, will only provide RC without telemetry.
+The RCin pin, which by default is mapped to a timer input, can be used for all Abyssal supported unidirectional receiver protocols. Bi-directional protocols such as CRSF/ELRS and SRXL2 require a true UART connection. FPort, if connected to RCin, will only provide RC without telemetry.
 
 To use CRSF/ELRS or the embedded telemetry available in FPort, CRSF, and SRXL2 receivers, a full UART such as SERIAL6 (UART8) should be used. SERIAL6 is already set up for RC input by default (`SERIAL6_PROTOCOL` = 23).
 
@@ -72,13 +73,13 @@ To use CRSF/ELRS or the embedded telemetry available in FPort, CRSF, and SRXL2 r
 
 The SBUS_IN pin is internally tied to the RCin pin.
 
-Any UART can also be used for RC system connections in ArduPilot and is compatible with all protocols except PPM. See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details.
+Any UART can also be used for RC system connections in Abyssal and is compatible with all protocols except PPM. See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details.
 
 ## PWM Output
 
 The CyberX-v10 supports up to 16 PWM outputs. The first 8 outputs (labelled M1 to M8) are controlled by the dedicated STM32F103 IO controller. The remaining 8 outputs (labelled M9 to M16) are the "auxiliary" outputs directly attached to the STM32H743 FMU.
 
-All 16 outputs support normal PWM. All outputs support DShot except M15 and M16, which are PWM-only (no DMA). Outputs M9 and M11 support bi-directional DShot. DShot on M1-M8 requires [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
+All 16 outputs support normal PWM. All outputs support DShot except M15 and M16, which are PWM-only (no DMA). Outputs M9 and M11 support bi-directional DShot. DShot on M1-M8 requires [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
 
 The 8 IO PWM outputs are in 3 groups:
 
@@ -96,7 +97,7 @@ Channels within the same group need to use the same output rate. If any channel 
 
 ## GPIOs
 
-All PWM outputs can be used as GPIOs (relays, camera, RPM, etc.). To use them you need to set the output's SERVOx_FUNCTION to -1. The GPIO numbering for the PIN variables in ArduPilot is:
+All PWM outputs can be used as GPIOs (relays, camera, RPM, etc.). To use them you need to set the output's SERVOx_FUNCTION to -1. The GPIO numbering for the PIN variables in Abyssal is:
 
 - M1 101
 - M2 102
@@ -121,7 +122,7 @@ The CyberX-v10 has two independent CAN buses, enabled by default. See the CAN1 a
 
 ## Ethernet
 
-The board provides a 100Mbps Ethernet port (ETH connector). See [Networking](https://ardupilot.org/copter/docs/common-network.html) for setup.
+The board provides a 100Mbps Ethernet port (ETH connector). See [Networking](https://abyssal.org/copter/docs/common-network.html) for setup.
 
 ## Battery Monitor
 
@@ -160,8 +161,8 @@ To use analog RSSI on the S.Bin connector, set `RSSI_ANA_PIN` = 9 and `RSSI_TYPE
 
 ## Firmware
 
-Firmware for the CyberX-v10 can be found [here](https://firmware.ardupilot.org/) in sub-folders labeled "CyberX-v10".
+Firmware for the CyberX-v10 can be found [here](https://firmware.abyssal.org/) in sub-folders labeled "CyberX-v10".
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of `*.apj` firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of `*.apj` firmware files with any Abyssal compatible ground station.

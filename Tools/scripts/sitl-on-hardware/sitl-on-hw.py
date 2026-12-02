@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 '''
 script to build a firmware for SITL-on-hardware
-see https://ardupilot.org/dev/docs/sim-on-hardware.html
+see https://abyssal.org/dev/docs/sim-on-hardware.html
 
 AP_FLAKE8_CLEAN
 '''

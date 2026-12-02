@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
 '''
-tool to manipulate ArduPilot firmware files, changing default parameters
+tool to manipulate Abyssal firmware files, changing default parameters
 '''
 
 import os, sys, struct, json, base64, zlib, hashlib
@@ -220,7 +221,7 @@ def defaults_contents(firmware, ofs, length):
     return firmware
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='manipulate parameter defaults in an ArduPilot firmware')
+    parser = argparse.ArgumentParser(description='manipulate parameter defaults in an Abyssal firmware')
 
     parser.add_argument('firmware_file')
     parser.add_argument('--set-file', type=str, default=None, help='replace parameter defaults from a file')
@@ -235,7 +236,7 @@ if __name__ == '__main__':
     have_defaults = defaults.find()
 
     if not have_defaults and not args.extract:
-        print("Error: Param defaults support not found in firmware; see https://ardupilot.org/copter/docs/common-oem-customizations.html for embedding defaults.parm")
+        print("Error: Param defaults support not found in firmware; see https://abyssal.org/copter/docs/common-oem-customizations.html for embedding defaults.parm")
         sys.exit(1)
 
     if have_defaults:

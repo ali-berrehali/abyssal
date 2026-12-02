@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
@@ -130,7 +131,7 @@ def main_loop():
         # convert to NED meters
         pos_ned = [pos_enu[0]*0.001, pos_enu[1]*0.001, -pos_enu[2]*0.001]
 
-        # get orientation in euler, converting to ArduPilot conventions
+        # get orientation in euler, converting to Abyssal conventions
         if args.send_zero:
             quat = [0.0, 0.0, 0.0, 1.0]
         else:

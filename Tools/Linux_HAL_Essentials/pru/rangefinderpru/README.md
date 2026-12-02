@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # PRU firmware for HC-SR04 rangefinder
 
 HC-SR04 driver that can be used with BeagleBone Black
@@ -9,5 +10,5 @@ HC-SR04 driver that can be used with BeagleBone Black
 
 ## Rebuild rangefinder.c
 
-1. `cd ardupilot/Tools/Linux_HAL_Essentials/rangefinderpru/`
+1. `cd abyssal/Tools/Linux_HAL_Essentials/rangefinderpru/`
 2. `make`

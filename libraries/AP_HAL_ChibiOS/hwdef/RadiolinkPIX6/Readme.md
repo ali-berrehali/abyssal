@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # RadiolinkPIX6 Flight Controller
 
 ![RadiolinkPIX6](http://www.radiolink.com.cn/firmware/wiki/RadiolinkPIX6/RadiolinkPIX6.png)
@@ -225,20 +226,20 @@ Featuring STM32F7 cpu, vibration isolation of IMUs, redundant IMUs,  integrated 
 
 ## RC Input
 
-The RCIN pin, which by default is mapped to a timer input, can be used for all ArduPilot supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection. However, FPort, when connected in this manner, will only provide RC without telemetry.
+The RCIN pin, which by default is mapped to a timer input, can be used for all Abyssal supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection. However, FPort, when connected in this manner, will only provide RC without telemetry.
 
 To allow CRSF and embedded telemetry available in Fport, CRSF, and SRXL2 receivers, a full UART, such as SERIAL1 (USART2) would need to be used for receiver connections. Below are setups using Serial6.
 
-- [SERIAL1_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial1-protocol) should be set to “23”.
-- FPort would require [SERIAL1_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial1-options) be set to “15”.
-- CRSF would require [SERIAL1_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial1-options) be set to “0”.
-- SRXL2 would require [SERIAL1_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial1-options) be set to “4” and connects only the TX pin.
+- [SERIAL1_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial1-protocol) should be set to “23”.
+- FPort would require [SERIAL1_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial1-options) be set to “15”.
+- CRSF would require [SERIAL1_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial1-options) be set to “0”.
+- SRXL2 would require [SERIAL1_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial1-options) be set to “4” and connects only the TX pin.
 
-Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM. See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html#common-rc-systems) for details.
+Any UART can be used for RC system connections in Abyssal also, and is compatible with all protocols except PPM. See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html#common-rc-systems) for details.
 
 ## OSD Support
 
-The RadiolinkPIX6 support using its internal OSD using OSD_TYPE 1 (MAX7456 driver). External OSD support such as DJI or DisplayPort is supported using UART3 or any other free UART. See [MSP OSD](https://ardupilot.org/copter/docs/common-msp-osd-overview-4.2.html#common-msp-osd-overview-4-2) for more info.
+The RadiolinkPIX6 support using its internal OSD using OSD_TYPE 1 (MAX7456 driver). External OSD support such as DJI or DisplayPort is supported using UART3 or any other free UART. See [MSP OSD](https://abyssal.org/copter/docs/common-msp-osd-overview-4.2.html#common-msp-osd-overview-4-2) for more info.
 
 ## PWM Output
 
@@ -260,23 +261,23 @@ The board has 2 dedicated power monitor ports with a 6 pin connector. One is the
 
 The parameters should be set:
 
-[BATT_MONITOR](https://ardupilot.org/copter/docs/parameters.html#batt-monitor) =4
+[BATT_MONITOR](https://abyssal.org/copter/docs/parameters.html#batt-monitor) =4
 
-[BATT_VOLT_PIN](https://ardupilot.org/copter/docs/parameters.html#batt-volt-pin) 2
+[BATT_VOLT_PIN](https://abyssal.org/copter/docs/parameters.html#batt-volt-pin) 2
 
-[BATT_CURR_PIN](https://ardupilot.org/copter/docs/parameters.html#batt-curr-pin) 5
+[BATT_CURR_PIN](https://abyssal.org/copter/docs/parameters.html#batt-curr-pin) 5
 
-[BATT_VOLT_MULT](https://ardupilot.org/copter/docs/parameters.html#batt-volt-mult) 18
+[BATT_VOLT_MULT](https://abyssal.org/copter/docs/parameters.html#batt-volt-mult) 18
 
-[BATT_AMP_PERVLT](https://ardupilot.org/copter/docs/parameters.html#batt-amp-pervlt) 24
+[BATT_AMP_PERVLT](https://abyssal.org/copter/docs/parameters.html#batt-amp-pervlt) 24
 
 ### Power2 port(I2C)
 
 The parameters should be set.:
 
-- [BATT_MONITOR](https://ardupilot.org/copter/docs/parameters.html#batt-monitor) = 21
-- [BATT_I2C_BUS](https://ardupilot.org/copter/docs/parameters.html#batt-i2c-bus-ap-battmonitor-ina2xx) = 1
-- [BATT_I2C_ADDR](https://ardupilot.org/copter/docs/parameters.html#batt-i2c-addr-ap-battmonitor-ina2xx) = 65
+- [BATT_MONITOR](https://abyssal.org/copter/docs/parameters.html#batt-monitor) = 21
+- [BATT_I2C_BUS](https://abyssal.org/copter/docs/parameters.html#batt-i2c-bus-ap-battmonitor-ina2xx) = 1
+- [BATT_I2C_ADDR](https://abyssal.org/copter/docs/parameters.html#batt-i2c-addr-ap-battmonitor-ina2xx) = 65
 
 ## Compass
 

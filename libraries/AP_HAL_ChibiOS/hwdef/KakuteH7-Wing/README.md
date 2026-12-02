@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # KakuteH7-Wing Flight Controller
 
 The KakuteH7-Wing is a flight controller produced by [Holybro](http://www.holybro.com/).
@@ -99,7 +100,7 @@ The KakuteH7-Wing does not have a built-in compass, but you can attach an extern
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled “KakuteH7-Wing”.
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled “KakuteH7-Wing”.
 
 Initial firmware load can be done with DFU by plugging in USB with the
 boot button pressed. Then you should load the "KakuteH7-Wing_bl.hex"

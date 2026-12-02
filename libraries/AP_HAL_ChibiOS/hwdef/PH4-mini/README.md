@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Pixhawk4-Mini Flight Controller
 
 The Pixhawk4-Mini flight controller is sold by [Holybro](https://shop.holybro.com/pixhawk4-mini_p1120.html)
@@ -36,7 +37,7 @@ SERIAL4_OPTIONS bits to swap pins. It is not used for RC input (the
 PPM pin is used for RC input)
 
 The UART7 connector is inside the case and labelled as debug, but is
-available as a general purpose UART with ArduPilot.
+available as a general purpose UART with Abyssal.
 
 ## RC Input
 
@@ -88,7 +89,7 @@ pins that is used for PWM by setting the BRD_PWM_COUNT to a number
 less than 11. For example if you set BRD_PWM_COUNT to 8 then CAP1,
 CAP2 and CAP3 will be available for use as GPIOs.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - PWM1 50
 - PWM2 51
@@ -100,7 +101,7 @@ The numbering of the GPIOs for PIN variables in ArduPilot is:
 - PWM8 57
 
 In addition the 4 pins on the servo rail marked CAP1 to CAP4 can be
-used as GPIOs. These are available as GPIOs in ArduPilot using the
+used as GPIOs. These are available as GPIOs in Abyssal using the
 following GPIO numbers:
 
 - CAP1 58
@@ -194,8 +195,8 @@ The Pixhawk4 supports SWD debugging on the debug port
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.
 
 ## Acknowledgements

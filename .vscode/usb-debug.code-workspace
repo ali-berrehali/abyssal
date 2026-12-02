@@ -1,7 +1,7 @@
 {
     "folders": [
         {
-            "name": "ArduPilot",
+            "name": "Abyssal",
             "path": ".."
         }
     ],
@@ -17,8 +17,8 @@
                 "name": "USB: Attach",
                 "type": "cppdbg",
                 "request": "launch",
-                "program": "${workspaceFolder:ArduPilot}/${input:elf}",
-                "cwd": "${workspaceFolder:ArduPilot}",
+                "program": "${workspaceFolder:Abyssal}/${input:elf}",
+                "cwd": "${workspaceFolder:Abyssal}",
                 "MIMode": "gdb",
                 "targetArchitecture": "arm",
                 "miDebuggerPath": "${input:gdb}",
@@ -34,7 +34,7 @@
                 "externalConsole": false,
                 "sourceFileMap": {},
                 "debugServerPath": "${input:python}",
-                "debugServerArgs": "\"${workspaceFolder:ArduPilot}/Tools/debug/gdb_usb.py\" \"${workspaceFolder:ArduPilot}/${input:elf}\" --port \"${input:port}\" --serve --timeout 30",
+                "debugServerArgs": "\"${workspaceFolder:Abyssal}/Tools/debug/gdb_usb.py\" \"${workspaceFolder:Abyssal}/${input:elf}\" --port \"${input:port}\" --serve --timeout 30",
                 "serverStarted": "USB GDB server listening on",
                 "filterStdout": true,
                 "filterStderr": true,
@@ -44,8 +44,8 @@
                 "name": "USB: Reconnect to existing monitor",
                 "type": "cppdbg",
                 "request": "launch",
-                "program": "${workspaceFolder:ArduPilot}/${input:elf}",
-                "cwd": "${workspaceFolder:ArduPilot}",
+                "program": "${workspaceFolder:Abyssal}/${input:elf}",
+                "cwd": "${workspaceFolder:Abyssal}",
                 "MIMode": "gdb",
                 "targetArchitecture": "arm",
                 "miDebuggerPath": "${input:gdb}",
@@ -61,7 +61,7 @@
                 "externalConsole": false,
                 "sourceFileMap": {},
                 "debugServerPath": "${input:python}",
-                "debugServerArgs": "\"${workspaceFolder:ArduPilot}/Tools/debug/gdb_usb.py\" \"${workspaceFolder:ArduPilot}/${input:elf}\" --port \"${input:port}\" --serve --timeout 30 --no-break",
+                "debugServerArgs": "\"${workspaceFolder:Abyssal}/Tools/debug/gdb_usb.py\" \"${workspaceFolder:Abyssal}/${input:elf}\" --port \"${input:port}\" --serve --timeout 30 --no-break",
                 "serverStarted": "USB GDB server listening on",
                 "filterStdout": true,
                 "filterStderr": true,
@@ -72,7 +72,7 @@
             {
                 "id": "elf",
                 "type": "promptString",
-                "description": "Matching firmware ELF, relative to the ArduPilot folder (not .apj or .bin)",
+                "description": "Matching firmware ELF, relative to the Abyssal folder (not .apj or .bin)",
                 "default": "build/CubeOrangePlus/bin/arduplane"
             },
             {
@@ -113,7 +113,7 @@
                 "type": "process",
                 "command": "${input:python}",
                 "args": [
-                    "${workspaceFolder:ArduPilot}/Tools/debug/gdb_usb.py",
+                    "${workspaceFolder:Abyssal}/Tools/debug/gdb_usb.py",
                     "${input:bridgeElf}",
                     "--port",
                     "${input:port}",
@@ -122,7 +122,7 @@
                     "300"
                 ],
                 "options": {
-                    "cwd": "${workspaceFolder:ArduPilot}"
+                    "cwd": "${workspaceFolder:Abyssal}"
                 },
                 "isBackground": true,
                 "problemMatcher": [],

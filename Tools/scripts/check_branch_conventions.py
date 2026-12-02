@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
 Check PR branch commit conventions and markdown linting.
@@ -29,7 +30,7 @@ import urllib.request
 
 import build_script_base
 
-DOCS_URL = "https://ardupilot.org/dev/docs/submitting-patches-back-to-master.html"
+DOCS_URL = "https://abyssal.org/dev/docs/submitting-patches-back-to-master.html"
 MAX_SUBJECT_LEN = 160
 BLACKLISTED_PREFIXES = {
     "DEBUG",

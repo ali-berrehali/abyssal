@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SpeedyBee F405 AIO 40A Bluejay
 
 [SpeedyBee](https://www.speedybee.com/speedybee-f405-aio-40a-bluejay-25-5x25-5-3-6s-flight-controller)
@@ -10,7 +11,7 @@ The SpeedyBee F405 AIO is a flight controller produced by [SpeedyBee](https://ww
 - IMU: ICM-42688P (SPI)
 - Barometer: SPA06-003
 - USB VCP Driver (all UARTs usable simultaneously; USB does not take up a UART)
-- 6 UARTS (UART1 tied internally to BT module which is not currently supported by ArduPilot)
+- 6 UARTS (UART1 tied internally to BT module which is not currently supported by Abyssal)
 - 8MBytes for logging
 - 5V Power Out: 2.0A max
 - Dimensions: 33x33mm
@@ -36,7 +37,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 |Name|Pin|Function|
 |:-|:-|:-|
 |SERIAL0|COMPUTER|USB|
-|SERIAL1|RX1/TX1|USART1 (WiFi, not usable by ArduPilot)|
+|SERIAL1|RX1/TX1|USART1 (WiFi, not usable by Abyssal)|
 |SERIAL2|RX2|USART2 (USER, RX tied to SBUS pin, Inverted)|
 |SERIAL3|TX3/RX3|USART3 (DisplayPort)|
 |SERIAL4|TX4/RX4|UART4 (User)|
@@ -47,19 +48,19 @@ USART6 supports RX and TX DMA.
 
 ## RC Input
 
-RC input is configured on UART6. It supports all RC protocols except PPM, FPort, and SBUS. See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details for a specific RC system. [SERIAL6_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) is set to “23”, by default, to enable this.
+RC input is configured on UART6. It supports all RC protocols except PPM, FPort, and SBUS. See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details for a specific RC system. [SERIAL6_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) is set to “23”, by default, to enable this.
 
-- FPort requires an external bi-directional inverter and connects to TX 6 with [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) set to "7".
+- FPort requires an external bi-directional inverter and connects to TX 6 with [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) set to "7".
 - CRSF requires a TX6 connection, in addition to RX6, and automatically provides telemetry.
-- SRXL2 requires a connection to TX6 and automatically provides telemetry. Set [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) set to "4".
+- SRXL2 requires a connection to TX6 and automatically provides telemetry. Set [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) set to "4".
 
-- SBUS can be directly connected to the SBUS pin which ties through an inverter to the RX2 pin.  [SERIAL2_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial2-protocol-telemetry-2-protocol-selection) must be set to "23" and [SERIAL6_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection)  must be changed to something else than "23"
+- SBUS can be directly connected to the SBUS pin which ties through an inverter to the RX2 pin.  [SERIAL2_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial2-protocol-telemetry-2-protocol-selection) must be set to "23" and [SERIAL6_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection)  must be changed to something else than "23"
 
-Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM. See [Radio Control Systems](https://ardupilot.org/plane/docs/common-rc-systems.html#common-rc-systems) for details.
+Any UART can be used for RC system connections in Abyssal also, and is compatible with all protocols except PPM. See [Radio Control Systems](https://abyssal.org/plane/docs/common-rc-systems.html#common-rc-systems) for details.
 
 ## OSD Support
 
-The SpeedyBee F405 AIO supports OSD using [OSD_TYPE](https://ardupilot.org/copter/docs/parameters.html#osd-type-osd-type) =  1 (MAX7456 driver). The defaults are also setup to allow DJI Goggle OSD support on UART3. Both the internal analog OSD and the DisplayPort OSD can be used simultaneously by setting [OSD_TYPE2](https://ardupilot.org/copter/docs/parameters.html#osd-type2-osd-type-2)= 5
+The SpeedyBee F405 AIO supports OSD using [OSD_TYPE](https://abyssal.org/copter/docs/parameters.html#osd-type-osd-type) =  1 (MAX7456 driver). The defaults are also setup to allow DJI Goggle OSD support on UART3. Both the internal analog OSD and the DisplayPort OSD can be used simultaneously by setting [OSD_TYPE2](https://abyssal.org/copter/docs/parameters.html#osd-type2-osd-type-2)= 5
 
 ## PWM Output
 
@@ -96,7 +97,7 @@ The SpeedyBee F405 AIO does not have a builtin compass but an external compass c
 
 ## Camera Control
 
-The CC pin is a GPIO (pin 70) and is assigned by default to RELAY2 functionality. This pin can be controlled via GCS or by RC transmitter using the [Auxiliary Function](https://ardupilot.org/copter/docs/common-auxiliary-functions.html) feature.
+The CC pin is a GPIO (pin 70) and is assigned by default to RELAY2 functionality. This pin can be controlled via GCS or by RC transmitter using the [Auxiliary Function](https://abyssal.org/copter/docs/common-auxiliary-functions.html) feature.
 
 ## NeoPixel LED
 
@@ -104,7 +105,7 @@ The board includes a NeoPixel LED pad.
 
 ## Firmware
 
-Firmware for this board can be found: [here](https://firmware.ardupilot.org) in sub-folders labeled “SpeedyBeeF405AIO”.
+Firmware for this board can be found: [here](https://firmware.abyssal.org) in sub-folders labeled “SpeedyBeeF405AIO”.
 
 ## Loading Firmware
 
@@ -113,5 +114,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

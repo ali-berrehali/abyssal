@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 """Tests for Tools/autotest/process_scan_build_output.py."""
 
 import os
@@ -28,7 +29,7 @@ def checkout(tmp_path, monkeypatch):
     """A checkout whose tmp directory exists, as it must for scan-build to run.
 
     autotest.py points TMPDIR at <checkout>/tmp, so any checkout that has run
-    scan-build locally has one.  The name avoids "ardupilot" so that a path
+    scan-build locally has one.  The name avoids "abyssal" so that a path
     derived from the canonical repository name cannot pass by accident.
     """
     root = tmp_path / "renamed-fork"

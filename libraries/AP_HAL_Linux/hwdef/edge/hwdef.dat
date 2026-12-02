@@ -17,9 +17,9 @@ env WITH_CAN 1
 define HAL_NUM_CAN_IFACES 1
 
 
-define HAL_BOARD_LOG_DIRECTORY "/edge/ardupilot/logs"
-define HAL_BOARD_TERRAIN_DIRECTORY "/edge/ardupilot/terrain"
-define HAL_BOARD_STORAGE_DIRECTORY "/edge/ardupilot"
+define HAL_BOARD_LOG_DIRECTORY "/edge/abyssal/logs"
+define HAL_BOARD_TERRAIN_DIRECTORY "/edge/abyssal/terrain"
+define HAL_BOARD_STORAGE_DIRECTORY "/edge/abyssal"
 
 # heater support
 define HAL_IMU_TEMP_DEFAULT 55

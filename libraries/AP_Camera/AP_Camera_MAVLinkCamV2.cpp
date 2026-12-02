@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Camera_MAVLinkCamV2.h"
 
 #if AP_CAMERA_MAVLINKCAMV2_ENABLED
@@ -335,7 +336,7 @@ void AP_Camera_MAVLinkCamV2::send_camera_capture_status(mavlink_channel_t chan) 
         return;
     }
 
-    // ArduPilot implements interval capture by sending individual shots to
+    // Abyssal implements interval capture by sending individual shots to
     // the camera, so the camera cannot report our interval setting itself.
     const bool interval_active = time_interval_settings.num_remaining != 0;
     mavlink_camera_capture_status_t status = _capture_status;

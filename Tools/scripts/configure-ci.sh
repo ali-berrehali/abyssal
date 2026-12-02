@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 # Install dependencies and configure the environment for CI build testing
 
 set -ex
@@ -24,14 +25,14 @@ pushd $HOME
 # STM32 toolchain
 dir=$ARM_ROOT
 if [ ! -d "$HOME/opt/$dir" -o ! -x "$HOME/opt/$dir/bin/arm-none-eabi-g++" ]; then
-  wget https://firmware.ardupilot.org/Tools/STM32-tools/$ARM_TARBALL
+  wget https://firmware.abyssal.org/Tools/STM32-tools/$ARM_TARBALL
   tar -xf $ARM_TARBALL -C opt
 fi
 
 # RPi/BBB toolchain
 dir="tools-master/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64"
 if [ ! -d "$HOME/opt/$dir" -o ! -x "$HOME/opt/$dir/bin/arm-linux-gnueabihf-g++" ]; then
-  wget https://firmware.ardupilot.org/Tools/Travis/NavIO/$RPI_TARBALL
+  wget https://firmware.abyssal.org/Tools/Travis/NavIO/$RPI_TARBALL
   tar -xf $RPI_TARBALL -C opt $dir
 fi
 

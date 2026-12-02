@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   test that GHST rx/tx activity detection survives the 32-bit micros() wrap
  */
@@ -49,7 +50,7 @@ protected:
 static RC_Channels_Test rchannels;
 static AP_SerialManager serial_manager;
 
-// ArduPilot objects rely on zeroed allocation, so create them with new
+// Abyssal objects rely on zeroed allocation, so create them with new
 static AP_RCProtocol &frontend()
 {
     static AP_RCProtocol *rc = new AP_RCProtocol();

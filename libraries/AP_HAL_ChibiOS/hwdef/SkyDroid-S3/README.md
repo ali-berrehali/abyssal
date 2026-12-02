@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Skydroid S3 Flight Controller
 
 The Skydroid S3  flight controller is sold by a range of
@@ -104,7 +105,7 @@ resellers, linked from [SKYDROID](https://www.skydroid.xin/)
 
 ## RC Input
 
-RC input is configured on the SBUS pin. This input supports all unidirectional protocols. For bi-directional protocols such as CRSF/ELRS, a full UART is required, such as USART1, 2,or 7. See [RC systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for more details.
+RC input is configured on the SBUS pin. This input supports all unidirectional protocols. For bi-directional protocols such as CRSF/ELRS, a full UART is required, such as USART1, 2,or 7. See [RC systems](https://abyssal.org/plane/docs/common-rc-systems.html) for more details.
 
 ## PWM Output
 
@@ -134,7 +135,7 @@ There is no compass inside, an external compass is required
 
 ## GPIOs
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - PWM1 50
 - PWM2 51
@@ -151,6 +152,6 @@ The numbering of the GPIOs for PIN variables in ArduPilot is:
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.

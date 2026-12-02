@@ -46,14 +46,14 @@ _ap_autotest() {
         '--no-check-parameter-leaks[do not check for parameter leaks after each test]' \
         '--unix-domain-socket[use Unix domain sockets for SITL UARTs]' \
         '--uds[use Unix domain sockets for SITL UARTs]' \
-        '--valgrind[run ArduPilot binaries under valgrind]' \
+        '--valgrind[run Abyssal binaries under valgrind]' \
         '--asan[enable ASAN error checking (binary must be built with --asan --debug)]' \
         '--callgrind[enable valgrind for performance analysis (slow!!)]' \
-        '--gdb[run ArduPilot binaries under gdb]' \
+        '--gdb[run Abyssal binaries under gdb]' \
         '--gdb-no-tui[when running under GDB do NOT start in TUI mode]' \
-        '--gdbserver[run ArduPilot binaries under gdbserver]' \
-        '--lldb[run ArduPilot binaries under lldb]' \
-        '--strace[strace the ArduPilot binary]' \
+        '--gdbserver[run Abyssal binaries under gdbserver]' \
+        '--lldb[run Abyssal binaries under lldb]' \
+        '--strace[strace the Abyssal binary]' \
         '(-B --breakpoint)'{-B,--breakpoint}'[add a breakpoint at given location in debugger]:BREAKPOINT:' \
         '--disable-breakpoints[disable all breakpoints before starting]' \
         '--force-ahrs-type[force a specific AHRS type (e.g. 10 for SITL-ekf)]:AHRS_TYPE:' \

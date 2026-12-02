@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # MUPilot Flight Controller
 
 The MUPilot flight controller is sold by [MUGIN UAV](http://https://www.muginuav.com/)
@@ -190,7 +191,7 @@ The Telem1 and Telem2 ports have RTS/CTS pins, the other UARTs do not
 have RTS/CTS.
 
 The UART7 connector is labelled debug, but is available as a general
-purpose UART with ArduPilot.
+purpose UART with Abyssal.
 
 ## RC Input
 
@@ -203,7 +204,7 @@ a full UART will need to be used with its SERIALx_PROTOCOL set to "23".
 The MUPilot supports up to 14 PWM outputs. First first 8 outputs (labelled
 "M1 to M8") are controlled by a dedicated STM32F103 IO controller. These 8
 outputs support all PWM output formats. DShot can be enabled on them by
-setting [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to 1
+setting [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to 1
 and rebooting, which loads the DShot firmware onto the IO controller.
 Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
 
@@ -254,9 +255,9 @@ part of a GPS/Compass combination.
 ## GPIOs
 
 The 6 auxiliary outputs can be used as GPIOs (relays, buttons, RPM etc). To
-use them see [ArduPilot Rover documentation](https://ardupilot.org/rover/docs/common-gpios.html)
+use them see [Abyssal Rover documentation](https://abyssal.org/rover/docs/common-gpios.html)
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - MAIN1 101
 - MAIN2 102
@@ -289,6 +290,6 @@ The MUPilot has 7 analog inputs
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of \*.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of \*.apj firmware files with any Abyssal
 compatible ground station.

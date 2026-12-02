@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Flywoo H743 Pro Flight Controller
 
 The Flywoo H743 Pro is a flight controller produced by [Flywoo](https://www.flywoo.net/).
@@ -108,5 +109,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

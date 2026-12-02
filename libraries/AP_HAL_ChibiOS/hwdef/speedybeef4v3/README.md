@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SpeedyBee F405 v3 Flight Controller
 
 The SpeedyBee F405 v3 is a flight controller produced by [SpeedyBee](http://www.speedybee.com/).
@@ -26,14 +27,14 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 - SERIAL1 -> UART1 (DJI-VTX, DMA-enabled)
 - SERIAL2 -> UART2 (RCIN, DMA-enabled)
 - SERIAL3 -> UART3 (CAM)
-- SERIAL4 -> UART4 (connected to internal BT module, not currently usable by ArduPilot)
+- SERIAL4 -> UART4 (connected to internal BT module, not currently usable by Abyssal)
 - SERIAL5 -> UART5 (ESC Telemetry)
 - SERIAL6 -> UART6 (GPS, DMA-enabled)
 
 ## RC Input
 
 RC input is configured on the R2 (UART2_RX) pin for most RC unidirectional protocols except SBUS which should be applied at the SBUS pin. PPM is not supported.
-For Fport, a bi-directional inverter will be required. See [ArduPilot FPort documentation](https://ardupilot.org/plane/docs/common-connecting-sport-fport.html)
+For Fport, a bi-directional inverter will be required. See [Abyssal FPort documentation](https://abyssal.org/plane/docs/common-connecting-sport-fport.html)
 For CRSF/ELRS/SRXL2 connection of the receiver to T2 will also be required.
 
 ## FrSky Telemetry
@@ -93,5 +94,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

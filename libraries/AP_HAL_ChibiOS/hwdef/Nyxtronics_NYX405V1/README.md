@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Nyxtronics NYX405V1 Flight Controller
 
 The NYX405V1 is a flight controller manufactured by [Nyxtronics](https://nyxtronics.com/).
@@ -80,13 +81,13 @@ SERIAL3 (USART3) is on both the R3/T3 pads and the HD VTX connector; use only on
 RC input is configured on SERIAL6, using the R6 and T6 pads. SERIAL6_PROTOCOL defaults to "23" (RCIN), and this UART has DMA. It supports the serial RC protocols listed below. PPM is not supported.
 
 - CRSF/ELRS: connect the receiver TX to R6 and the receiver RX to T6. No further setup is needed.
-- FPort: requires using a bi-directional inverter, see [Radio Control Systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for details.
+- FPort: requires using a bi-directional inverter, see [Radio Control Systems](https://abyssal.org/plane/docs/common-rc-systems.html) for details.
 - SBUS: connect to the SBUS pin on the HD VTX (JST-SH) connector. That pin goes through an onboard inverter to the same input as the R6 pad, so standard inverted SBUS works without setup. Do not connect SBUS directly to the R6 pad.
 - SRXL2: connect to T6 and set SERIAL6_OPTIONS to "4" (half-duplex).
 
 The R6 pad and the HD VTX connector SBUS pin share the same UART input. Use only one of them at a time.
 
-Any UART can be used for RC system connections in ArduPilot, and is compatible with all protocols except PPM. See [RC systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for details.
+Any UART can be used for RC system connections in Abyssal, and is compatible with all protocols except PPM. See [RC systems](https://abyssal.org/plane/docs/common-rc-systems.html) for details.
 
 ## PWM Outputs
 
@@ -173,8 +174,8 @@ The current sensor is on the ESC, not on the flight controller. BATT_AMP_PERVLT 
 
 ## Firmware
 
-Firmware for the NYX405V1 is available from [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the `Nyxtronics_NYX405V1` target.
+Firmware for the NYX405V1 is available from [Abyssal Firmware Server](https://firmware.abyssal.org) under the `Nyxtronics_NYX405V1` target.
 
 ## Loading Firmware
 
-To load ArduPilot firmware, hold the bootloader button (on the bottom of the board, right next to the USB connector, under the Nyxtronics "N" logo) while connecting USB. Then use the STM32CubeProgrammer app to load the `*_with_bl.hex` file. Subsequently, a ground station can update firmware using the `*.apj` files.
+To load Abyssal firmware, hold the bootloader button (on the bottom of the board, right next to the USB connector, under the Nyxtronics "N" logo) while connecting USB. Then use the STM32CubeProgrammer app to load the `*_with_bl.hex` file. Subsequently, a ground station can update firmware using the `*.apj` files.

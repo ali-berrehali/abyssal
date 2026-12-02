@@ -1,7 +1,8 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # vehicleinfo.json schema
 
 `vehicleinfo.json` is the canonical source describing every SITL vehicle and
-frame variant ArduPilot can simulate. It is loaded by
+frame variant Abyssal can simulate. It is loaded by
 `Tools/autotest/pysim/vehicleinfo.py` for tooling (`sim_vehicle.py`,
 `autotest.py`, `vehicle_test_suite.py`, etc.) and is also embedded in the SITL
 binary's ROMFS so the binary can resolve `--model=<frame>` to a default
@@ -80,7 +81,7 @@ parameters. When `-f` is given and SITL can't resolve `--model` this way,
 ## Editing
 
 Edit `vehicleinfo.json` directly. Whitespace is `indent=4`. Then run, from
-the ArduPilot root:
+the Abyssal root:
 
 ```sh
 python3 -m pytest Tools/autotest/pysim/tests/test_vehicleinfo.py

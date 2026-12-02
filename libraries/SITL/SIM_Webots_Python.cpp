@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -44,7 +45,7 @@ WebotsPython::WebotsPython(const char *frame_str) :
 */
 void WebotsPython::set_interface_ports(const char* address, const int port_in, const int port_out)
 {
-    // try to bind to a specific port so that if we restart ArduPilot
+    // try to bind to a specific port so that if we restart Abyssal
     // Webots keeps sending us packets. Not strictly necessary but
     // useful for debugging
     if (!socket_sitl.bind("0.0.0.0", port_in)) {

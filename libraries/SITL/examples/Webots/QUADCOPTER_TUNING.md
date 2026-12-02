@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Quadcopter calibration: how the numbers were calculated
 
 This is the quadcopter counterpart to `TRICOPTER_TUNING.md`, worked out the
@@ -69,7 +70,7 @@ world = np.array((-0.2, 0, 0)) + R @ np.array((0, 0.2, 0))
 
 All four arms land at **radius 0.4 m** from the center, on the X and Z axes
 (a "+" position layout -- `FRAME_TYPE 1` (X) refers to the motor-mixing
-convention ArduPilot uses, not necessarily the visual strut position in the
+convention Abyssal uses, not necessarily the visual strut position in the
 world). This matters because inertia scales with the *square* of that radius
 -- getting it wrong by 2x here would have meant a 4x error in the arms'
 contribution.

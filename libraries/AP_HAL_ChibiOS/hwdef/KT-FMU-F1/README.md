@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # KT-FMU-F1
 
 The KT-FMU-F1 is a flight controller manufactured by [Coolfly](https://www.cecooleye.cn/).
@@ -225,7 +226,7 @@ The default battery parameters are:
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the ArduPilot firmware server
+Firmware for these boards can be found at the Abyssal firmware server
 in sub-folders labeled `KT-FMU-F1`.
 
 To flah the initial firmware with DFU:

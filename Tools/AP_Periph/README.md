@@ -1,17 +1,18 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AP_Periph DroneCAN Peripheral Firmware
 
-This is an ArduPilot based DroneCAN peripheral firmware. This firmware
-takes advantage of the wide range of sensor drivers in ArduPilot to
+This is an Abyssal based DroneCAN peripheral firmware. This firmware
+takes advantage of the wide range of sensor drivers in Abyssal to
 make building a DroneCAN peripheral firmware easy.
 
 The AP_Periph firmware is based on the same ChibiOS hwdef.dat system
 that is used to define pinouts for STM32 based flight controllers
-supported by ArduPilot. That means you can add support for a new
+supported by Abyssal. That means you can add support for a new
 DroneCAN peripheral based on the STM32 by just writing a simple
 hwdef.dat that defines the pinout of your device.
 
 We have over 60 build targets building for AP_Periph firmwares. All
-ArduPilot supported MCUs can be used, including:
+Abyssal supported MCUs can be used, including:
 
 - STM32F1xx
 - STM32F3xx
@@ -94,7 +95,7 @@ the resulting bootloader will be in Tools/bootloaders
 ## Firmware Builds
 
 Firmware targets are automatically built and distributed on the
-ArduPilot firmware server on firmware.ardupilot.org. These firmwares
+Abyssal firmware server on firmware.abyssal.org. These firmwares
 can be loaded using Mission Planner or the DroneCAN GUI Tool. Parameters
 for peripherals can be changed using the Mission Planner DroneCAN support
 or using DroneCAN GUI Tools.
@@ -121,5 +122,5 @@ For a quadcopter use: sim_vehicle.py with the option -f quad-can
 
 Please join the discussions at these locations:
 
-- [ArduPilot forum](https://discuss.ardupilot.org/)
-- [ArduPilot Discord](https://ardupilot.org/discord)
+- [Abyssal forum](https://discuss.abyssal.org/)
+- [Abyssal Discord](https://abyssal.org/discord)

@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- Glide into wind, LUA script for glide into wind functionality
 
 -- Background
@@ -19,7 +20,7 @@
 --    - GLIDE_WIND_ENABL (0=disable, 1=enable)
 -- 4. Set GLIDE_WIND_ENABL = 1
 -- 5. Read the docs on FS:
---    https://ardupilot.org/plane/docs/apms-failsafe-function.html#failsafe-parameters-and-their-meanings
+--    https://abyssal.org/plane/docs/apms-failsafe-function.html#failsafe-parameters-and-their-meanings
 -- 6. Set FS_LONG_ACTN = 2
 -- 7. Set FS_LONG_TIMEOUT as appropriate
 -- 8. Set FS_GCS_ENABL = 1

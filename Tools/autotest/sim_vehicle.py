@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 """
 Framework to start a simulated vehicle and connect it to MAVProxy.
@@ -293,7 +294,7 @@ def kill_tasks():
             'runsim.py',
             'AntennaTracker.elf',
             'scrimmage',
-            'last_letter_ardupilot',
+            'last_letter_abyssal',
             'ardurover',
             'arduplane',
             'arducopter'
@@ -342,7 +343,7 @@ def run_gui(cmd_opts):
         sys.exit(1)
 
     app = wx.App(False)
-    config = wx.Config("ArduPilotSITL")
+    config = wx.Config("AbyssalSITL")
 
     locations = []
     default_location = "CMAC"
@@ -369,7 +370,7 @@ def run_gui(cmd_opts):
     else:
         available_vehicles = list(vinfo.options.keys())
 
-    frame = wx.Frame(None, title="ArduPilot SITL Launcher")
+    frame = wx.Frame(None, title="Abyssal SITL Launcher")
     panel = wx.Panel(frame)
     vbox = wx.BoxSizer(wx.VERTICAL)
 
@@ -645,16 +646,16 @@ def do_build_parameters(vehicle):
 
 def get_user_locations_path():
     '''The user locations.txt file is located by default in
-    $XDG_CONFIG_DIR/ardupilot/locations.txt. If $XDG_CONFIG_DIR is
-    not defined, we look in $HOME/.config/ardupilot/locations.txt.  If
-    $HOME is not defined, we look in ./.config/ardupilot/locations.txt.'''
+    $XDG_CONFIG_DIR/abyssal/locations.txt. If $XDG_CONFIG_DIR is
+    not defined, we look in $HOME/.config/abyssal/locations.txt.  If
+    $HOME is not defined, we look in ./.config/abyssal/locations.txt.'''
 
     config_dir = os.environ.get(
         'XDG_CONFIG_DIR',
         os.path.join(os.environ.get('HOME', '.'), '.config'))
 
     user_locations_path = os.path.join(
-        config_dir, 'ardupilot', 'locations.txt')
+        config_dir, 'abyssal', 'locations.txt')
 
     return user_locations_path
 
@@ -734,7 +735,7 @@ def find_geocoder_location(locname):
 
 def parse_locations():
     """Yield (name, [lat, lon, alt, heading]) tuples from locations files."""
-    locations_userpath = os.environ.get('ARDUPILOT_LOCATIONS',
+    locations_userpath = os.environ.get('ABYSSAL_LOCATIONS',
                                         get_user_locations_path())
     locations_filepath = os.path.join(autotest_dir, "locations.txt")
     comment_regex = re.compile(r"\s*#.*")
@@ -927,7 +928,7 @@ def start_CAN_Periph(opts, frame_info):
 
 
 def start_vehicle(binary, opts, stuff, spawns=None):
-    """Run the ArduPilot binary"""
+    """Run the Abyssal binary"""
 
     cmd_name = opts.vehicle
     cmd = []
@@ -1240,7 +1241,7 @@ def start_mavproxy(opts, stuff):
     if opts.gdb:
         # in the case that MAVProxy exits (as opposed to being
         # killed), restart it if we are running under GDB.  This
-        # allows ArduPilot to stop (eg. via a very early panic call)
+        # allows Abyssal to stop (eg. via a very early panic call)
         # and have you debugging session not be killed.
         while True:
             progress("Running under GDB; restarting MAVProxy")
@@ -1326,7 +1327,7 @@ group_build = optparse.OptionGroup(parser, "Build options")
 group_build.add_option("-N", "--no-rebuild",
                        action='store_true',
                        default=False,
-                       help="don't rebuild before starting ardupilot")
+                       help="don't rebuild before starting abyssal")
 group_build.add_option("--no-configure",
                        action='store_true',
                        default=False,
@@ -1441,19 +1442,19 @@ group_sim.add_option("-A", "--sitl-instance-args",
 group_sim.add_option("-G", "--gdb",
                      action='store_true',
                      default=False,
-                     help="use gdb for debugging ardupilot")
+                     help="use gdb for debugging abyssal")
 group_sim.add_option("-g", "--gdb-stopped",
                      action='store_true',
                      default=False,
-                     help="use gdb for debugging ardupilot (no auto-start)")
+                     help="use gdb for debugging abyssal (no auto-start)")
 group_sim.add_option("--lldb",
                      action='store_true',
                      default=False,
-                     help="use lldb for debugging ardupilot")
+                     help="use lldb for debugging abyssal")
 group_sim.add_option("--lldb-stopped",
                      action='store_true',
                      default=False,
-                     help="use ldb for debugging ardupilot (no auto-start)")
+                     help="use ldb for debugging abyssal (no auto-start)")
 group_sim.add_option("-d", "--delay-start",
                      default=0,
                      type='float',
@@ -1503,7 +1504,7 @@ group_sim.add_option("", "--scrimmage-args",
 group_sim.add_option("", "--strace",
                      action='store_true',
                      default=False,
-                     help="strace the ArduPilot binary")
+                     help="strace the Abyssal binary")
 group_sim.add_option("", "--model",
                      type='string',
                      default=None,
@@ -1947,9 +1948,9 @@ if cmd_opts.frame in ['scrimmage-plane', 'scrimmage-copter']:
         (x, y, z, heading) = offsets[i]
         entities[i] = {
             'x': x, 'y': y, 'z': z, 'heading': heading,
-            'to_ardupilot_port': 9003 + i * 10,
-            'from_ardupilot_port': 9002 + i * 10,
-            'to_ardupilot_ip': '127.0.0.1'
+            'to_abyssal_port': 9003 + i * 10,
+            'from_abyssal_port': 9002 + i * 10,
+            'to_abyssal_ip': '127.0.0.1'
         }
     if cmd_opts.scrimmage_args is not None:
         scrimmage_args = cmd_opts.scrimmage_args.split(',')

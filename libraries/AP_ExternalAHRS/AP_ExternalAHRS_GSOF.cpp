@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -149,7 +150,7 @@ void AP_ExternalAHRS_GSOF::update_thread(void)
 
             // The Trimble PX-1 is a tightly coupled GNSS-INS.
             // Although generally we don't want to couple EKF's
-            // by populating EKF data from a GPS into ArduPilot's GPS
+            // by populating EKF data from a GPS into Abyssal's GPS
             // which then goes to AP's EKF, this is the only approach.
             // Extensive flight testing indicates good performance,
             // and proper handling of failure of the PX-1 INS results

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # PRU PWM
 
 ## Updating kernel
@@ -46,7 +47,7 @@ source ~/.bashrc
 ## Compiling and loading the code
 
 - just `make`
-- copy generated executable `pwmpru1` to `ardupilot/Tools/Linux_HAL_Essentials/`.
+- copy generated executable `pwmpru1` to `abyssal/Tools/Linux_HAL_Essentials/`.
 - To load firmware use
   - `./startup.sh load` : only once after reboot it will copy overlays and firmware to `/lib/firmware/` and loads them.
   - `./startup.sh reload` : it only copies firmware to `/lib/firmware/` and reloads pru firmware.

@@ -1,7 +1,8 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ZeroOneX6 Flight Controller
 
 The ZeroOne X6 is a series of flight controllers manufactured by ZeroOne, which is based on the open-source FMU v6X architecture and Pixhawk Autopilot Bus open source specifications.
-![Uploading X6_and_X6Pro.jpg…](https://github.com/ZeroOne-Aero/ardupilot/blob/pr-ZeroOneX6_Pro-250526/libraries/AP_HAL_ChibiOS/hwdef/ZeroOneX6/X6_and_X6Pro.jpg?raw=true)
+![Uploading X6_and_X6Pro.jpg…](https://github.com/ZeroOne-Aero/abyssal/blob/pr-ZeroOneX6_Pro-250526/libraries/AP_HAL_ChibiOS/hwdef/ZeroOneX6/X6_and_X6Pro.jpg?raw=true)
 
 ## Features
 
@@ -51,7 +52,7 @@ The ZeroOne X6 is a series of flight controllers manufactured by ZeroOne, which 
 
 ## Pinout
 
-![ZeroOneX6 Pinout](https://github.com/ZeroOne-Aero/ardupilot/blob/pr-ZeroOneX6_Pro-250526/libraries/AP_HAL_ChibiOS/hwdef/ZeroOneX6/ZeroOneX6Pinout.jpg "ZeroOneX6")
+![ZeroOneX6 Pinout](https://github.com/ZeroOne-Aero/abyssal/blob/pr-ZeroOneX6_Pro-250526/libraries/AP_HAL_ChibiOS/hwdef/ZeroOneX6/ZeroOneX6Pinout.jpg "ZeroOneX6")
 
 ## UART Mapping
 
@@ -70,15 +71,15 @@ The UARTs are marked Rn and Tn in the above pinouts. The Rn pin is the receive p
 
 ## RC Input
 
-The SBUS pin, can be used for all ArduPilot supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection. However, FPort, when connected in this manner, will only provide RC without telemetry.
+The SBUS pin, can be used for all Abyssal supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection. However, FPort, when connected in this manner, will only provide RC without telemetry.
 To allow CRSF and embedded telemetry available in Fport, CRSF, and SRXL2 receivers, a full UART, such as SERIAL6 (UART4) would need to be used for receiver connections. Below are setups using Serial6.
 
-- [SERIAL6_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) should be set to "23".
-- FPort would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "15".
-- CRSF/ELRS would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "0".
-- SRXL2 would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "4" and connects only the TX pin.
+- [SERIAL6_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) should be set to "23".
+- FPort would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "15".
+- CRSF/ELRS would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "0".
+- SRXL2 would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "4" and connects only the TX pin.
 
-Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM. See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details.
+Any UART can be used for RC system connections in Abyssal also, and is compatible with all protocols except PPM. See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details.
 
 ## PWM Output
 
@@ -86,7 +87,7 @@ The X6 flight controller supports up to 16 PWM outputs.
 First 8 outputs (labelled 1 to 8) are controlled by a dedicated STM32F103 IO controller.
 The remaining 8 outputs (labelled 9 to 16) are the "auxiliary" outputs. These are directly attached to the STM32H753 FMU controller .
 All 16 outputs support normal PWM output formats. All 16 outputs support DShot, except 15 and 16.
-DShot on outputs 1-8 (IO controller) requires [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
+DShot on outputs 1-8 (IO controller) requires [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
 
 The 8 IO PWM outputs are in 4 groups:
 
@@ -104,7 +105,7 @@ Channels within the same group need to use the same output rate. If any channel 
 
 ## GPIOs
 
-All PWM outputs can be used as GPIOs (relays, camera, RPM etc). To use them you need to set the output’s SERVOx_FUNCTION to -1. The numbering of the GPIOs for PIN variables in ArduPilot is:
+All PWM outputs can be used as GPIOs (relays, camera, RPM etc). To use them you need to set the output’s SERVOx_FUNCTION to -1. The numbering of the GPIOs for PIN variables in Abyssal is:
 
 | IO Pin | IO Value | IO Option | | FMU Pin | FMU Value | FMU Option |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -141,10 +142,10 @@ The X6 flight controller supports switching between 5V and 3.3V PWM levels. Swit
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of xxxxxx.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of xxxxxx.apj firmware files with any Abyssal
 compatible ground station.
-Firmware for these boards can be found [here](https://firmware.ardupilot.org) in  sub-folders labeled "ZeroOneX6".
+Firmware for these boards can be found [here](https://firmware.abyssal.org) in  sub-folders labeled "ZeroOneX6".
 
 ## Where to Buy
 

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AEDROX H7 Flight Controller
 
 The AEDROXH7 is an STM32H743-based FPV / racing flight controller from AEDROX.
@@ -38,7 +39,7 @@ For full hardware documentation and pinouts, see the [manufacturer documentation
 
 ## RC Input
 
-The default RC input is configured on the UART3 (RX3/SBUS). All unidirectional serial RC protocols can  be applied here. Bi-directional protocols will need to use the TX3 also. See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for more information on setup.
+The default RC input is configured on the UART3 (RX3/SBUS). All unidirectional serial RC protocols can  be applied here. Bi-directional protocols will need to use the TX3 also. See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for more information on setup.
 
 - PPM is not supported.
 - SBUS/DSM/SRXL connects to the RX3 pin.
@@ -98,10 +99,10 @@ The AEDROXH7 does not have a built-in compass, but you can attach an external co
 
 ## GPIOs
 
-The numbering of the GPIOs for PIN variables in ardupilot is:
+The numbering of the GPIOs for PIN variables in abyssal is:
 
-- GPIO1 pin is ArduPilot GPIO 81
-- GPIO2 pin is ArduPilot GPIO 82
+- GPIO1 pin is Abyssal GPIO 81
+- GPIO2 pin is Abyssal GPIO 82
 
 ## Physical
 
@@ -111,7 +112,7 @@ The numbering of the GPIOs for PIN variables in ardupilot is:
 
 ## Firmware
 
-Firmware for the AEDROXH7 is available from [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the `AEDROXH7` target.
+Firmware for the AEDROXH7 is available from [Abyssal Firmware Server](https://firmware.abyssal.org) under the `AEDROXH7` target.
 
 ## Loading Firmware
 

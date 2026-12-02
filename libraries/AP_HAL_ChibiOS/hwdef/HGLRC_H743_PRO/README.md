@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # HGLRC H743 PRO Flight Controller
 
 The HGLRC H743 PRO is a flight controller produced by [HGLRC](https://www.hglrc.com/).
@@ -33,7 +34,7 @@ Available from the [HGLRC flight controller store](https://www.hglrc.com/collect
 
 The UART pins are marked `Rn` and `Tn` on the board. `Rn` is the receive pin and `Tn` is the transmit pin for UARTn.
 
-| ArduPilot port | Hardware port | Default use | TX DMA | RX DMA |
+| Abyssal port | Hardware port | Default use | TX DMA | RX DMA |
 | ---------------- | --------------- | ------------- | -------- | -------- |
 | SERIAL0 | USB | MAVLink | Yes | Yes |
 | SERIAL1 | USART1 | VTX (MSP DisplayPort) | Yes | Yes |
@@ -49,9 +50,9 @@ The `R4` pin on the HD VTX connector can be used for SBUS input from an HD air u
 
 ## RC Input
 
-UART2 is configured by default for serial RC input and supports all ArduPilot RC protocols but not PPM. Connect the receiver to the `T2` and `R2` pads and set `SERIAL2_OPTIONS` appropriately.
+UART2 is configured by default for serial RC input and supports all Abyssal RC protocols but not PPM. Connect the receiver to the `T2` and `R2` pads and set `SERIAL2_OPTIONS` appropriately.
 
-See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for other protocols and `SERIALx_OPTIONS` values.
+See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for other protocols and `SERIALx_OPTIONS` values.
 
 ## OSD Support
 
@@ -121,8 +122,8 @@ The analog video input can be switched between `C1` and `C2` using GPIO 82, whic
 
 ## Firmware
 
-Firmware for the HGLRC H743 PRO can be found on the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled `HGLRC_H743_PRO`.
+Firmware for the HGLRC H743 PRO can be found on the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled `HGLRC_H743_PRO`.
 
 ## Loading Firmware
 
-To load ArduPilot firmware, hold the `PWR BUT` button (next to the USB-C connector) low while powering up the board. Then use the STM32CubeProgrammer app to load the `*_with_bl.hex` file, available from the `HGLRC_H743_PRO` folder on the [ArduPilot firmware server](https://firmware.ardupilot.org). Subsequently, a ground control station can update firmware using the `*.apj` files.
+To load Abyssal firmware, hold the `PWR BUT` button (next to the USB-C connector) low while powering up the board. Then use the STM32CubeProgrammer app to load the `*_with_bl.hex` file, available from the `HGLRC_H743_PRO` folder on the [Abyssal firmware server](https://firmware.abyssal.org). Subsequently, a ground control station can update firmware using the `*.apj` files.

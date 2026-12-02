@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # MicoAir743-Lite Flight Controller
 
 The MicoAir743-Lite is a flight controller designed and produced by [MicoAir Tech](http://micoair.com/).
@@ -30,7 +31,7 @@ The MicoAir743-Lite is a flight controller designed and produced by [MicoAir Tec
 
 ## RC Input
 
-The UART6  is compatible with all ArduPilot supported receiver protocols,
+The UART6  is compatible with all Abyssal supported receiver protocols,
 
 - PPM is not supported.
 
@@ -42,7 +43,7 @@ The UART6  is compatible with all ArduPilot supported receiver protocols,
 
 - SRXL2 requires a connection to TX6 and automatically provides telemetry. Set SERIAL6_OPTIONS to "4".
 
-Any UART can also be used for RC system connections in ArduPilot and is compatible with all protocols except PPM. See Radio Control Systems for details.
+Any UART can also be used for RC system connections in Abyssal and is compatible with all protocols except PPM. See Radio Control Systems for details.
 
 ## OSD Support
 
@@ -108,8 +109,8 @@ The MicoAir743-Lite has an on board Bluetooth module connected to UART8(SERIAL8)
 
 ## Loading Firmware
 
-Firmware can be found on the [firmware server](https://firmware.ardupilot.org) in folders marked "MicoAir743-Lite"
+Firmware can be found on the [firmware server](https://firmware.abyssal.org) in folders marked "MicoAir743-Lite"
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "XXXX_with_bl.hex" firmware, using your favorite DFU loading tool.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the "\*.apj" firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the "\*.apj" firmware files.

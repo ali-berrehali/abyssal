@@ -1,5 +1,6 @@
+# Copyright (C) 2026 Ali Berrehail
 """
-Contains functions used to test the ArduPilot examples
+Contains functions used to test the Abyssal examples
 
 AP_FLAKE8_CLEAN
 """
@@ -163,7 +164,7 @@ def run_examples(debug=False, valgrind=False, gdb=False, asan=False):
         "AP_FW_Controller_test": "exits with a status code of 1 (failure) for some reason",
         "BARO_generic": "Most linux computers don't have baros...",
         "DSP_test": "exits with an arithmetic exception",
-        "FlashTest": "https://github.com/ArduPilot/ardupilot/issues/14168",
+        "FlashTest": "https://github.com/Abyssal/abyssal/issues/14168",
         "INS_generic": "SITL is not available, segfaults",
         "NMEA_Output": "segfault as AP_Logger not instantiated",
         "RCProtocolDecoder": "This assumes specific hardware is connected",

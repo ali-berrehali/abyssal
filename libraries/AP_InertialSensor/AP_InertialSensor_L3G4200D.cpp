@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -19,7 +20,7 @@
   This sensor driver is an example only - it should not be used in any
   serious autopilot as the latencies on I2C prevent good timing at
   high sample rates. It is useful when doing an initial port of
-  ardupilot to a board where only I2C is available, and a cheap sensor
+  abyssal to a board where only I2C is available, and a cheap sensor
   can be used.
 
 Datasheets:

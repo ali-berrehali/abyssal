@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 
 set -e
 
 cat >&2 <<EOF
 This script is deprecated in favour of running waf with 'examples' as the main command
 
-cd \$ARDUPILOT_HOME
+cd \$ABYSSAL_HOME
 ./modules/waf/waf-light configure --board=linux
 ./modules/waf/waf-light examples
 

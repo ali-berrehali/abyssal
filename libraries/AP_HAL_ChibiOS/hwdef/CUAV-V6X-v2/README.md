@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CUAV-V6X-v2 Flight Controller
 
 ![CUAV-V6X-v2.png](CUAV-V6X-v2.png)
@@ -48,15 +49,15 @@ Default mapping and protocols are shown below.
 The TELEM1, TELEM2 and TELEM3 ports have RTS/CTS pins, the other UARTs do not
 have RTS/CTS.
 
-The USART3 connector is labelled debug, but is available as a general purpose UART with ArduPilot.
+The USART3 connector is labelled debug, but is available as a general purpose UART with Abyssal.
 
 ## RC Input
 
-RC input is configured on the port marked DSM/SBUS RC and PPM IN for all unidirectional protocols. For bi-directional or half duplex, a full UART should be used. See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details for each protocol.
+RC input is configured on the port marked DSM/SBUS RC and PPM IN for all unidirectional protocols. For bi-directional or half duplex, a full UART should be used. See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details for each protocol.
 
 ## PWM Output
 
-The CUAV-V6X-v2 supports up to 16 PWM outputs. First 8 outputs (labelled M1 to M8) are the "main" outputs. It controlled by a dedicated STM32F103 IO controller. These support all PWM protocols. DShot on M1-M8 requires [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
+The CUAV-V6X-v2 supports up to 16 PWM outputs. First 8 outputs (labelled M1 to M8) are the "main" outputs. It controlled by a dedicated STM32F103 IO controller. These support all PWM protocols. DShot on M1-M8 requires [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
 
 The remaining 8 outputs (labelled A1 to A8) are the "auxiliary" outputs. These are directly attached to the STM32H753. A1 to A6 support all PWM protocols and Bi-Directional DShot. A7 and A8 only support PWM.
 
@@ -74,7 +75,7 @@ The 8 auxiliary PWM outputs are in 3 groups:
 
 Channels within the same group need to use the same output rate. If any channel in a group uses DShot then all channels in the group need to use DShot.
 
-All PWM outputs of CUAV-V6X-v2 flight controller support switching between 3.3V voltage and 5V voltage output. It can be switched to 5V by setting GPIO 81 high by setting up a Voltage-Level Translator to control it (set the [BRD_PWM_VOLT_SEL](https://ardupilot.org/copter/docs/parameters.html#brd-pwm-volt-sel-set-pwm-out-voltage) parameter in ArduPilot).
+All PWM outputs of CUAV-V6X-v2 flight controller support switching between 3.3V voltage and 5V voltage output. It can be switched to 5V by setting GPIO 81 high by setting up a Voltage-Level Translator to control it (set the [BRD_PWM_VOLT_SEL](https://abyssal.org/copter/docs/parameters.html#brd-pwm-volt-sel-set-pwm-out-voltage) parameter in Abyssal).
 
 ## Battery Monitoring
 
@@ -90,7 +91,7 @@ The CUAV-V6X-v2 has a RM3100 builtin compass, you can also attach external compa
 
 The auxiliary PWM ports and some pin can be used as GPIOs (relays, buttons, RPM etc).
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - AUX1 50
 - AUX2 51
@@ -117,7 +118,7 @@ The CUAV-V6X-v2 has 3 analog inputs
 
 - ADC Pin13 -> ADC 3.3V Sense
 - ADC Pin12 -> ADC 6.6V Sense
-- ADC Pin103 -> RSSI voltage monitoring. Set [RSSI_TYPE](https://ardupilot.org/copter/docs/parameters.html#rssi-type-rssi-type) = 1 and [RSSI_ANA_PIN](https://ardupilot.org/copter/docs/parameters.html#rssi-ana-pin-receiver-rssi-sensing-pin) to 103 to analog RSSI input.
+- ADC Pin103 -> RSSI voltage monitoring. Set [RSSI_TYPE](https://abyssal.org/copter/docs/parameters.html#rssi-type-rssi-type) = 1 and [RSSI_ANA_PIN](https://abyssal.org/copter/docs/parameters.html#rssi-ana-pin-receiver-rssi-sensing-pin) to 103 to analog RSSI input.
 
 ## CAN
 
@@ -125,9 +126,9 @@ The CUAV-V6X-v2 has two independent CAN buses.
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled "CUAV-V6X-v2".
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled "CUAV-V6X-v2".
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of \*.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of \*.apj firmware files with any Abyssal compatible ground station.
 
 ## Further info
 

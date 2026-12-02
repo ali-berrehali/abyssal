@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 set(CMAKE_TOOLCHAIN_FILE $ENV{IDF_PATH}/tools/cmake/toolchain-esp32s3.cmake CACHE STRING "")
 
-project(ardupilot)
+project(abyssal)
 
 # Include for ESP-IDF build system functions
 include($ENV{IDF_PATH}/tools/cmake/idf.cmake)
@@ -35,12 +35,12 @@ idf_build_process(esp32s3
     BUILD_DIR ${CMAKE_BINARY_DIR}
 )
 
-set(elf_file ardupilot.elf)
+set(elf_file abyssal.elf)
 
 add_executable(${elf_file} main.c)
 
-if(NOT DEFINED ARDUPILOT_CMD)
-    set(ARDUPILOT_CMD "none")
+if(NOT DEFINED ABYSSAL_CMD)
+    set(ABYSSAL_CMD "none")
 endif()
 
 message("WAF_BUILD_TARGET=${WAF_BUILD_TARGET}")
@@ -52,24 +52,24 @@ if (IS_EXAMPLE)
     list(GET A 0 EXAMPLE_BASE)
     list(GET A 1 EXAMPLE_NAME)
     message("Building ${EXAMPLE_BASE} ${EXAMPLE_NAME}")
-    target_link_libraries(${elf_file} "${ARDUPILOT_LIB}/${EXAMPLE_BASE}/lib${EXAMPLE_NAME}.a")
-    target_link_libraries(${elf_file} "${ARDUPILOT_LIB}/libap.a")
-ELSEIF(${ARDUPILOT_CMD} STREQUAL "plane")
+    target_link_libraries(${elf_file} "${ABYSSAL_LIB}/${EXAMPLE_BASE}/lib${EXAMPLE_NAME}.a")
+    target_link_libraries(${elf_file} "${ABYSSAL_LIB}/libap.a")
+ELSEIF(${ABYSSAL_CMD} STREQUAL "plane")
     message("Building for plane")
-    target_link_libraries(${elf_file} "${ARDUPILOT_BIN}/libarduplane.a")
-    target_link_libraries(${elf_file} "${ARDUPILOT_LIB}/libArduPlane_libs.a")
-ELSEIF(${ARDUPILOT_CMD} STREQUAL "copter")
+    target_link_libraries(${elf_file} "${ABYSSAL_BIN}/libarduplane.a")
+    target_link_libraries(${elf_file} "${ABYSSAL_LIB}/libArduPlane_libs.a")
+ELSEIF(${ABYSSAL_CMD} STREQUAL "copter")
     message("Building for copter")
-    target_link_libraries(${elf_file} "${ARDUPILOT_BIN}/libarducopter.a")
-    target_link_libraries(${elf_file} "${ARDUPILOT_LIB}/libArduCopter_libs.a")
-ELSEIF(${ARDUPILOT_CMD} STREQUAL "rover")
+    target_link_libraries(${elf_file} "${ABYSSAL_BIN}/libarducopter.a")
+    target_link_libraries(${elf_file} "${ABYSSAL_LIB}/libArduCopter_libs.a")
+ELSEIF(${ABYSSAL_CMD} STREQUAL "rover")
     message("Building for rover")
-    target_link_libraries(${elf_file} "${ARDUPILOT_BIN}/libardurover.a")
-    target_link_libraries(${elf_file} "${ARDUPILOT_LIB}/libRover_libs.a")
-ELSEIF(${ARDUPILOT_CMD} STREQUAL "sub")
+    target_link_libraries(${elf_file} "${ABYSSAL_BIN}/libardurover.a")
+    target_link_libraries(${elf_file} "${ABYSSAL_LIB}/libRover_libs.a")
+ELSEIF(${ABYSSAL_CMD} STREQUAL "sub")
     message("Building for submarine")
-    target_link_libraries(${elf_file} "${ARDUPILOT_BIN}/libardusub.a")
-    target_link_libraries(${elf_file} "${ARDUPILOT_LIB}/libArduSub_libs.a")
+    target_link_libraries(${elf_file} "${ABYSSAL_BIN}/libardusub.a")
+    target_link_libraries(${elf_file} "${ABYSSAL_LIB}/libArduSub_libs.a")
 ENDIF()
 
 add_custom_target(showinc ALL
@@ -93,11 +93,11 @@ add_custom_target(showinc ALL
 #  ENDFOREACH()
 #endfunction()
 
-#IF (DEFINED ARDUPILOT_BIN)
-#    SUBLINK(${elf_file} ${ARDUPILOT_BIN})
+#IF (DEFINED ABYSSAL_BIN)
+#    SUBLINK(${elf_file} ${ABYSSAL_BIN})
 #ENDIF()
-#IF (DEFINED ARDUPILOT_LIB)
-#    SUBLINK(${elf_file} ${ARDUPILOT_LIB})
+#IF (DEFINED ABYSSAL_LIB)
+#    SUBLINK(${elf_file} ${ABYSSAL_LIB})
 #ENDIF()
 
 # Link the static libraries to the executable

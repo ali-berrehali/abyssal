@@ -1,5 +1,5 @@
 // Renode's generic SPI multiplexer defaults its GPIO chip selects to active
-// high. ArduPilot STM32 hwdefs use active-low GPIO chip selects, so configure
+// high. Abyssal STM32 hwdefs use active-low GPIO chip selects, so configure
 // every possible input before platform wiring supplies its initial level.
 //
 using Antmicro.Renode.Core;

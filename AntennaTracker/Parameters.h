@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #define AP_PARAM_VEHICLE_NAME tracker
@@ -44,8 +45,8 @@ public:
         k_param_format_version = 0,
         k_param_software_type,      // deprecated
 
-        k_param_gcs0_unused = 100,  // unused in ArduPilot-4.7
-        k_param_gcs1_unused,        // unused in ArduPilot-4.7
+        k_param_gcs0_unused = 100,  // unused in Abyssal-4.7
+        k_param_gcs1_unused,        // unused in Abyssal-4.7
         k_param_sysid_this_mav_old,
         k_param_sysid_my_gcs_old,
         k_param_serial0_baud,       // deprecated
@@ -60,7 +61,7 @@ public:
         k_param_sitl,
         k_param_pidPitch_old,   // deprecated
         k_param_pidYaw_old,     // deprecated
-        k_param_gcs2_unused,        // unused in ArduPilot-4.7
+        k_param_gcs2_unused,        // unused in Abyssal-4.7
         k_param_serial2_baud,       // deprecated
 
         k_param_yaw_slew_time,
@@ -85,7 +86,7 @@ public:
         k_param_pitch_range,	//deprecated
         k_param_distance_min,
         k_param_sysid_target,       // 138
-        k_param_gcs3_unused,        // unused in ArduPilot-4.7
+        k_param_gcs3_unused,        // unused in Abyssal-4.7
         k_param_log_bitmask,        // 140
         k_param_notify,
         k_param_can_mgr,
@@ -97,9 +98,9 @@ public:
         k_param_mavlink_update_rate,
         k_param_pitch_min,
         k_param_pitch_max,
-        k_param_gcs4_unused,        // unused in ArduPilot-4.7
-        k_param_gcs5_unused,        // unused in ArduPilot-4.7
-        k_param_gcs6_unused,        // unused in ArduPilot-4.7
+        k_param_gcs4_unused,        // unused in Abyssal-4.7
+        k_param_gcs5_unused,        // unused in Abyssal-4.7
+        k_param_gcs6_unused,        // unused in Abyssal-4.7
 
         //
         // 200 : Radio settings

@@ -1,9 +1,10 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Secure Boot Support
 
 To assist with vendors needing high levels of tamper resistance with
-RemoteID, you can optionally use secure boot with ArduPilot. This
+RemoteID, you can optionally use secure boot with Abyssal. This
 involves installing a bootloader with up to 10 public keys included
-and signing the ArduPilot vehicle firmware with one private key. The
+and signing the Abyssal vehicle firmware with one private key. The
 bootloader will refuse to boot the firmware if the signature on the
 firmware doesn't match any of the public keys in the bootloader.
 
@@ -41,12 +42,12 @@ with secure boot enabled with the specified public key. Next time you
 build a firmware for this board this bootloader will be included
 in ROMFS.
 
-Note that this will include the 3 ArduPilot signing keys by default as
+Note that this will include the 3 Abyssal signing keys by default as
 well as your key. This allows the core dev team to help users who make
 mistakes during the secure boot setup process and prevents issues with
 vendors who can no longer provide firmware updates to users. If you
-have a very good reason for not including the ArduPilot signing keys
-then you can pass the option --omit-ardupilot-keys to the
+have a very good reason for not including the Abyssal signing keys
+then you can pass the option --omit-abyssal-keys to the
 build_bootloaders.py script mentioned above.
 
 ## Building Signed Firmware
@@ -79,7 +80,7 @@ There are two methods of getting the secure bootloader onto the
 board. The simplest is to follow the above steps and then follow the
 usual method of updating the bootloader, which involves sending a
 MAVLink command to ask the firmware to flash the embedded bootloader
-from ROMFS.  [Instructions for Mission Planner, QGC and MAVProxy can be found here](https://ardupilot.org/copter/docs/common-bootloader-update.html#upgrading-using-mission-planner).
+from ROMFS.  [Instructions for Mission Planner, QGC and MAVProxy can be found here](https://abyssal.org/copter/docs/common-bootloader-update.html#upgrading-using-mission-planner).
 
 The second method is to put the board into DFU mode. If your hwdef.dat
 and hwdef-bl.dat include the ENABLE_DFU_BOOT options and your board is
@@ -135,12 +136,12 @@ This opens a secure command session using your private_key.dat file to allow the
   securecommand removepublickeys 0 X   where X is the number of public keys...this removes them
 ```
 
-For example, if you have a standard firmware with the 3 ArduPilot
+For example, if you have a standard firmware with the 3 Abyssal
 public keys and one of your own public keys then X will be 4 in the
 above command.
 
 Re-run the 'securecommand getpublickeys' command again and check that "No public keys" is returned.
-This confirms that all keys have been removed.  By design, ArduPilot accepts all SECURE_COMMANDs when there are no public keys present.
+This confirms that all keys have been removed.  By design, Abyssal accepts all SECURE_COMMANDs when there are no public keys present.
 
 Now exit MAVProxy and build a firmware using the normal bootloader but still using the --signed-fw option:
 
@@ -149,7 +150,7 @@ Now exit MAVProxy and build a firmware using the normal bootloader but still usi
    ./waf copter --upload   (or whatever vehicle you desire)
 ```
 
-After loading the new firmware with the normal bootloader, use the [usual method of updating the bootloader](https://ardupilot.org/copter/docs/common-bootloader-update.html#upgrading-using-mission-planner).
+After loading the new firmware with the normal bootloader, use the [usual method of updating the bootloader](https://abyssal.org/copter/docs/common-bootloader-update.html#upgrading-using-mission-planner).
 For example if using MAVProxy, this involves connecting and running this command:
 
 ```text

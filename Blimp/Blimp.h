@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -34,8 +35,8 @@
 #include <StorageManager/StorageManager.h>
 
 // Application dependencies
-#include <AP_Logger/AP_Logger.h>          // ArduPilot Mega Flash Memory Library
-#include <AP_Math/AP_Math.h>            // ArduPilot Mega Vector/Matrix math Library
+#include <AP_Logger/AP_Logger.h>          // Abyssal Mega Flash Memory Library
+#include <AP_Math/AP_Math.h>            // Abyssal Mega Vector/Matrix math Library
 #include <AP_Math/SCurve.h>
 #include <AP_AHRS/AP_AHRS.h>
 #include <Filter/Filter.h>             // Filter library
@@ -139,7 +140,7 @@ private:
             uint8_t rc_receiver_present_unused     : 1; // 7       // UNUSED
             uint8_t compass_mot             : 1; // 8       // true if we are currently performing compassmot calibration
             uint8_t motor_test              : 1; // 9       // true if we are currently performing the motors test
-            uint8_t initialised             : 1; // 10      // true once the init_ardupilot function has completed.  Extended status to GCS is not sent until this completes
+            uint8_t initialised             : 1; // 10      // true once the init_abyssal function has completed.  Extended status to GCS is not sent until this completes
             uint8_t land_complete_maybe     : 1; // 11      // true if we may have landed (less strict version of land_complete)
             uint8_t throttle_zero           : 1; // 12      // true if the throttle stick is at zero, debounced, determines if pilot intends shut-down
             uint8_t gps_glitching           : 1; // 13      // true if GPS glitching is affecting navigation accuracy
@@ -382,7 +383,7 @@ private:
     bool rangefinder_up_ok();
 
     // system.cpp
-    void init_ardupilot() override;
+    void init_abyssal() override;
     void startup_INS_ground();
     bool position_ok() const;
     bool ekf_has_absolute_position() const;

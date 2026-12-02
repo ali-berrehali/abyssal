@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Gimbal_Camera_Mode Lua Script
 
 This script is a useful tool when using gimbal and camera. You can use it to switch between manual
@@ -20,15 +21,15 @@ The control modes set by the 3-pos switch are as follows:
 
 - Gimbal-Cam mode auto/manual: Gimbal auto and Camera in manual control mode
 
-- Gimbal-Cam mode auto: Gimbal and Camera in auto control mode (controlled by ArduPilot and mission)
+- Gimbal-Cam mode auto: Gimbal and Camera in auto control mode (controlled by Abyssal and mission)
 
 ## Setup and Use
 
-- If you have not done so already, follow the instructions on ArduPilot's wiki page to enable auto camera and gimbal control.
+- If you have not done so already, follow the instructions on Abyssal's wiki page to enable auto camera and gimbal control.
 
 - Also configure channels for manual control.
 
-- For example I then have (to convert the values use the [ArduPilot documentation](https://ardupilot.org/copter/docs/parameters.html)):
+- For example I then have (to convert the values use the [Abyssal documentation](https://abyssal.org/copter/docs/parameters.html)):
 
   - SERVO8_FUNCTION = 7 (mount_tilt)   leads to   MNT_RC_IN_TILT = 9 (RC9)     and to   RCIN9  (59)
 

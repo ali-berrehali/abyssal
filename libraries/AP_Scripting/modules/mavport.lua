@@ -1,5 +1,6 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- class to cast mavlink SERIAL_CONTROL message functionality as a serial port.
--- currently always uses the "dev shell" device (which is ignored by Ardupilot).
+-- currently always uses the "dev shell" device (which is ignored by Abyssal).
 -- designed for use with the Lua REPL applet.
 -- note that flush() must be called to empty internal transmit buffers.
 

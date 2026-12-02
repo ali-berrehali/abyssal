@@ -1,7 +1,7 @@
 //
-// Fixes a stock-STM32DMA behaviour that corrupts ArduPilot's UART RX:
+// Fixes a stock-STM32DMA behaviour that corrupts Abyssal's UART RX:
 // each stream's internal memory offset ("dataOffset") only resets when
-// NDTR counts down to zero. ArduPilot's RX path routinely disables a
+// NDTR counts down to zero. Abyssal's RX path routinely disables a
 // stream part-way through the bounce buffer (on the UART IDLE
 // interrupt), rewrites NDTR and re-enables - on real hardware that
 // restarts from M0AR, but the stock model keeps the stale offset and
@@ -68,7 +68,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
                     const uint directionMask = 3U << 6;
                     const uint peripheralToMemory = 0;
                     // hardware sets TCIF when software disables an active
-                    // stream, ArduPilot's F4 UART IDLE handler relies on it
+                    // stream, Abyssal's F4 UART IDLE handler relies on it
                     // to harvest a partly filled RX buffer
                     var wasEnabled = enabled[stream];
                     enabled[stream] = (value & enable) != 0;

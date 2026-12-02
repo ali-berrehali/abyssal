@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <assert.h>
 
 #include "AP_InertialSensor.h"
@@ -2011,7 +2012,7 @@ void AP_InertialSensor::update(void)
 
 /*
   wait for a sample to be available. This is the function that
-  determines the timing of the main loop in ardupilot.
+  determines the timing of the main loop in abyssal.
 
   Ideally this function would return at exactly the rate given by the
   sample_rate argument given to AP_InertialSensor::init().

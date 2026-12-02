@@ -2,6 +2,7 @@
  * The MIT License (MIT)
  *
  * Copyright (c) 2014 Pavel Kirienko
+// Copyright (C) 2026 Ali Berrehail
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -35,7 +36,7 @@
  * You should have received a copy of the GNU General Public License along
  * with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * Modified for Ardupilot by Siddharth Bharat Purohit
+ * Modified for Abyssal by Siddharth Bharat Purohit
  */
 
 #pragma once

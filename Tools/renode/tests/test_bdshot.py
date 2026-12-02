@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
@@ -341,7 +342,7 @@ def check_log(log_file, silent, recover, recovered_ms):
 
 
 def check_edt(start, end, answering, spinning_current):
-    '''EDT must keep updating through the run; ArduPilot holds old values.'''
+    '''EDT must keep updating through the run; Abyssal holds old values.'''
     if start is None or end is None:
         raise RuntimeError('no ESC telemetry')
     failures = []

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include <hwdef.h>
@@ -61,7 +62,7 @@
 #define __LITTLE_ENDIAN  1234
 #define __BYTE_ORDER     __LITTLE_ENDIAN
 
-// ArduPilot uses __RAMFUNC__ to place functions in fast instruction RAM
+// Abyssal uses __RAMFUNC__ to place functions in fast instruction RAM
 #define __RAMFUNC__ IRAM_ATTR
 
 

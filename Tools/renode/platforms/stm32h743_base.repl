@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: Antmicro <www.antmicro.com>
 // SPDX-License-Identifier: MIT
 //
-// STM32H743 base platform for running ArduPilot under Renode.
+// STM32H743 base platform for running Abyssal under Renode.
 //
 // Vendored from the shared renode performance branch's
-// platforms/cpus/stm32h743.repl (MIT), then edited for ArduPilot H743
+// platforms/cpus/stm32h743.repl (MIT), then edited for Abyssal H743
 // boards. Edits from stock, and why:
 //  - RCC drives SysTick, DWT, timer and UART input clocks from the clock-tree
 //    registers ChibiOS programs; constructor frequencies below are only reset

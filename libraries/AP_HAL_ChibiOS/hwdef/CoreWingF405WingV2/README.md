@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CoreWingF405WingV2 Flight Controller
 
 The CoreWing F405 Wing V2 is a fixed-wing and QuadPlane/VTOL flight controller produced by [CoreWing](https://www.corewing.com/en/).
@@ -27,7 +28,7 @@ The CoreWing F405 Wing V2 is a fixed-wing and QuadPlane/VTOL flight controller p
   - 11 servo/motor outputs on pin headers, labeled S1 to S11
   - Additional pad labeled `LED` mapped as PWM12
   - PWM1-PWM10 support PWM/DShot
-  - PWM11-PWM12 support normal PWM only in ArduPilot
+  - PWM11-PWM12 support normal PWM only in Abyssal
   - SBUS/PPM input
   - Dedicated serial RC input for CRSF/ELRS/TBS Crossfire
   - 6 UARTs plus USB; UART1 is shared with the USB extender connector
@@ -91,7 +92,7 @@ Recommended receiver connections:
 - SRXL2: connect to TX6 and set `SERIAL6_OPTIONS = 4`
 - FPort: connect to TX6 and RX6 through a bidirectional inverter
 
-For more information, see [Radio Control Systems](https://ardupilot.org/plane/docs/common-rc-systems.html).
+For more information, see [Radio Control Systems](https://abyssal.org/plane/docs/common-rc-systems.html).
 
 ## PWM Output
 
@@ -100,7 +101,7 @@ The board provides 12 PWM output channels.
 PWM outputs 1 to 11 are available on pin headers, labeled S1 to S11. The additional pad labeled `LED` is mapped as PWM12.
 
 PWM outputs 1 to 10 support PWM and DShot. PWM outputs 1 to 4 additionally support
-bi-directional DShot. PWM outputs 11 and 12 support normal PWM only in ArduPilot.
+bi-directional DShot. PWM outputs 11 and 12 support normal PWM only in Abyssal.
 
 The PWM outputs are in 5 groups:
 
@@ -119,7 +120,7 @@ The pad labeled `LED` is mapped as PWM12.
 A serial LED
 output requires a DMA stream, but no DMA stream is available for TIM1 given this
 board's current allocation. Therefore, the `LED` pad can only be used as a normal
-PWM12 output in ArduPilot.
+PWM12 output in Abyssal.
 
 PWM11 (S11) and PWM12 share TIM1 and therefore belong to the same output group.
 
@@ -168,7 +169,7 @@ WiFi AP default settings:
 
 The CoreWing F405 Wing V2 supports using its internal analog OSD using OSD_TYPE 1 (MAX7456 driver), which is set by default.
 
-An HD VTX using MSP DisplayPort connects to the HD VTX connector, which uses UART3. Set `SERIAL3_PROTOCOL = 42` and `OSD_TYPE2 = 5`. See [MSP OSD](https://ardupilot.org/copter/docs/common-msp-osd-overview-4.2.html) for more information.
+An HD VTX using MSP DisplayPort connects to the HD VTX connector, which uses UART3. Set `SERIAL3_PROTOCOL = 42` and `OSD_TYPE2 = 5`. See [MSP OSD](https://abyssal.org/copter/docs/common-msp-osd-overview-4.2.html) for more information.
 
 UART3 is shared with the analog VTX connector, so DisplayPort OSD and analog VTX control cannot both be used.
 
@@ -180,7 +181,7 @@ TX3 is present on both the analog VTX connector and the HD VTX connector, so onl
 - analog VTX with IRC Tramp: `SERIAL3_PROTOCOL = 44`
 - HD VTX with MSP DisplayPort: `SERIAL3_PROTOCOL = 42` and `OSD_TYPE2 = 5`
 
-See [VTX support](https://ardupilot.org/plane/docs/common-vtx.html) for more information.
+See [VTX support](https://abyssal.org/plane/docs/common-vtx.html) for more information.
 
 ## VTX Power Control
 
@@ -228,12 +229,12 @@ The board supports both analog and digital airspeed sensors.
 - Analog airspeed: use the AIR analog input, 0V to 6.6V range
 - Digital airspeed: use the I2C airspeed connector
 
-The MS4525DO, ASP5033, MS5525, SDP3X and NMEA digital airspeed sensors are enabled by default, in addition to analog airspeed. Other digital airspeed sensor drivers require a custom firmware build using the [Custom Firmware Build Server](https://custom.ardupilot.org).
+The MS4525DO, ASP5033, MS5525, SDP3X and NMEA digital airspeed sensors are enabled by default, in addition to analog airspeed. Other digital airspeed sensor drivers require a custom firmware build using the [Custom Firmware Build Server](https://custom.abyssal.org).
 
 ## Loading Firmware
 
-Firmware for this board can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in the `CoreWingF405WingV2` sub-folder.
+Firmware for this board can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in the `CoreWingF405WingV2` sub-folder.
 
-The board is not shipped with an ArduPilot bootloader, so the first load has to be done over DFU. There is no boot button on the flight controller itself: pull the `BOOT0` pin on the USB extender connector low while powering the board over USB, or hold the BOOT button on the wireless USB extender module if one is fitted. Then use the STM32CubeProgrammer app to load the `***_with_bl.hex` file.
+The board is not shipped with an Abyssal bootloader, so the first load has to be done over DFU. There is no boot button on the flight controller itself: pull the `BOOT0` pin on the USB extender connector low while powering the board over USB, or hold the BOOT button on the wireless USB extender module if one is fitted. Then use the STM32CubeProgrammer app to load the `***_with_bl.hex` file.
 
 Subsequently, a GCS such as Mission Planner, or the CoreWing app, can update firmware using the `*.apj` files.

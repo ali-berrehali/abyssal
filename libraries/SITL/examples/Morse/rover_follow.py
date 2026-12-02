@@ -1,8 +1,9 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 This is an example builder script that sets up a a set of rovers to
-be driven by ArduPilot for demonstrating follow mode
+be driven by Abyssal for demonstrating follow mode
 
-The rover has the basic set of sensors that ArduPilot needs
+The rover has the basic set of sensors that Abyssal needs
 
 To start the simulation use this:
 
@@ -21,7 +22,7 @@ for i in range(num_vehicles):
     # set rovers 3 meters apart
     vehicle.translate(x=0.0, y=3*i, z=0.0)
 
-    # add sensors needed for ArduPilot operation to a vehicle
+    # add sensors needed for Abyssal operation to a vehicle
     pose = Pose()
     vehicle.append(pose)
 

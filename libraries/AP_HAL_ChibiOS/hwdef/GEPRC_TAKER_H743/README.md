@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # GEPRC TAKER H743 BT Flight Controller
 
 The TAKER H743 BT is a flight controller produced by [GEPRC](https://geprc.com/).
@@ -25,7 +26,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 - SERIAL0 -> USB
 - SERIAL1 -> UART1 (DisplayPort, DMA-enabled)
 - SERIAL2 -> UART2 (RCIN, DMA-enabled)
-- SERIAL3 -> UART3 (connected to internal BT module, not currently usable by ArduPilot)
+- SERIAL3 -> UART3 (connected to internal BT module, not currently usable by Abyssal)
 - SERIAL4 -> UART4 (GPS)
 - SERIAL6 -> UART6 (User)
 - SERIAL7 -> UART7 (User)
@@ -36,7 +37,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 RC input is configured by default via the USAR2 RX input. It supports all unidirectional RC protocols except PPM. FPort and full duplex protocols, like CRSF/ELRS, will need to use TX2 also.
 
 Note:
-If the receiver is FPort or a full duplex protocol, then the receiver must be tied to the USART2 TX pin and [SERIAL2_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial2-options) = 7 (invert TX/RX, half duplex), and [RSSI_TYPE](https://ardupilot.org/copter/docs/parameters.html#rssi-type) =3.
+If the receiver is FPort or a full duplex protocol, then the receiver must be tied to the USART2 TX pin and [SERIAL2_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial2-options) = 7 (invert TX/RX, half duplex), and [RSSI_TYPE](https://abyssal.org/copter/docs/parameters.html#rssi-type) =3.
 
 ## FrSky Telemetry
 
@@ -94,5 +95,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

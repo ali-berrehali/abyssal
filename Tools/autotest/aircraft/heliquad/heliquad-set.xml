@@ -1,14 +1,15 @@
 <?xml version="1.0"?>
+<!-- Copyright (C) 2026 Ali Berrehail -->
 <!--
   heliquad: variable-pitch quad helicopter visualisation for use with
-  ArduPilot SITL (Copter FRAME_CLASS 13, heli-quad frame).  Launch
+  Abyssal SITL (Copter FRAME_CLASS 13, heli-quad frame).  Launch
   with fg_heliquad_view.sh; the FDM is external, fed from SITL's
   flightgear view output on UDP port 5503.
 -->
 <PropertyList>
   <sim>
-    <description>ArduPilot heliquad variable-pitch quad helicopter (visualisation only)</description>
-    <author>ArduPilot project</author>
+    <description>Abyssal heliquad variable-pitch quad helicopter (visualisation only)</description>
+    <author>Abyssal project</author>
     <status>experimental</status>
     <flight-model>external</flight-model>
     <model-hz>50</model-hz>
@@ -29,7 +30,7 @@
     </view>
     <chase-distance-m archive="y" type="double">-4.5</chase-distance-m>
     <startup>
-      <splash-title>ArduPilot heliquad</splash-title>
+      <splash-title>Abyssal heliquad</splash-title>
     </startup>
   </sim>
   <engines>

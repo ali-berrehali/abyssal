@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,7 +15,7 @@
  */
 /*
  Original C Code by Marvelmind (https://github.com/MarvelmindRobotics/marvelmind.c)
- Adapted into Ardupilot by Karthik Desai, Amilcar Lucas
+ Adapted into Abyssal by Karthik Desai, Amilcar Lucas
  April 2017
  */
 
@@ -91,7 +92,7 @@ private:
     void order_stationary_beacons();
     int8_t find_beacon_instance(uint8_t address) const;
 
-    // Variables for Ardupilot
+    // Variables for Abyssal
     uint32_t last_update_ms;
 
     // cache the vehicle position in NED coordinates [m]

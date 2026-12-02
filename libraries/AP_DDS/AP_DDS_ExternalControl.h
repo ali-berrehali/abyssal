@@ -1,7 +1,8 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #if AP_DDS_ENABLED
-#include "ardupilot_msgs/msg/GlobalPosition.h"
+#include "abyssal_msgs/msg/GlobalPosition.h"
 #include "geometry_msgs/msg/TwistStamped.h"
 #include <AP_Arming/AP_Arming.h>
 #include <AP_Common/Location.h>
@@ -11,7 +12,7 @@ class AP_DDS_External_Control
 public:
     // REP-147 Goal Interface Global Position Control
     // https://ros.org/reps/rep-0147.html#goal-interface
-    static bool handle_global_position_control(ardupilot_msgs_msg_GlobalPosition& cmd_pos);
+    static bool handle_global_position_control(abyssal_msgs_msg_GlobalPosition& cmd_pos);
     static bool handle_velocity_control(geometry_msgs_msg_TwistStamped& cmd_vel);
     static bool arm(AP_Arming::Method method, bool do_arming_checks);
     static bool disarm(AP_Arming::Method method, bool do_disarm_checks);

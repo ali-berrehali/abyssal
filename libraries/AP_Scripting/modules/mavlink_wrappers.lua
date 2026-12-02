@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
 
    This program is free software: you can redistribute it and/or modify
@@ -13,7 +14,7 @@
    You should have received a copy of the GNU General Public License
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-   This ArduPilot lua module should be in stalled in a "modules" subdirectory under the scripts
+   This Abyssal lua module should be in stalled in a "modules" subdirectory under the scripts
    directory on your SD card or execution directory in SITL.
 
    This module provides wrapper functions for some commonly used Lua bindings 
@@ -31,7 +32,7 @@ MAVLink.SEVERITY = {EMERGENCY=0, ALERT=1, CRITICAL=2, ERROR=3, WARNING=4, NOTICE
 -- these are the MAVLink altitude frames
 MAVLink.FRAME = { GLOBAL = 0, GLOBAL_RELATIVE_ALT = 3, GLOBAL_RELATIVE_ALT_INT = 6,
                     GLOBAL_TERRAIN_ALT = 10, GLOBAL_TERRAIN_ALT_INT = 11}
--- these are the ArduPilot Location::ALtFrame frames
+-- these are the Abyssal Location::ALtFrame frames
 MAVLink.ALT_FRAME = { ABSOLUTE = 0, ABOVE_HOME = 1, ABOVE_ORIGIN = 2, ABOVE_TERRAIN = 3 }
 MAVLink.CMD_INT = { DO_SET_MODE = 176, DO_CHANGE_SPEED = 178, DO_REPOSITION = 192,
                     GUIDED_CHANGE_SPEED = 43000, GUIDED_CHANGE_ALTITUDE = 43001, GUIDED_CHANGE_HEADING = 43002 }

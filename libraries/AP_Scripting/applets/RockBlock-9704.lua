@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
 Lua script to send a recieve very basic MAVLink telemetry over a
 Rockblock 9704 SBD satellite modem
@@ -6,7 +7,7 @@ Requires https://github.com/stephendade/rockblock2mav at the GCS end
 Setup:
 This script requires 1 serial port, 1 scripting serial port, 1 relay output and 1 GPIO input
 
-ftp put /home/stephen/Documents/UAVCode/ardupilot/libraries/AP_Scripting/applets/RockBlock-9704.lua APM/Scripts/RockBlock-9704.lua
+ftp put /home/stephen/Documents/UAVCode/abyssal/libraries/AP_Scripting/applets/RockBlock-9704.lua APM/Scripts/RockBlock-9704.lua
 
 Usage:
 Use the MAVLink High Latency Control ("link hl on|off" in MAVProxy) to control
@@ -337,7 +338,7 @@ local function RockblockModem9704()
     end
 
     -- Process JSON response from the modem
-    -- This is a simplified JSON parser for ArduPilot Lua
+    -- This is a simplified JSON parser for Abyssal Lua
     function self.process_json(json_str, target)
         local result = {}
         
@@ -632,7 +633,7 @@ end
 -- Define the RockBlock interface
 local rockblock = RockblockModem9704()
 
--- Main update function called periodically by ArduPilot
+-- Main update function called periodically by Abyssal
 function HLSatcom()
     -- boot the modem
     if rockblock.state == ModemState.POWER0 then

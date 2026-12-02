@@ -1,9 +1,10 @@
+# Copyright (C) 2026 Ali Berrehail
 ARG BASE_IMAGE="ubuntu"
 ARG TAG="24.04"
 FROM ${BASE_IMAGE}:${TAG}
 
 ARG DEBIAN_FRONTEND=noninteractive
-ARG USER_NAME=ardupilot
+ARG USER_NAME=abyssal
 ARG USER_UID=1000
 ARG USER_GID=1000
 ARG SKIP_AP_EXT_ENV=0
@@ -77,27 +78,27 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 RUN git config --global --add safe.directory $PWD
 
 # Check that local/bin are in PATH for pip --user installed package
-RUN echo "if [ -d \"\$HOME/.local/bin\" ] ; then\nPATH=\"\$HOME/.local/bin:\$PATH\"\nfi" >> ~/.ardupilot_env
+RUN echo "if [ -d \"\$HOME/.local/bin\" ] ; then\nPATH=\"\$HOME/.local/bin:\$PATH\"\nfi" >> ~/.abyssal_env
 
 # Clone & install Micro-XRCE-DDS-Gen dependency
-RUN git clone --recurse-submodules --depth 1 --branch v4.7.1 https://github.com/ardupilot/Micro-XRCE-DDS-Gen.git /home/${USER_NAME}/Micro-XRCE-DDS-Gen \
+RUN git clone --recurse-submodules --depth 1 --branch v4.7.1 https://github.com/abyssal/Micro-XRCE-DDS-Gen.git /home/${USER_NAME}/Micro-XRCE-DDS-Gen \
     && cd /home/${USER_NAME}/Micro-XRCE-DDS-Gen \
     && ./gradlew assemble \
-    && export AP_ENV_LOC="/home/${USER_NAME}/.ardupilot_env" \
+    && export AP_ENV_LOC="/home/${USER_NAME}/.abyssal_env" \
     && echo "export PATH=\$PATH:$PWD/scripts" >> $AP_ENV_LOC
 
 # Create entrypoint as docker cannot do shell substitution correctly
-RUN export ARDUPILOT_ENTRYPOINT="/home/${USER_NAME}/ardupilot_entrypoint.sh" \
-    && echo "#!/bin/bash" > $ARDUPILOT_ENTRYPOINT \
-    && echo "set -e" >> $ARDUPILOT_ENTRYPOINT \
-    && echo "source /home/${USER_NAME}/.ardupilot_env" >> $ARDUPILOT_ENTRYPOINT \
-    && echo 'exec "$@"' >> $ARDUPILOT_ENTRYPOINT \
-    && chmod +x $ARDUPILOT_ENTRYPOINT \
-    && sudo mv $ARDUPILOT_ENTRYPOINT /ardupilot_entrypoint.sh
+RUN export ABYSSAL_ENTRYPOINT="/home/${USER_NAME}/abyssal_entrypoint.sh" \
+    && echo "#!/bin/bash" > $ABYSSAL_ENTRYPOINT \
+    && echo "set -e" >> $ABYSSAL_ENTRYPOINT \
+    && echo "source /home/${USER_NAME}/.abyssal_env" >> $ABYSSAL_ENTRYPOINT \
+    && echo 'exec "$@"' >> $ABYSSAL_ENTRYPOINT \
+    && chmod +x $ABYSSAL_ENTRYPOINT \
+    && sudo mv $ABYSSAL_ENTRYPOINT /abyssal_entrypoint.sh
 
 # Set the buildlogs directory into /tmp as other directory aren't accessible
 ENV BUILDLOGS=/tmp/buildlogs
 
 ENV CCACHE_MAXSIZE=1G
-ENTRYPOINT ["/ardupilot_entrypoint.sh"]
+ENTRYPOINT ["/abyssal_entrypoint.sh"]
 CMD ["bash"]

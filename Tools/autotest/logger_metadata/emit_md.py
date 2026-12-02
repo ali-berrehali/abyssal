@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 AP_FLAKE8_CLEAN
 '''
@@ -36,7 +37,7 @@ class MDEmitter(Emitter):
                 'logs produced and stored onboard ArduSub vehicles (see [Log Parameters]'
                 '(../parameters/#log-parameters) for creation details). '
                 'It is possible to [add a new message]'
-                '(https://ardupilot.org/dev/docs/code-overview-adding-a-new-log-message.html) '
+                '(https://abyssal.org/dev/docs/code-overview-adding-a-new-log-message.html) '
                 'by modifying the firmware.\n',
                 'DataFlash logs can be downloaded and analysed '
                 '[from a computer](http://www.ardusub.com/reference/data-logging.html#downloading) '
@@ -54,7 +55,7 @@ DO NOT EDIT
 <h3 style="text-align: center">Onboard Message Log Messages</h3>
 <hr />
 
-<p>This is a list of log messages which may be present in logs produced and stored onboard ArduPilot vehicles.</p>
+<p>This is a list of log messages which may be present in logs produced and stored onboard Abyssal vehicles.</p>
 
 <!-- add auto-generated table of contents with "Table of Contents Plus" plugin -->
 [toc exclude="Onboard Message Log Messages"]

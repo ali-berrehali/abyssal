@@ -104,7 +104,7 @@ PA12 OTG_FS_DP OTG1
 # USB detection
 PB12 VBUS INPUT OPENDRAIN
 
-# PWM out pins. Note that channel order follows the ArduPilot motor
+# PWM out pins. Note that channel order follows the Abyssal motor
 # order conventions
 PC6  TIM8_CH1 TIM8 PWM(1) GPIO(50)
 PC7  TIM8_CH2 TIM8 PWM(2) GPIO(51)

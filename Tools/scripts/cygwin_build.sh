@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 
 # script to build cygwin binaries for using in MissionPlanner
 # the contents of artifacts directory is uploaded to:
-# https://firmware.ardupilot.org/Tools/MissionPlanner/sitl/
+# https://firmware.abyssal.org/Tools/MissionPlanner/sitl/
 
-# the script assumes you start in the root of the ardupilot git tree
+# the script assumes you start in the root of the abyssal git tree
 
 set -x
 set -e

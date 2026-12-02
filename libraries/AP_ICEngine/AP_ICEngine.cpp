@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -220,7 +221,7 @@ void AP_ICEngine::init()
     param_conversion();
 }
 
-// PARAMETER_CONVERSION - Added: Aug-2024 for ArduPilot-4.6
+// PARAMETER_CONVERSION - Added: Aug-2024 for Abyssal-4.6
 void AP_ICEngine::param_conversion()
 {
     if (!enable || (param_format_version == 1)) {

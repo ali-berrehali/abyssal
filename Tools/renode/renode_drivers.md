@@ -1,6 +1,7 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Renode I2C and serial driver coverage
 
-This is the working plan and progress ledger for making ArduPilot physical I2C
+This is the working plan and progress ledger for making Abyssal physical I2C
 and serial peripherals available to Renode simulations. Update it whenever a
 driver changes coverage level, a protocol limitation is found, or a development
 stage is completed.
@@ -9,10 +10,10 @@ stage is completed.
 
 1. **Inventoried**: production backend and selection mechanism are known.
 2. **Modelled**: Renode implements the required electrical transactions.
-3. **Detected**: the production ChibiOS ArduPilot backend initialises it.
+3. **Detected**: the production ChibiOS Abyssal backend initialises it.
 4. **Dynamic**: reported values follow Renode physics or explicit model input.
 5. **Fault tested**: timeout, corrupt data and detach behavior are verified.
-6. **Runtime recovered**: reattachment works without reboot where ArduPilot has
+6. **Runtime recovered**: reattachment works without reboot where Abyssal has
    a reprobe or backend-reinitialisation path.
 
 Only devices at level 4 or above should be presented as fully supported. A
@@ -28,10 +29,10 @@ detection-only model must be labelled as such in the launcher.
   The Config tab is primarily for external devices which the selected firmware
   can probe or instantiate.
 - Electrical hotplug and driver rediscovery are separate. Renode can always
-  remove a device electrically, but some ArduPilot drivers only probe at boot.
+  remove a device electrically, but some Abyssal drivers only probe at boot.
   Large changes to production drivers solely to add reprobe are out of scope.
 - Runtime artifacts must work in the precompiled Windows bundle without an
-  ArduPilot checkout. Prefer C# Renode models; compiled sidecars are acceptable
+  Abyssal checkout. Prefer C# Renode models; compiled sidecars are acceptable
   only for protocols which cannot reasonably live in-process.
 - Existing SITL models are protocol references and golden-vector oracles. Do
   not link the installer to the full SITL library dependency graph.
@@ -130,7 +131,7 @@ firmware backend:
 
 1. Attach before boot and apply its parameter recipe.
 2. Verify identification and initialisation.
-3. Verify configuration writes or commands sent by ArduPilot.
+3. Verify configuration writes or commands sent by Abyssal.
 4. Feed a known stable value and verify the frontend output.
 5. Step the input and verify units, sign, orientation, latency and update rate.
 6. Inject silence, NACK, truncation or checksum failure as applicable.
@@ -189,7 +190,7 @@ telemetry and DataFlash logs.
 - Added `Tools/renode/tests/test_driver_probe.py`, the first real-firmware
   driver probe harness. It boots MatekH743 ArduPlane with catalog attachments
   and requires production-backend evidence rather than generic sensor health.
-- Ran the harness against the locally built MatekH743 ArduPlane ELF. ArduPilot
+- Ran the harness against the locally built MatekH743 ArduPlane ELF. Abyssal
   announced `GPS 1: detected u-blox`, reported a 3D fix, and exposed the
   IST8310 as an I2C device at address `0x0E` with compass device type `0x0A`.
   The artifacts are under `build/renode-test/driver-probe-stage2/`.
@@ -301,11 +302,11 @@ telemetry and DataFlash logs.
 - A first fault attempt XOR-corrupted BMP280 bytes, but the transformed samples
   remained changing and finite, so the production health logic correctly kept
   the sensor healthy. The final test freezes the sample registers, exercises
-  ArduPilot's two-second stuck-sensor detection, then resumes samples and
+  Abyssal's two-second stuck-sensor detection, then resumes samples and
   verifies health and values recover without reboot. Passing artifacts are
   under `build/renode-test/driver-probe-bmp280-stage4-final/`.
 - Added the externally selectable DPS280 variant using the existing shared
-  DPS280/DPS310 register model. ArduPilot's `BARO_PROBE_EXT` path instantiates
+  DPS280/DPS310 register model. Abyssal's `BARO_PROBE_EXT` path instantiates
   `AP_Baro_DPS280`; explicit hwdef entries may instead select
   `AP_Baro_DPS310`, so the Config entry does not mislabel the production
   backend. The model now uses the common I2C register base and exposes its
@@ -348,7 +349,7 @@ telemetry and DataFlash logs.
   caused runtime loss and recovery. Artifacts are under
   `build/renode-test/driver-probe-lps2xh-stage4-final/`.
 - Replaced BMP085's fixed datasheet conversion with valid simplified
-  calibration and a numerical inverse of ArduPilot's integer compensation
+  calibration and a numerical inverse of Abyssal's integer compensation
   routine. This exercises its command-driven temperature/pressure state
   machine. The backend reported both truth points, rejected zero ADC data and
   recovered; artifacts are under
@@ -464,7 +465,7 @@ telemetry and DataFlash logs.
   began deliberately stepping those fields independently.
 - Claude's stage review found that the SDP3X inverse correction used the
   standard 287.05 J/(kg K) dry-air constant while the production backend uses
-  ArduPilot's 287.26 `ISA_GAS_CONSTANT`. The model now matches the backend
+  Abyssal's 287.26 `ISA_GAS_CONSTANT`. The model now matches the backend
   exactly; no other airspeed-stage issues were found.
 - Added physics-driven I2C models for MaxSonar I2CXL, Benewake TFMini Plus,
   Benewake TFS20-L, TeraRanger Evo, Nooploop TOFSense F and LightWare GRF.
@@ -644,7 +645,7 @@ telemetry and DataFlash logs.
   `(0.600, 0.800)` and `(-0.650, -0.750)` rad/s at the two motion points;
   artifacts are under `build/renode-test/driver-probe-px4flow-stage5/`.
   Claude's review found no actionable issues and confirmed the motion formula
-  matches ArduPilot's SITL optical-flow backend. Sensor-position offset motion
+  matches Abyssal's SITL optical-flow backend. Sensor-position offset motion
   remains future physics-protocol work.
 - Added an IR-LOCK I2C byte-stream model with controllable target position,
   target size, frame suppression and checksum corruption. The production
@@ -786,7 +787,7 @@ telemetry and DataFlash logs.
   points, then recovered after both output suppression and byte corruption.
   Artifacts are under
   `build/renode-test/driver-probe-matekh743-erb-stage6/`.
-- Added NovAtel NOVA GPS by mirroring ArduPilot's SITL golden implementation.
+- Added NovAtel NOVA GPS by mirroring Abyssal's SITL golden implementation.
   The model emits 28-byte little-endian headers and CRC32-protected PSRDOP,
   BESTVEL and BESTPOS messages at the receiver's 19200 baud, with velocity and
   position sharing one GPS epoch. The specified MatekH743 NOVA backend reported

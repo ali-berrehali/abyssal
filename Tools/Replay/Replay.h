@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -73,7 +74,7 @@ protected:
         return uint8_t(ARRAY_SIZE(log_structure));
     }
 
-    void init_ardupilot() override;
+    void init_abyssal() override;
 
 private:
     Parameters g;

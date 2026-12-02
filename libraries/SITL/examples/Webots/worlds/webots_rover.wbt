@@ -63,7 +63,7 @@ BmwX5 {
   translation 0 1.2 2.24
   rotation -1 0 0 1.5707963267948966
   name "rover"
-  controller "ardupilot_SITL_ROVER"
+  controller "abyssal_SITL_ROVER"
   supervisor TRUE
   controllerArgs [
     "-p"
@@ -120,7 +120,7 @@ AdvertisingBoard {
   translation 0 0.02 -5.71
   rotation -0.5773502691896257 -0.5773502691896257 -0.5773502691896257 2.094395102393196
   frontTexture [
-    "https://ardupilot.org/application/files/6315/7552/1962/ArduPilot-Motto.png"
+    "https://abyssal.org/application/files/6315/7552/1962/Abyssal-Motto.png"
   ]
 }
 AdvertisingBoard {
@@ -128,6 +128,6 @@ AdvertisingBoard {
   rotation 0.09269154676500942 -0.7040625956398727 -0.7040625956398727 -2.9567353071795863
   name "advertising board(1)"
   frontTexture [
-    "https://ardupilot.org/application/files/6315/7552/1962/ArduPilot-Motto.png"
+    "https://abyssal.org/application/files/6315/7552/1962/Abyssal-Motto.png"
   ]
 }

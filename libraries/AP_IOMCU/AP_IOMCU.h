@@ -1,8 +1,9 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   implement protocol for controlling an IO microcontroller
 
   For bootstrapping this will initially implement the px4io protocol,
-  but will later move to an ArduPilot specific protocol
+  but will later move to an Abyssal specific protocol
  */
 #pragma once
 

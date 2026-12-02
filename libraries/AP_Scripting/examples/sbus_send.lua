@@ -1,8 +1,9 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
 EXPERIMENTAL EXAMPLE ONLY – NOT FOR FLIGHT CONTROL USE
 
 This Lua script demonstrates generating an S.Bus-compatible serial
-output stream from ArduPilot servo outputs using a scripting task.
+output stream from Abyssal servo outputs using a scripting task.
 
 WARNING:
 - This implementation has NO timing guarantees and may produce corrupted

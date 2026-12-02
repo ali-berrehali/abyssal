@@ -1,6 +1,7 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Bluetooth to NMEA receiver
 
-This script can be used with a Arduino compatible nRF52 Bluetooth module to receive wind readings from a CALYPSO Ultrasonic Portable Mini wind meter and output NMEA 0183 for use with ArduPilot. Such a sensor is smaller and lighter than typical sensors and removes the need to run cabling to the top of the mast.
+This script can be used with a Arduino compatible nRF52 Bluetooth module to receive wind readings from a CALYPSO Ultrasonic Portable Mini wind meter and output NMEA 0183 for use with Abyssal. Such a sensor is smaller and lighter than typical sensors and removes the need to run cabling to the top of the mast.
 
 ## Hardware setup
 
@@ -28,9 +29,9 @@ Save the script and flash it to your nRF52 board. The LED will be red if no conn
 
 Note! The wind-vane can only accept one connection at a time, if you cann't connect make sure nothing else is connected to the wind-vane.
 
-## ArduPilot setup
+## Abyssal setup
 
-The Arduino script is setup to output NMEA 0183 messages as they are already supported by ArduPilot.
+The Arduino script is setup to output NMEA 0183 messages as they are already supported by Abyssal.
 
 Enable NMEA wind-vane with:
 
@@ -52,4 +53,4 @@ After a re-boot you should see wind messages reported to the GCS. For example `M
 
 ## Future work
 
-The script does send back the battery level of the wind-vane formatted as a NMEA `XDR` message. Some ArduPilot changes are required to allow this value to be parsed and displayed.
+The script does send back the battery level of the wind-vane formatted as a NMEA `XDR` message. Some Abyssal changes are required to allow this value to be parsed and displayed.

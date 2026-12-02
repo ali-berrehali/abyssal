@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -13,9 +14,9 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  ArduPilot filesystem interface. This offsets a minimal subset of
+  Abyssal filesystem interface. This offsets a minimal subset of
   full functionality offered by posix type interfaces, meeting the
-  needs of ArduPilot
+  needs of Abyssal
  */
 #pragma once
 

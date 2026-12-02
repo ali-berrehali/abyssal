@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # B-CUBE F745 V2
 
 The B-CUBE F745 V2 Flight Controller is a compact, high-performance autopilot designed for FPV and custom builds.
@@ -58,7 +59,7 @@ The UARTs are configured and mapped as follows:
 
 ## RC Input
 
-By default, the RC input is mapped to USART2 (RX pad). This interface supports all ArduPilot compatible RC systems, except PPM, including SBUS, CRSF, and FPort. USART2 has DMA enabled, satisfying the requirements for protocols like CRSF/ELRS and SRXL2.
+By default, the RC input is mapped to USART2 (RX pad). This interface supports all Abyssal compatible RC systems, except PPM, including SBUS, CRSF, and FPort. USART2 has DMA enabled, satisfying the requirements for protocols like CRSF/ELRS and SRXL2.
 
 ## PWM Outputs
 
@@ -112,7 +113,7 @@ Default parameters are configured for standard battery sensing:
 
 ## Firmware
 
-Firmware for the B-CUBE F745 V2 will be available from the [ArduPilot Firmware Server](https://firmware.ardupilot.org/) under the `BCubeF745v2`.
+Firmware for the B-CUBE F745 V2 will be available from the [Abyssal Firmware Server](https://firmware.abyssal.org/) under the `BCubeF745v2`.
 
 ## Loading Firmware
 

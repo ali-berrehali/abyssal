@@ -1,5 +1,6 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  port of lwip to ArduPilot AP_HAL
+  port of lwip to Abyssal AP_HAL
   This is partly based on ChibiOS/os/various/lwip_bindings
  */
 

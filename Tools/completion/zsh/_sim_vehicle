@@ -14,7 +14,7 @@ _sim_vehicle() {
     '(-P --param)*'{-P,--param=}'[set some param with the format PARAM=VALUE]:PARAM=VALUE:' \
     '--gui[start GUI launcher]' \
     '(-j --jobs)'{-j,--jobs}'[number of processors to use during build]:int:' \
-    '(-N --no-rebuild)'{-N,--no-rebuild}'[do not rebuild before starting ardupilot]' \
+    '(-N --no-rebuild)'{-N,--no-rebuild}'[do not rebuild before starting abyssal]' \
     '--no-configure[do not run waf configure before building]' \
     '(-D --debug)'{-D,--debug}'[build with debugging]' \
     '(-c --clean)'{-c,--clean}'[do a make clean before building]' \
@@ -38,10 +38,10 @@ _sim_vehicle() {
     '--enable-onvif[enable onvif camera control sim using AntennaTracker]' \
     '--can-peripherals[start a DroneCAN peripheral instance]' \
     '(-A --sitl-instance-args=)'{-A,--sitl-instance-args=}'[pass arguments to SITL instance]:SITL_INSTANCE_ARGS:' \
-    '(-G --gdb)'{-G,--gdb}'[use gdb for debugging ardupilot]' \
-    '(-g --gdb-stopped)'{-g,--gdb-stopped}'[use gdb for debugging ardupilot (no auto-start)]' \
-    '--lldb[use lldb for debugging ardupilot]' \
-    '--lldb-stopped[use ldb for debugging ardupilot (no auto-start)]' \
+    '(-G --gdb)'{-G,--gdb}'[use gdb for debugging abyssal]' \
+    '(-g --gdb-stopped)'{-g,--gdb-stopped}'[use gdb for debugging abyssal (no auto-start)]' \
+    '--lldb[use lldb for debugging abyssal]' \
+    '--lldb-stopped[use ldb for debugging abyssal (no auto-start)]' \
     '(-d --delay-start=)'{-d,--delay-start=}'[delay start of mavproxy by this number of seconds]:int:' \
     '(-B --breakpoint=)'{-B,--breakpoint=}'[add a breakpoint at given location in debugger]:LOCATION:' \
     '--disable-breakpoints[disable all breakpoints before starting]' \
@@ -53,7 +53,7 @@ _sim_vehicle() {
     '(-w --wipe-eeprom)'{-w,--wipe-eeprom}'[wipe EEPROM and reload parameters]' \
     '(-m --mavproxy-args=)'{-m,--mavproxy-args=}'[additional arguments to pass to mavproxy.py]:MAVPROXY_ARGS:' \
     '--scrimmage-args=[arguments used to populate SCRIMMAGE mission]:SCRIMMAGE_ARGS:' \
-    '--strace[strace the ArduPilot binary]' \
+    '--strace[strace the Abyssal binary]' \
     '--model=[Override simulation model to use]:MODEL:' \
     '--use-dir=[Store SITL state and output in named directory]:DIR:' \
     '--no-mavproxy[Do notlaunch MAVProxy]' \

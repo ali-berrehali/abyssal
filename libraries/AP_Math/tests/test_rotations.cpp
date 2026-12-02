@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <AP_gtest.h>
 
 #include <AP_Math/AP_Math.h>
@@ -217,7 +218,7 @@ static void rotate_ordered(Matrix3f &m, const char *order,
 }
 
 /*
-  test the two euler orders we use in ArduPilot
+  test the two euler orders we use in Abyssal
  */
 TEST(RotationsTest, TestEulerOrder)
 {

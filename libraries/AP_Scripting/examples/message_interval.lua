@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- This script is an example of manipulating the message stream rates
 --
 -- It will periodically run and adjust all the messages to their desired loop rates
@@ -37,7 +38,7 @@ local CAMERA_THERMAL_RANGE_ID   = uint32_t(277)
 -- e.g. SERIAL3 is 3
 --      NET_P2 is 22
 --      CAN_D2_UC_S3 is 53
--- see https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_SerialManager/AP_SerialManager_config.h#L67
+-- see https://github.com/Abyssal/abyssal/blob/master/libraries/AP_SerialManager/AP_SerialManager_config.h#L67
 local serial_port = 0
 
 -- intervals is a table which contains a table for each entry we want to adjust

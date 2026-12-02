@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # [NarinFC-H7 VOLOLAND CO., LTD](https://vololand.com/pages/product/computer "NarinFC-H7")
 
 ## Introduction
@@ -179,7 +180,7 @@ ALL outputs within the same group need to use the same output rate and protocol.
 
 The 14 outputs can be used as GPIOs (relays, buttons, RPM etc). To use them you need to set the output’s `SERVOx_FUNCTION` to -1. See GPIOs page for more information.
 
-The numbering of the GPIOs for use in the PIN parameters in ArduPilot is:
+The numbering of the GPIOs for use in the PIN parameters in Abyssal is:
 
 - PWM1(M1) 50
 - PWM2(M2) 51
@@ -216,24 +217,24 @@ The board has two dedicated power monitor ports on 6 pin connectors. The correct
 
 ## RC Input
 
-The RCIN pin, which by default is mapped to a timer input, can be used for all ArduPilot supported unidirectional receiver protocols. Bi-directional protocols such as CRSF/ELRS and SRXL2 require a full UART connection. FPort, when connected to RCIN, will only provide RC without telemetry.
+The RCIN pin, which by default is mapped to a timer input, can be used for all Abyssal supported unidirectional receiver protocols. Bi-directional protocols such as CRSF/ELRS and SRXL2 require a full UART connection. FPort, when connected to RCIN, will only provide RC without telemetry.
 
 To allow CRSF and embedded telemetry available in Fport, CRSF, and SRXL2 receivers, a full UART, such as SERIAL6 (UART7) would need to be used for receiver connections. Below are setups using Serial6.
 
-- [SERIAL6_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) should be set to "23".
-- FPort would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "15".
-- CRSF would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "0".
-- SRXL2 would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "4" and connects only the TX pin.
+- [SERIAL6_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial6-protocol-serial6-protocol-selection) should be set to "23".
+- FPort would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "15".
+- CRSF would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "0".
+- SRXL2 would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "4" and connects only the TX pin.
 
-Any UART can also be used for RC system connections in ArduPilot, and is compatible with all protocols except PPM. See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details.
+Any UART can also be used for RC system connections in Abyssal, and is compatible with all protocols except PPM. See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details.
 The power rail associated with this connector position is powered via USB or PMU.
 
 ## Loading Firmware
 
-This board comes with ArduPilot firmware pre-installed and other vehicle/revision ArduPilot firmware can be loaded using most Ground Control Stations.
+This board comes with Abyssal firmware pre-installed and other vehicle/revision Abyssal firmware can be loaded using most Ground Control Stations.
 
-Firmware for these boards can be found [here](https://firmware.ardupilot.org) in sub-folders labeled “NarinFC-H7”.
+Firmware for these boards can be found [here](https://firmware.abyssal.org) in sub-folders labeled “NarinFC-H7”.
 
-The board comes pre-installed with an ArduPilot bootloader, allowing the loading of \*.apj firmware files with any ArduPilot compatible ground station, such as Mission Planner.
+The board comes pre-installed with an Abyssal bootloader, allowing the loading of \*.apj firmware files with any Abyssal compatible ground station, such as Mission Planner.
 
 ## [VOLOLAND CO., LTD](https://vololand.com "VOLOLAND CO., LTD")

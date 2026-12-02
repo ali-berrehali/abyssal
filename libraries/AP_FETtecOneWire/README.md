@@ -1,14 +1,15 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # FETtec OneWire
 
 FETtec OneWire is an [ESC](https://en.wikipedia.org/wiki/Electronic_speed_control) communication protocol created by Felix Niessen (former Flyduino KISS developer) from [FETtec](https://fettec.net).
 It is a (bidirectional) [digital full-duplex asynchronous serial communication protocol](https://en.wikipedia.org/wiki/Asynchronous_serial_communication) running at 500Kbit/s Baudrate. It requires three wire (RX, TX and GND) connection (albeit the name OneWire) regardless of the number of ESCs connected.
 Unlike bidirectional-Dshot, the FETtec OneWire protocol does not need one DMA channel per ESC for bidirectional communication.
 
-For purchase, connection and configuration information please see the [ArduPilot FETtec OneWire wiki page](https://ardupilot.org/copter/docs/common-fettec-onewire.html).
+For purchase, connection and configuration information please see the [Abyssal FETtec OneWire wiki page](https://abyssal.org/copter/docs/common-fettec-onewire.html).
 
 ## Features of this device driver
 
-- use ArduPilot's coding guidelines and naming conventions
+- use Abyssal's coding guidelines and naming conventions
 - control motor speed
 - Use the AP_ESC_Telem base class to:
   - copy ESC telemetry data into MAVLink telemetry
@@ -38,7 +39,7 @@ For purchase, connection and configuration information please see the [ArduPilot
   - test `SERVO_FWT_MASK` parameter validation
   - fly a copter over a simulated serial link connection
 
-## ArduPilot to ESC protocol
+## Abyssal to ESC protocol
 
 The FETtec OneWire protocol supports up to 24 ESCs without telemetry and up to 15 ESCs with telemetry.
 
@@ -101,20 +102,20 @@ The signal is used to transfer the eleven bit throttle signals with as few bytes
 All motors wait for the complete message with all throttle signals before changing their output.
 
 If telemetry is requested the ESCs will answer them in the ESC-ID order.
-See *ESC to ArduPilot Protocol* section below and comments in `AP_FETtecOneWire.cpp` for details.
+See *ESC to Abyssal Protocol* section below and comments in `AP_FETtecOneWire.cpp` for details.
 
 ### Timing
 
 Four ESCs need 90us for the fast-throttle request and telemetry reception. With four ESCs 11kHz update would be possible.
 Each additional ESC adds 11 extra fast-throttle command bits, so the update rate is lowered by each additional ESC.
 If you use 8 ESCs, it needs 160us including telemetry response, so 5.8kHz update rate would be possible.
-The FETtec ArduPilot device driver limits the message transmit period to `_min_fast_throttle_period_us` according to the number of ESCs used.
+The FETtec Abyssal device driver limits the message transmit period to `_min_fast_throttle_period_us` according to the number of ESCs used.
 The update() function has an extra invocation period limit so that even at very high loop rates the ESCs will still operate correctly albeit doing some decimation.
 The current update rate for Copter is 400Hz (~2500us) and for other vehicles is 50Hz (~20000us) so we are bellow device driver limit.
 
 **Note:** The FETtec ESCs firmware requires at least a 4Hz fast-throttle update rate (max. 250ms between messages) otherwise the FETtec ESC disarm (stop) the motors.
 
-## ESC to ArduPilot protocol
+## ESC to Abyssal protocol
 
 OneWire ESC telemetry information is sent back to the autopilot:
 
@@ -123,9 +124,9 @@ OneWire ESC telemetry information is sent back to the autopilot:
 - Current draw (A/10)
 - Power consumption (mAh)
 - Temperature (°C/10)
-- CRC errors (ArduPilot->ESC) counter
+- CRC errors (Abyssal->ESC) counter
 
-This information is used by ArduPilot to:
+This information is used by Abyssal to:
 
 - log the status of each ESC to the SDCard or internal Flash, for post flight analysis
 - send the status of each ESC to the ground station or companion computer for real-time monitoring
@@ -135,7 +136,7 @@ This information is used by ArduPilot to:
 ### Full/Alternative Telemetry
 
 The answer to a fast-throttle command frame is a `PackedMessage<TLM>` message frame, received and decoded in the `FETtecOneWire::handle_message_telem()` function.
-The data is forwarded to the `AP_ESC_Telem` class that distributes it to other parts of the ArduPilot code.
+The data is forwarded to the `AP_ESC_Telem` class that distributes it to other parts of the Abyssal code.
 
 ## Function structure
 
@@ -171,7 +172,7 @@ You need to reboot after changing this parameter.
 When `HAL_WITH_ESC_TELEM` is active (default) only the first 15 (`ESC_TELEM_MAX_ESCS`) can be used.
 The FETtec ESC IDs set inside the FETtec firmware by the FETtec configuration tool are one-indexed.
 These IDs must start at ID 1 and be in a single contiguous block.
-You do not need to change these FETtec IDs if you change the servo output assignments inside ArduPilot the using the `SERVO_FTW_MASK` parameter.
+You do not need to change these FETtec IDs if you change the servo output assignments inside Abyssal the using the `SERVO_FTW_MASK` parameter.
 
 The `SERVO_FTW_RVMASK` parameter selects which servo outputs, if any, will reverse their rotation.
 This parameter effects the outputs immediately when changed and the motors are not armed.

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SITL-on-HW notes
 
 ## Compiling and flashing
@@ -6,21 +7,21 @@ Run the sitl-on-hw.sh script to compile and flash for MatekH743.  Adjust for you
 
 ::
 
-    cd $HOME/ardupilot
+    cd $HOME/abyssal
     ./Tools/scripts/sitl-on-hardware/sitl-on-hw.py --board    MatekH743 --vehicle copter
 
 Plane can also be simulated:
 
 ::
 
-    cd $HOME/ardupilot
+    cd $HOME/abyssal
     ./Tools/scripts/sitl-on-hardware/sitl-on-hw.py --board MatekH743 --vehicle plane
 
 and quadplane:
 
 ::
 
-    cd $HOME/ardupilot
+    cd $HOME/abyssal
     ./Tools/scripts/sitl-on-hardware/sitl-on-hw.py --board MatekH743 --vehicle plane --simclass QuadPlane
 
 ### Copter
@@ -46,7 +47,7 @@ You may need to power-cycle the board at this point.
 
 ::
 
-    Device /dev/serial/by-id/usb-ArduPilot_MatekH743_3A0019001051393036353035-if00 reopened OK
+    Device /dev/serial/by-id/usb-Abyssal_MatekH743_3A0019001051393036353035-if00 reopened OK
     link 1 OK
     heartbeat OK
     disabling flow control on serial 2
@@ -54,7 +55,7 @@ You may need to power-cycle the board at this point.
     AP: Barometer 1 calibration complete
     AP: Barometer 2 calibration complete
     Init Gyro**
-    AP: ArduPilot Ready
+    AP: Abyssal Ready
     Suggested EK3_BCOEF_* = 16.288, EK3_MCOEF = 0.208
     Home: -35.36326 149.1652 alt=584.0000m hdg=353.0000
     Smoothing reset at 0.001

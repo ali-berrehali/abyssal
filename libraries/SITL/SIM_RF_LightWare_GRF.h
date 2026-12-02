@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -20,7 +21,7 @@
        -A --serial5=sim:lightware_grf \
        --console
 
-   Then in ArduPilot:
+   Then in Abyssal:
      param set SERIAL5_PROTOCOL 9   # Rangefinder
      param set RNGFND1_TYPE   45
      reboot

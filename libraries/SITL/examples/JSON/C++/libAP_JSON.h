@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -50,16 +51,16 @@ private:
     // The port for the SITL flight controller - auto detected
     uint16_t fcu_port_out;
 
-    // Number of consecutive missed ArduPilot controller messages
+    // Number of consecutive missed Abyssal controller messages
     int connectionTimeoutCount;
 
-    // Max number of consecutive missed ArduPilot controller messages before timeout
+    // Max number of consecutive missed Abyssal controller messages before timeout
     int connectionTimeoutMaxCount = 10;
 
-    // Last received frame rate from the ArduPilot controller
+    // Last received frame rate from the Abyssal controller
     uint16_t fcu_frame_rate;
 
-    // Last received frame count from the ArduPilot controller
+    // Last received frame count from the Abyssal controller
     uint32_t fcu_frame_count = -1;
 
     // optional JSON data

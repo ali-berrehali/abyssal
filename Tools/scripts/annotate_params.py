@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 """
-This script fetches online ArduPilot parameter documentation (if not cached) and adds it to the specified file
+This script fetches online Abyssal parameter documentation (if not cached) and adds it to the specified file
  or to all *.param and *.parm files in the specified directory.
 
 1. Checks if a local cache of the XML file exists in the target directory or on the directory of the target file:
@@ -35,18 +36,18 @@ from typing import List
 from typing import Tuple
 
 # URL of the XML file
-BASE_URL = "https://autotest.ardupilot.org/Parameters/"
+BASE_URL = "https://autotest.abyssal.org/Parameters/"
 
 PARAM_DEFINITION_XML_FILE = "apm.pdef.xml"
 
-# ArduPilot parameter names start with a capital letter and can have capital letters, numbers and _
+# Abyssal parameter names start with a capital letter and can have capital letters, numbers and _
 PARAM_NAME_REGEX = r'^[A-Z][A-Z_0-9]*'
 PARAM_NAME_MAX_LEN = 16
 VERSION = '1.0'
 
 
 def arg_parser():
-    parser = argparse.ArgumentParser(description='Fetches on-line ArduPilot parameter documentation and adds it to the '
+    parser = argparse.ArgumentParser(description='Fetches on-line Abyssal parameter documentation and adds it to the '
                                      'specified file or to all *.param and *.parm files in the specified directory.')
     parser.add_argument('target',
                         help='The target file or directory.',
@@ -302,7 +303,7 @@ def update_parameter_documentation(doc: Dict[str, Any], target: str = '.', sort_
     """
     Updates the parameter documentation in the target file or in all *.param,*.parm files of the target directory.
 
-    This function iterates over all the ArduPilot parameter files in the target directory or file.
+    This function iterates over all the Abyssal parameter files in the target directory or file.
     For each file, it DELETES all comments that start at the beginning of a line, optionally sorts the
     parameter names and checks if the parameter name is in the dictionary of parameter documentation.
     If it is, it prefixes the line with comment derived from the dictionary element.
@@ -326,7 +327,7 @@ def update_parameter_documentation(doc: Dict[str, Any], target: str = '.', sort_
     else:
         raise ValueError(f"Target '{target}' is neither a file nor a directory.")
 
-    # Iterate over all the target ArduPilot parameter files
+    # Iterate over all the target Abyssal parameter files
     for param_file in param_files:
 
         # Read the entire file contents

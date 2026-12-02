@@ -2,12 +2,13 @@
 ** $Id: lcode.c,v 2.112.1.1 2017/04/19 17:20:42 roberto Exp $
 ** Code generator for Lua
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define lcode_c
 #define LUA_CORE
 
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
 #pragma GCC diagnostic ignored "-Wfloat-equal"
 #if defined(__GNUC__) &&  __GNUC__ >= 7 || defined(__clang_major__) && __clang_major__ >= 10
 #pragma GCC diagnostic ignored "-Wimplicit-fallthrough"

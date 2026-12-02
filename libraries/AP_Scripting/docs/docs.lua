@@ -1,5 +1,6 @@
+-- Copyright (C) 2026 Ali Berrehail
 ---@meta
--- ArduPilot lua scripting documentation in EmmyLua Annotations
+-- Abyssal lua scripting documentation in EmmyLua Annotations
 -- This file should be auto generated and then manual edited
 -- generate with scripting-docs, eg  ./waf scripting-docs
 -- see: https://github.com/sumneko/lua-language-server/wiki/EmmyLua-Annotations
@@ -110,7 +111,7 @@ logger = {}
 -- write value to data flash log with given types and names with units and multipliers, timestamp will be automatically added
 ---@param name string -- up to 4 characters
 ---@param labels string -- comma separated value labels, up to 58 characters
----@param format string -- type format string, see https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Logger/README.md
+---@param format string -- type format string, see https://github.com/Abyssal/abyssal/blob/master/libraries/AP_Logger/README.md
 ---@param units string -- units string
 ---@param multipliers string -- multipliers string
 ---@param ... integer|number|uint32_t_ud|string|boolean -- data to be logged, type to match format string
@@ -119,7 +120,7 @@ function logger:write(name, labels, format, units, multipliers, ...) end
 -- write value to data flash log with given types and names, timestamp will be automatically added
 ---@param name string -- up to 4 characters
 ---@param labels string -- comma separated value labels, up to 58 characters
----@param format string -- type format string, see https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Logger/README.md
+---@param format string -- type format string, see https://github.com/Abyssal/abyssal/blob/master/libraries/AP_Logger/README.md
 ---@param ... integer|number|uint32_t_ud|string|boolean -- data to be logged, type to match format string
 function logger:write(name, labels, format, ...) end
 
@@ -1748,7 +1749,7 @@ function camera:set_stream_information(instance, stream_info) end
 -- Mount/gimbal control and driver interface
 mount = {}
 
--- methods to interact with ArduPilot's mount/gimbal frontend
+-- methods to interact with Abyssal's mount/gimbal frontend
 
 -- Returns the current mount mode
 ---@param instance integer -- mount instance (0 or 1)
@@ -1840,7 +1841,7 @@ function mount:get_rate_target(instance) end
 ---@return Location_ud|nil
 function mount:get_location_target(instance) end
 
--- Report the gimbal's current attitude back to ArduPilot. Must be called regularly to indicate
+-- Report the gimbal's current attitude back to Abyssal. Must be called regularly to indicate
 -- the mount is healthy; stop calling when the gimbal is unhealthy to signal the failure
 ---@param instance integer -- mount instance (0 or 1)
 ---@param roll_deg number
@@ -3465,7 +3466,7 @@ function notify:handle_rgb_id(red, green, blue, id) end
 function notify:handle_rgb(red, green, blue, rate_hz) end
 
 -- Plays a MML tune through the buzzer on the vehicle. The tune is provided as a string.
--- An online tune tester can be found here: https://firmware.ardupilot.org/Tools/ToneTester/
+-- An online tune tester can be found here: https://firmware.abyssal.org/Tools/ToneTester/
 ---@param tune string
 function notify:play_tune(tune) end
 
@@ -3739,7 +3740,7 @@ function battery:get_resistance(instance) end
 ---@return number -- voltage
 function battery:voltage(instance) end
 
--- Returns true if the requested battery instance is healthy. Healthy is considered to be ArduPilot is currently able to monitor the battery.
+-- Returns true if the requested battery instance is healthy. Healthy is considered to be Abyssal is currently able to monitor the battery.
 ---@param instance integer -- battery instance
 ---@return boolean
 function battery:healthy(instance) end
@@ -4134,7 +4135,7 @@ function mavlink:receive_chan() end
 ---@return boolean|nil -- True if send was successful, false if send was not successful, nil if channel does not exist
 function mavlink:send_chan(chan, msgid, message, target_system) end
 
--- Block a given MAV_CMD from being processed by ArduPilot
+-- Block a given MAV_CMD from being processed by Abyssal
 ---@param comand_id integer
 ---@return boolean
 function mavlink:block_command(comand_id) end

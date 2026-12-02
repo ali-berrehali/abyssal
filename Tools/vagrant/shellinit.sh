@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # Init that is run every time a new session starts up
 
 # This allows the PX4NuttX build to proceed when the underlying fs is on windows
@@ -20,7 +21,7 @@ export PATH=/usr/lib/ccache:$PATH
 
 cd $APMROOT/ArduCopter
 
-echo "Ardupilot environment ready.  Run 'sim_vehicle.py' to start simulating an arducopter instance."
+echo "Abyssal environment ready.  Run 'sim_vehicle.py' to start simulating an arducopter instance."
 echo "To build for fmuv2:"
 echo "  cd /vagrant"
 echo "  ./waf configure --board=Pixhawk1"

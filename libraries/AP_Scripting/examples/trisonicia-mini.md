@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Trisonica LI-550 Mini Wind Sensor Logger
 
 This Lua script reads and logs wind sensor data from the **Trisonica LI-550 Mini** ultrasonic wind sensor connected via serial. It decodes ASCII-formatted key-value pairs and logs the data using dynamic field tags on the `W3D` logging stream.
@@ -10,7 +11,7 @@ For sensor details, visit:
 - Parses and logs ASCII data strings from the Trisonica LI-550 Mini in BIN logs
 - Logs fields using a dynamically generated tag list from the **first packet**
 - Ignores extraneous fields in subsequent messages not present in the first
-- Compatible with **ArduPilot scripting serial port** interface
+- Compatible with **Abyssal scripting serial port** interface
 - Supports high-speed 230400 baud data stream
 - Uses BIN log name `W3D` for all data
 
@@ -95,7 +96,7 @@ Or disable them from the data stream like so:
 hide T
 ```
 
-You must not enable more than 12 outputs due to limitations in this script and ArduPilot's dataflash logger.
+You must not enable more than 12 outputs due to limitations in this script and Abyssal's dataflash logger.
 
 Finally, increase the output rate to the maximum of **10 Hz**.
 
@@ -130,4 +131,4 @@ graph W3D.U W3D.W W3D.V ARSP.Airspeed
 ## Future Improvements
 
 - Use the wind data as input to the EKF for wind speed
-- Use the Trisonica API to have ArduPilot configure the correct data outputs and rates
+- Use the Trisonica API to have Abyssal configure the correct data outputs and rates

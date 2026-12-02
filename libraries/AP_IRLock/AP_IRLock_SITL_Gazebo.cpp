@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -40,7 +41,7 @@ AP_IRLock_SITL_Gazebo::AP_IRLock_SITL_Gazebo() :
 void AP_IRLock_SITL_Gazebo::init(int8_t bus)
 {
     SITL::SIM *sitl = AP::sitl();
-    // try to bind to a specific port so that if we restart ArduPilot
+    // try to bind to a specific port so that if we restart Abyssal
     // Gazebo keeps sending us packets. Not strictly necessary but
     // useful for debugging
     sock.bind("127.0.0.1", sitl->irlock_port);
@@ -64,7 +65,7 @@ bool AP_IRLock_SITL_Gazebo::update()
     // receive packet from Gazebo IRLock plugin
 
     /*
-      reply packet sent from simulator to ArduPilot
+      reply packet sent from simulator to Abyssal
      */
     struct irlock_packet {
         uint64_t timestamp;  // in milliseconds

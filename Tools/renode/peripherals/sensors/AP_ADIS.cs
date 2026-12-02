@@ -1,4 +1,4 @@
-// Register transports for the two ADIS protocol variants used by ArduPilot,
+// Register transports for the two ADIS protocol variants used by Abyssal,
 // with product identity, writable configuration registers and clear
 // diagnostic state. Burst and FIFO samples follow physics truth after
 // applying the board's sensor rotation.

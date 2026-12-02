@@ -1,4 +1,4 @@
-// Receiver and analyser for ArduPilot Devo telemetry output.
+// Receiver and analyser for Abyssal Devo telemetry output.
 using Antmicro.Renode.Core;
 using Antmicro.Renode.Peripherals.Miscellaneous;
 

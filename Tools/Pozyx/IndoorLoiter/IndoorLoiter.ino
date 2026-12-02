@@ -29,7 +29,7 @@ SoftwareSerial fcboardSerial(10, 11); // rx, tx
 #define MSGID_BEACON_DIST   0x03
 #define MSGID_POSITION      0x04
 
-// structure for messages uploaded to ardupilot
+// structure for messages uploaded to abyssal
 union beacon_config_msg {
     struct {
         uint8_t beacon_id;
@@ -370,7 +370,7 @@ void get_ranges()
     bool success = false;
     for (uint8_t i=0; i<NUM_ANCHORS; i++) {
         if (Pozyx.doRanging(anchor_id[i], &range) == POZYX_SUCCESS) {
-            // send info to ardupilot
+            // send info to abyssal
             send_beacon_distance(i, range.distance);
             success = true;
         }
@@ -393,7 +393,7 @@ void get_position()
         if (Pozyx.getPositionError(&pos_error) == POZYX_SUCCESS) {
             // display position
             print_coordinates(position, pos_error);
-            // send to ardupilot
+            // send to abyssal
             send_vehicle_position(position, pos_error);
         }
     } else {
@@ -402,7 +402,7 @@ void get_position()
     }
 }
 
-// send all beacon config to ardupilot
+// send all beacon config to abyssal
 void send_beacon_config()
 {
     beacon_config_msg msg;
@@ -417,7 +417,7 @@ void send_beacon_config()
     Serial.println("Sent anchor info");
 }
 
-// send a beacon's distance to ardupilot
+// send a beacon's distance to abyssal
 void send_beacon_distance(uint8_t beacon_id, uint32_t distance_mm)
 {
     beacon_distance_msg msg;
@@ -426,7 +426,7 @@ void send_beacon_distance(uint8_t beacon_id, uint32_t distance_mm)
     send_message(MSGID_BEACON_DIST, sizeof(msg.buf), msg.buf);
 }
 
-// send vehicle's position to ardupilot
+// send vehicle's position to abyssal
 void send_vehicle_position(coordinates_t& position, pos_error_t& pos_error)
 {
     vehicle_position_msg msg;

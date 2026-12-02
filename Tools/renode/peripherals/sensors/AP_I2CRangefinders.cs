@@ -1,4 +1,4 @@
-// Physics-driven I2C rangefinders used by the ArduPilot production backends.
+// Physics-driven I2C rangefinders used by the Abyssal production backends.
 using System;
 using System.Collections.Generic;
 using Antmicro.Renode.Core;

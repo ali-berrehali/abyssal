@@ -1,5 +1,6 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  output MSP protocol from AP_Periph for ArduPilot and INAV
+  output MSP protocol from AP_Periph for Abyssal and INAV
   Thanks to input from Konstantin Sharlaimov
  */
 

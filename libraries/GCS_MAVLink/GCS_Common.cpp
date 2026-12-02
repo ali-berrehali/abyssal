@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   Common GCS MAVLink functions for all vehicle types
 
@@ -161,7 +162,7 @@ bool GCS_MAVLINK::init(uint8_t instance)
     // understand what their MAVn_ parameters actually correspond to)
     devid.set(uartstate->get_device_id());
 
-    // PARAMETER_CONVERSION - Added: May-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: May-2025 for Abyssal-4.7
     // convert parameters; we used to use bits in the UARTDriver to
     // remember whether the mavlink connection on that interface was
     // "private" or not, and whether to ignore streamrate sets via
@@ -459,7 +460,7 @@ void GCS_MAVLINK::send_distance_sensor(const AP_RangeFinder_Backend *sensor, con
     }
 
     int8_t quality_pct = sensor->signal_quality_pct();
-    // ardupilot defines this field as -1 is unknown, 0 is poor, 100 is excellent
+    // abyssal defines this field as -1 is unknown, 0 is poor, 100 is excellent
     // mavlink defines this field as 0 is unknown, 1 is invalid, 100 is perfect
     uint8_t quality;
     if (quality_pct == RangeFinder::SIGNAL_QUALITY_UNKNOWN) {
@@ -767,7 +768,7 @@ void GCS_MAVLINK::handle_mission_set_current(AP_Mission &mission, const mavlink_
         // same mission sequence number in this packet as an ACK - so
         // if they send a MISSION_SET_CURRENT with seq number of 4
         // then they expect to receive a MISSION_CURRENT message with
-        // exactly that sequence number in it, even if ArduPilot never
+        // exactly that sequence number in it, even if Abyssal never
         // actually holds that as a sequence number (e.g. packet.seq==0).
         if (HAVE_PAYLOAD_SPACE(chan, MISSION_CURRENT)) {
             send_mission_current(mission, packet.seq);
@@ -4760,7 +4761,7 @@ void GCS_MAVLINK::handle_common_mission_message(const mavlink_message_t &msg)
         handle_mission_request(msg);
 #else
         // this is temporary code which is slated to be removed in
-        // ArduPilot-4.10:
+        // Abyssal-4.10:
         static bool mission_request_warning_sent;
         if (!mission_request_warning_sent) {
             mission_request_warning_sent = true;
@@ -5237,7 +5238,7 @@ MAV_RESULT GCS_MAVLINK::handle_command_do_sprayer(const mavlink_command_int_t &p
  */
 MAV_RESULT GCS_MAVLINK::handle_command_airframe_configuration(const mavlink_command_int_t &packet)
 {
-    // Param 1: Select which gear, not used in ArduPilot
+    // Param 1: Select which gear, not used in Abyssal
     // Param 2: 0 = Deploy, 1 = Retract
     // For safety, anything other than 1 will deploy
     AP_LandingGear *lg = AP_LandingGear::get_singleton();
@@ -5375,7 +5376,7 @@ static uint8_t camera_command_result_param2(const Packet &packet, MAV_RESULT res
 #if AP_MAVLINK_COMMAND_LONG_ENABLED
 // when conveyed via COMMAND_LONG, a command doesn't come with an
 // explicit frame.  When conveying a location they do have an assumed
-// frame in ArduPilot, and this function returns that frame.
+// frame in Abyssal, and this function returns that frame.
 bool GCS_MAVLINK::mav_frame_for_command_long(MAV_FRAME &frame, MAV_CMD packet_command) const
 {
     static const struct {
@@ -6301,7 +6302,7 @@ void GCS_MAVLINK::send_utm_global_position() const
 
 #if AP_GPS_ENABLED
     // the message is very specific about wanting geoid altitude.  At
-    // the moment the only place you can get one of those in ArduPilot
+    // the moment the only place you can get one of those in Abyssal
     // is in the AP_GPS library.
     float undulation_m = NaNf;
     if (AP::gps().get_undulation(undulation_m)) {
@@ -6480,7 +6481,7 @@ void GCS_MAVLINK::send_position_target_global_int()
                               POSITION_TARGET_TYPEMASK_Z_IGNORE);
     }
 
-    // ArduPilot has long set the undefined top nibble of the mask on this
+    // Abyssal has long set the undefined top nibble of the mask on this
     // message; keep doing so here (POSITION_TARGET_LOCAL_NED never has)
     static constexpr uint16_t POSITION_TARGET_TYPEMASK_LAST_BYTE = 0xF000;
     const uint16_t type_mask = target.type_mask | POSITION_TARGET_TYPEMASK_LAST_BYTE;
@@ -7791,7 +7792,7 @@ uint64_t GCS_MAVLINK::capabilities() const
         MAV_PROTOCOL_CAPABILITY_PARAM_FLOAT |
 #else
         // PARAM_FLOAT is deprecated in favour of this, which describes
-        // how ArduPilot sends parameter values
+        // how Abyssal sends parameter values
         MAV_PROTOCOL_CAPABILITY_PARAM_ENCODE_C_CAST |
 #endif  // AP_MAVLINK_PROTOCOL_CAPABILITY_PARAM_FLOAT_ENABLED
         MAV_PROTOCOL_CAPABILITY_COMPASS_CALIBRATION;
@@ -7981,7 +7982,7 @@ void GCS_MAVLINK::send_high_latency2() const
 #endif
         current_waypoint, // Current waypoint number
         failure_flags, // Bitmap of failure flags.
-        base_mode(), // Field for custom payload. base mode (arming status) in ArduPilot's case
+        base_mode(), // Field for custom payload. base mode (arming status) in Abyssal's case
         0, // Field for custom payload.
         0); // Field for custom payload.
 #endif

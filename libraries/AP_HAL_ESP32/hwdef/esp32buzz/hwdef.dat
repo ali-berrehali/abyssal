@@ -60,15 +60,15 @@ define HAL_BARO_ALLOW_INIT_NO_BARO 1
 define HAL_ESP32_WIFI 1
 
 # tip: if u are ok getting mavlink-over-tcp or mavlink-over-udp and want to disable mavlink-over-serial-usb
-#then set ardupilot parameter SERIAL0_PROTOCOL = 0 and reboot.
+#then set abyssal parameter SERIAL0_PROTOCOL = 0 and reboot.
 # u also will/may want..
 #LOG_BACKEND_TYPE 1
 #LOG_DISARMED 1
 #SERIAL0_PROTOCOL 0
 
 
-define WIFI_SSID "ardupilot123"
-define WIFI_PWD "ardupilot123"
+define WIFI_SSID "abyssal123"
+define WIFI_PWD "abyssal123"
 
 # RCOUT which pins are used?
 
@@ -97,7 +97,7 @@ define HAL_ESP32_SDMMC 1
 define HAL_ESP32_SDCARD 1
 define LOGGER_MAVLINK_SUPPORT 1
 
-# this becomes the default value for the ardupilot param LOG_BACKEND_TYPE, which most ppl want to be 1, for log-to-flash
+# this becomes the default value for the abyssal param LOG_BACKEND_TYPE, which most ppl want to be 1, for log-to-flash
 # setting to 2 means log-over-mavlink to a companion computer etc.
 define HAL_LOGGING_BACKENDS_DEFAULT 1
 

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Plane.h"
 
 #include "qautotune.h"
@@ -7,7 +8,7 @@ static void failsafe_check_static()
     plane.failsafe_check();
 }
 
-void Plane::init_ardupilot()
+void Plane::init_abyssal()
 {
 
     ins.set_log_raw_bit(MASK_LOG_IMU_RAW);

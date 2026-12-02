@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SimpliFly H7 Flight Controller
 
 The SimpliFly H7 is a flight controller manufactured by [MACFOS](https://www.robu.in).
@@ -86,7 +87,7 @@ RC input is on the **RX4** pad. The pad has two operating modes selected by `BRD
 
 **Default (`BRD_ALT_CONFIG = 0`)** — RX4 is connected to a timer interrupt and will support all uni-directional RC protocols, including PPM.
 
-**Set `BRD_ALT_CONFIG = 1`** to use RX4 as input to UART4 for bi-directional RC protocols like CRSF/ELRS. UART4 protocol is set by default to accept bi-directional RC inputs. The `SERIAL4_OPTIONS` may need adjustment for half-duplex protocols. See [RC Systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for more information.
+**Set `BRD_ALT_CONFIG = 1`** to use RX4 as input to UART4 for bi-directional RC protocols like CRSF/ELRS. UART4 protocol is set by default to accept bi-directional RC inputs. The `SERIAL4_OPTIONS` may need adjustment for half-duplex protocols. See [RC Systems](https://abyssal.org/plane/docs/common-rc-systems.html) for more information.
 
 ## OSD Support
 
@@ -141,7 +142,7 @@ The voltage sensor supports up to 2S-6S LiPo batteries. The current scale value 
 
 ## Compass
 
-The SimpliFly H7 does not have a built-in compass. An external compass can be connected via the I2C connector (SCL, SDA pads). ArduPilot will automatically probe for all supported I2C compass types.
+The SimpliFly H7 does not have a built-in compass. An external compass can be connected via the I2C connector (SCL, SDA pads). Abyssal will automatically probe for all supported I2C compass types.
 
 ## Loading Firmware
 
@@ -150,5 +151,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

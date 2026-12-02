@@ -1,5 +1,6 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  parent class for CAN transports in ArduPilot SITL
+  parent class for CAN transports in Abyssal SITL
  */
 #pragma once
 

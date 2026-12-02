@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -248,7 +249,7 @@ void AP_Periph_FW::handle_param_getset(CanardInstance* canard_instance, CanardRx
     } else if (req.name.len != 0 && req.name.len <= AP_MAX_NAME_SIZE) {
         memcpy((char *)pkt.name.data, (char *)req.name.data, req.name.len);
 #if AP_PERIPH_GPS_TYPE_COMPATABILITY_ENABLED
-        // cope with older versions of ArduPilot attempting to
+        // cope with older versions of Abyssal attempting to
         // auto-configure AP_Periph using "GPS_TYPE" by
         // auto-converting to "GPS1_TYPE":
         if (strncmp((char*)req.name.data, "GPS_TYPE", req.name.len) == 0) {

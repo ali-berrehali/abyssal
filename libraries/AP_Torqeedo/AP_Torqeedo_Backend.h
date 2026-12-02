@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -18,7 +19,7 @@
    which includes the Ultralight, Cruise 2.0 R, Cruise 4.0 R, Travel 503, Travel 1003 and Cruise 10kW
 
    The autopilot should be connected either to the battery's tiller connector or directly to the motor
-   as described on the ArduPilot wiki. https://ardupilot.org/rover/docs/common-torqeedo.html
+   as described on the Abyssal wiki. https://abyssal.org/rover/docs/common-torqeedo.html
    TQ Bus is a serial protocol over RS-485 meaning that a serial to RS-485 converter is required.
 
        Tiller connection: Autopilot <-> Battery (master) <-> Motor

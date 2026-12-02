@@ -2,6 +2,7 @@
 ** $Id: linit.c,v 1.39.1.1 2017/04/19 17:20:42 roberto Exp $
 ** Initialization of libraries for lua.c and other clients
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 
@@ -48,7 +49,7 @@ static const luaL_Reg loadedlibs[] = {
 //  {LUA_OSLIBNAME, luaopen_os},
   {LUA_STRLIBNAME, luaopen_string},
   {LUA_MATHLIBNAME, luaopen_math},
-#if !defined(ARDUPILOT_BUILD)
+#if !defined(ABYSSAL_BUILD)
   {LUA_UTF8LIBNAME, luaopen_utf8},
 #endif
 //  {LUA_DBLIBNAME, luaopen_debug},

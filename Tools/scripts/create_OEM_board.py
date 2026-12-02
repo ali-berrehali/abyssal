@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 """
 script to automatically create a copy of a board for an OEM setup
@@ -63,7 +64,7 @@ class OEMCreate:
 if __name__ == '__main__':
     import argparse
 
-    parser = argparse.ArgumentParser(description='ArduPilot OEM board creator')
+    parser = argparse.ArgumentParser(description='Abyssal OEM board creator')
     parser.add_argument('board_name', default=None, help='board to inherit from')
     parser.add_argument('oem_board_name', default=None, help='new board name')
 

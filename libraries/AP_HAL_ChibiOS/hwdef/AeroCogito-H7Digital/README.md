@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AeroCogito H7-Digital Flight Controller
 
 [AeroCogito](https://www.aerocogito.com/store/p/h7-digital)
@@ -131,7 +132,7 @@ The H7-Digital uses JST-SH connectors adhering to the [BetaFlight Connector Stan
 
 ## Companion Computer Setup
 
-The H7-Digital is designed for companion computer integration via UART5 (SERIAL1). See [ArduPilot - Companion Computers](https://ardupilot.org/dev/docs/companion-computers.html)
+The H7-Digital is designed for companion computer integration via UART5 (SERIAL1). See [Abyssal - Companion Computers](https://abyssal.org/dev/docs/companion-computers.html)
 
 ### Hardware Connection
 
@@ -217,7 +218,7 @@ Default battery monitoring parameters:
 
 The H7-Digital does not have a built-in compass, but you can attach an external compass using I2C on the SDA and SCL pads.
 
-ArduPilot-supported compass modules will be auto-detected.
+Abyssal-supported compass modules will be auto-detected.
 
 ## LED
 
@@ -267,20 +268,20 @@ ESC telemetry is supported on UART3 (T on the ESC connector) (RX only):
 
 ## Firmware
 
-### ArduPilot
+### Abyssal
 
-Firmware can be downloaded from the [ArduPilot firmware server](https://firmware.ardupilot.org) under the `AeroCogito-H7Digital` target.
+Firmware can be downloaded from the [Abyssal firmware server](https://firmware.abyssal.org) under the `AeroCogito-H7Digital` target.
 
 Board Identification:
 
-- **ArduPilot Board ID**: AP_HW_AeroCogito-H7Digital (*4300*)
+- **Abyssal Board ID**: AP_HW_AeroCogito-H7Digital (*4300*)
 - **Manufacturer ID**: AeroCogito
 
 ## Loading Firmware
 
 ### Initial Firmware Load
 
-The board comes pre-installed with BetaFlight. To run ArduPilot, flash the board-specific ArduPilot firmware (`-bl.hex` file). Subsequent updates can be applied using `.apj` files through a ground station, or from the SD card via `.abin` files (see [Loading Firmware via SD Card](https://ardupilot.org/plane/docs/common-install-sdcard.html#common-install-sdcard))
+The board comes pre-installed with BetaFlight. To run Abyssal, flash the board-specific Abyssal firmware (`-bl.hex` file). Subsequent updates can be applied using `.apj` files through a ground station, or from the SD card via `.abin` files (see [Loading Firmware via SD Card](https://abyssal.org/plane/docs/common-install-sdcard.html#common-install-sdcard))
 
 To flash the firmware and bootloader, use the firmware flashing function of BetaFlight Configurator, INAV or STM32CubeProgrammer and flash with a locally downloaded firmware file.
 

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -1164,7 +1165,7 @@ void AP_CRSF_Telem::calc_flight_mode()
     }
 }
 
-// return device information about ArduPilot
+// return device information about Abyssal
 void AP_CRSF_Telem::calc_device_info() {
 #if !APM_BUILD_TYPE(APM_BUILD_UNKNOWN)
     _telem.ext.info.destination = _param_request.origin;
@@ -1309,7 +1310,7 @@ void AP_CRSF_Telem::calc_parameter() {
         _telem.ext.param_entry.payload[idx++] = 't';
         _telem.ext.param_entry.payload[idx++] = 0; // null terminator
 
-        _telem.ext.param_entry.payload[idx++] = PARAMETER_MENU_ID; // root parameter screen ardupilot menu
+        _telem.ext.param_entry.payload[idx++] = PARAMETER_MENU_ID; // root parameter screen abyssal menu
         if (osd_param_folder() == 0) {
             // no scripted menu, so the menu opens straight onto the OSD parameters
             for (uint8_t i = 0; i < AP_OSD_ParamScreen::NUM_PARAMS * AP_OSD_NUM_PARAM_SCREENS; i++) {

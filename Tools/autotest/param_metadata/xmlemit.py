@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # flake8: noqa
 
 from lxml import etree
@@ -6,7 +7,7 @@ from emit import Emit
 from param import known_param_fields, known_units
 import re
 
-# Emit ArduPilot documentation in an machine readable XML format
+# Emit Abyssal documentation in an machine readable XML format
 class XmlEmit(Emit):
     def output_fname(self):
         return 'apm.pdef.xml'

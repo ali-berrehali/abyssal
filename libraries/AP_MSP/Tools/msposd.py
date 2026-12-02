@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 '''
 A tool to view MSP telemetry, simulating a DJI FPV display
-This is used for testing changes to the ArduPilot implementation of MSP telemetry for FPV
+This is used for testing changes to the Abyssal implementation of MSP telemetry for FPV
 
 Originally started by Alex Apostoli
 based on https://github.com/hkm95/python-multiwii
@@ -20,7 +21,7 @@ import serial
 import errno
 import math
 
-parser = argparse.ArgumentParser(description='ArduPilot MSP FPV viewer')
+parser = argparse.ArgumentParser(description='Abyssal MSP FPV viewer')
 parser.add_argument('--port', default="tcp:localhost:5763", help="port to listen on, can be serial port or tcp:IP:port")
 parser.add_argument('--font', help="font to use", default="freesans")
 parser.add_argument('--list-fonts', action="store_true", default=False, help="show list of system fonts")

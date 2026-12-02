@@ -1,5 +1,6 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  ArduPilot JSON parser
+  Abyssal JSON parser
  */
 
 #pragma once

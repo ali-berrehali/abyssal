@@ -1,6 +1,7 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # RockBlock 9704 Lua Script
 
-A Lua script for ArduPilot that enables satellite communication
+A Lua script for Abyssal that enables satellite communication
 using the RockBlock 9704 SBD modem to send and receive basic MAVLink telemetry.
 
 Requires [rockblock2mav](https://github.com/stephendade/rockblock2mav) (MQTT client) at the GCS end

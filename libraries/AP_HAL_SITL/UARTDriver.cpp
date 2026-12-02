@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -1399,30 +1400,30 @@ static UARTDriver *wasm_serial(uint32_t serial_num)
 
 extern "C" {
 
-EMSCRIPTEN_KEEPALIVE size_t ardupilot_serial_write(uint32_t serial_num, const uint8_t *buf, size_t len)
+EMSCRIPTEN_KEEPALIVE size_t abyssal_serial_write(uint32_t serial_num, const uint8_t *buf, size_t len)
 {
     UARTDriver *uart = wasm_serial(serial_num);
     return uart == nullptr ? 0 : uart->wasm_write(buf, len);
 }
 
-EMSCRIPTEN_KEEPALIVE size_t ardupilot_serial_read(uint32_t serial_num, uint8_t *buf, size_t max_len)
+EMSCRIPTEN_KEEPALIVE size_t abyssal_serial_read(uint32_t serial_num, uint8_t *buf, size_t max_len)
 {
     UARTDriver *uart = wasm_serial(serial_num);
     return uart == nullptr ? 0 : uart->wasm_read(buf, max_len);
 }
 
-EMSCRIPTEN_KEEPALIVE size_t ardupilot_serial_read_available(uint32_t serial_num)
+EMSCRIPTEN_KEEPALIVE size_t abyssal_serial_read_available(uint32_t serial_num)
 {
     UARTDriver *uart = wasm_serial(serial_num);
     return uart == nullptr ? 0 : uart->wasm_read_available();
 }
 
-EMSCRIPTEN_KEEPALIVE void *ardupilot_malloc(size_t size)
+EMSCRIPTEN_KEEPALIVE void *abyssal_malloc(size_t size)
 {
     return malloc(size);
 }
 
-EMSCRIPTEN_KEEPALIVE void ardupilot_free(void *ptr)
+EMSCRIPTEN_KEEPALIVE void abyssal_free(void *ptr)
 {
     free(ptr);
 }

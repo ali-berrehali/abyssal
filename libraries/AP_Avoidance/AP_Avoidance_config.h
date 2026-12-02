@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include <AP_HAL/AP_HAL_Boards.h>
@@ -25,7 +26,7 @@
 //
 // This lives in a config header, rather than in AP_Avoidance.h or AP_OAScripting.h,
 // because waf refuses vehicle-dependent macros in library headers unless the header
-// is whitelisted in Tools/ardupilotwaf/ap_library.py - this file is.  Note that
+// is whitelisted in Tools/abyssalwaf/ap_library.py - this file is.  Note that
 // AP_Avoidance.cpp must keep spelling APM_BUILD_TYPE out in full: waf decides
 // whether to compile a source per-vehicle by searching the .cpp text for that token,
 // and it does not follow macros through headers.

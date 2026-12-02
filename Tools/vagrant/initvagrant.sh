@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 echo "---------- $0 start ----------"
 
 # this script is run by the root user in the virtual machine
@@ -103,7 +104,7 @@ fi
 
 
 #Plant a marker for sim_vehicle that we're inside a vagrant box
-touch /ardupilot.vagrant
+touch /abyssal.vagrant
 
 # Now you can run
 # vagrant ssh -c "screen -d -R"

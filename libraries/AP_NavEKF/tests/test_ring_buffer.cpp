@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <AP_gtest.h>
 
 /*
@@ -154,7 +155,7 @@ TEST(ekf_imu_buffer, one_element_case)
 
 TEST(ekf_imu_buffer, is_filled)
 {
-    // https://github.com/ArduPilot/ardupilot/issues/25316
+    // https://github.com/Abyssal/abyssal/issues/25316
     struct element {
         uint8_t value;
     };

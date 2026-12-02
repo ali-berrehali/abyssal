@@ -1,9 +1,10 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  ArduPilot bootloader protocol
+  Abyssal bootloader protocol
 
   based on bl.c from https://github.com/PX4/Bootloader.
 
-  Ported to ChibiOS for ArduPilot by Andrew Tridgell
+  Ported to ChibiOS for Abyssal by Andrew Tridgell
  */
 
 /****************************************************************************

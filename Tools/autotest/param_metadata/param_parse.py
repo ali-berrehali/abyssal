@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''Generates parameter metadata files suitable for consumption by
   ground control stations and various web services
@@ -32,7 +33,7 @@ from param import known_units
 from param import required_library_param_fields
 from param import required_param_fields
 
-parser = ArgumentParser(description="Parse ArduPilot parameters.")
+parser = ArgumentParser(description="Parse Abyssal parameters.")
 parser.add_argument("-v", "--verbose", dest='verbose', action='store_true', default=False, help="show debugging output")
 parser.add_argument("--vehicle", required=True, help="Vehicle type to generate for")
 parser.add_argument("--no-emit",

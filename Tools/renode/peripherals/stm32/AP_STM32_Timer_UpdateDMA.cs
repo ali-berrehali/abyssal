@@ -1,6 +1,6 @@
 //
 // Adds the STM32 timer update-DMA request omitted by Renode's stock
-// STM32_Timer model. ArduPilot's DShot and serial-ESC output use TIMx_DIER.UDE
+// STM32_Timer model. Abyssal's DShot and serial-ESC output use TIMx_DIER.UDE
 // to request one DMA transfer on every timer overflow. Without this signal the
 // DMA stream remains at its initial NDTR and firmware can only leave the send
 // through its timeout path.

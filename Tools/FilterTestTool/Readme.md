@@ -1,4 +1,5 @@
-# ArduPilot IMU Filter Test Tool
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# Abyssal IMU Filter Test Tool
 
 **Warning: always check the onboard FFT to setup filters, this tool only simulates the effects of filtering.**
 
@@ -27,4 +28,4 @@ E.g. to open only the log section between 60 and 120 seconds:
  python run_filter_test.py logfile.bin -b 60 -e 120
 ```
 
-More info here in the [ArduPilot forum](https://discuss.ardupilot.org/t/imu-filter-tool/43633)
+More info here in the [Abyssal forum](https://discuss.abyssal.org/t/imu-filter-tool/43633)

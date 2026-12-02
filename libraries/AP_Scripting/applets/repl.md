@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Lua REPL
 
 This script implements an interactive REPL (read-evaluate-print-loop) for the
@@ -54,7 +55,7 @@ below.
 
 ## MAVLink Connection
 
-* Requires at least ArduPilot 4.6.
+* Requires at least Abyssal 4.6.
 * Set the port in the script text to `nil` to enable.
 * In addition to `repl.lua`, copy the `mavport.lua` file and `MAVLink` directory
 

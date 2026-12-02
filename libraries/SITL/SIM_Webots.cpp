@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -755,7 +756,7 @@ void Webots::update(const struct sitl_input &input)
     frame_time_us = frame_time_s * 1.0e6;
     time_now_us += frame_time_us;
 
-    // convert from state variables to ardupilot conventions
+    // convert from state variables to abyssal conventions
     dcm.from_euler(state.pose.roll, state.pose.pitch, -state.pose.yaw);
 
     gyro = Vector3f(state.imu.angular_velocity[0],

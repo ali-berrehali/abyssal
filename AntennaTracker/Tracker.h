@@ -1,7 +1,8 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    Lead developers: Matthew Ridley and Andrew Tridgell
 
-   Please contribute your ideas! See https://ardupilot.org/dev for details
+   Please contribute your ideas! See https://abyssal.org/dev for details
 
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -28,8 +29,8 @@
 
 #include <AP_Common/AP_Common.h>
 #include <AP_Param/AP_Param.h>
-#include <AP_Math/AP_Math.h>        // ArduPilot Mega Vector/Matrix math Library
-#include <AP_AHRS/AP_AHRS.h>         // ArduPilot Mega DCM Library
+#include <AP_Math/AP_Math.h>        // Abyssal Mega Vector/Matrix math Library
+#include <AP_AHRS/AP_AHRS.h>         // Abyssal Mega DCM Library
 #include <Filter/Filter.h>                     // Filter library
 
 #include <AP_Logger/AP_Logger.h>
@@ -193,7 +194,7 @@ private:
     void update_yaw_cr_servo(float yaw);
 
     // system.cpp
-    void init_ardupilot() override;
+    void init_abyssal() override;
     bool get_home_eeprom(Location &loc) const;
     bool set_home_eeprom(const Location &temp) WARN_IF_UNUSED;
     bool set_home_to_current_location(bool lock) override WARN_IF_UNUSED;

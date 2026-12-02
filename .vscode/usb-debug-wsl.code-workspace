@@ -1,7 +1,7 @@
 {
     "folders": [
         {
-            "name": "ArduPilot",
+            "name": "Abyssal",
             "path": ".."
         }
     ],
@@ -18,8 +18,8 @@
                 "name": "USB: Attach through Windows bridge",
                 "type": "cppdbg",
                 "request": "launch",
-                "program": "${workspaceFolder:ArduPilot}/${input:elf}",
-                "cwd": "${workspaceFolder:ArduPilot}",
+                "program": "${workspaceFolder:Abyssal}/${input:elf}",
+                "cwd": "${workspaceFolder:Abyssal}",
                 "MIMode": "gdb",
                 "targetArchitecture": "arm",
                 "miDebuggerPath": "${input:gdb}",
@@ -41,7 +41,7 @@
             {
                 "id": "elf",
                 "type": "promptString",
-                "description": "Matching firmware ELF, relative to the ArduPilot folder (not .apj or .bin)",
+                "description": "Matching firmware ELF, relative to the Abyssal folder (not .apj or .bin)",
                 "default": "build/CubeOrangePlus/bin/arduplane"
             },
             {

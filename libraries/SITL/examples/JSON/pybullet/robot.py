@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 '''
 example vehicles using pyBullet
 '''
@@ -169,7 +170,7 @@ def to_tuple(v3):
 
 
 def quaternion_to_AP(q):
-    '''convert pybullet quaternion to ArduPilot quaternion'''
+    '''convert pybullet quaternion to Abyssal quaternion'''
     return Quaternion([q[3], q[0], -q[1], -q[2]])
 
 

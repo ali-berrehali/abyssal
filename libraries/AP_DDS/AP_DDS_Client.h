@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include "AP_DDS_config.h"
@@ -11,7 +12,7 @@
 #include "ucdr/microcdr.h"
 
 #if AP_DDS_GLOBAL_POS_CTRL_ENABLED
-#include "ardupilot_msgs/msg/GlobalPosition.h"
+#include "abyssal_msgs/msg/GlobalPosition.h"
 #endif // AP_DDS_GLOBAL_POS_CTRL_ENABLED
 #if AP_DDS_TIME_PUB_ENABLED
 #include "builtin_interfaces/msg/Time.h"
@@ -30,7 +31,7 @@
 #include "sensor_msgs/msg/Imu.h"
 #endif // AP_DDS_IMU_PUB_ENABLED
 #if AP_DDS_STATUS_PUB_ENABLED
-#include "ardupilot_msgs/msg/Status.h"
+#include "abyssal_msgs/msg/Status.h"
 #endif // AP_DDS_STATUS_PUB_ENABLED
 #if AP_DDS_JOY_SUB_ENABLED
 #include "sensor_msgs/msg/Joy.h"
@@ -45,10 +46,10 @@
 #include "geographic_msgs/msg/GeoPointStamped.h"
 #endif // AP_DDS_GPS_GLOBAL_ORIGIN_PUB_ENABLED
 #if AP_DDS_AIRSPEED_PUB_ENABLED
-#include "ardupilot_msgs/msg/Airspeed.h"
+#include "abyssal_msgs/msg/Airspeed.h"
 #endif // AP_DDS_AIRSPEED_PUB_ENABLED
 #if AP_DDS_RC_PUB_ENABLED
-#include "ardupilot_msgs/msg/Rc.h"
+#include "abyssal_msgs/msg/Rc.h"
 #endif // AP_DDS_RC_PUB_ENABLED
 #if AP_DDS_GEOPOSE_PUB_ENABLED
 #include "geographic_msgs/msg/GeoPoseStamped.h"
@@ -168,21 +169,21 @@ private:
 #endif // AP_DDS_LOCAL_VEL_PUB_ENABLED
 
 #if AP_DDS_AIRSPEED_PUB_ENABLED
-    ardupilot_msgs_msg_Airspeed tx_local_airspeed_topic;
+    abyssal_msgs_msg_Airspeed tx_local_airspeed_topic;
     // The last ms timestamp AP_DDS wrote a airspeed message
     uint64_t last_airspeed_time_ms;
     //! @brief Serialize the current local airspeed and publish to the IO stream(s)
     void write_tx_local_airspeed_topic();
-    static bool update_topic(ardupilot_msgs_msg_Airspeed& msg);
+    static bool update_topic(abyssal_msgs_msg_Airspeed& msg);
 #endif //AP_DDS_AIRSPEED_PUB_ENABLED
 
 #if AP_DDS_RC_PUB_ENABLED
-    ardupilot_msgs_msg_Rc tx_local_rc_topic;
+    abyssal_msgs_msg_Rc tx_local_rc_topic;
     // The last ms timestamp AP_DDS wrote a rc message
     uint64_t last_rc_time_ms;
     //! @brief Serialize the current local rc and publish to the IO stream(s)
     void write_tx_local_rc_topic();
-    static bool update_topic(ardupilot_msgs_msg_Rc& msg);
+    static bool update_topic(abyssal_msgs_msg_Rc& msg);
 #endif //AP_DDS_RC_PUB_ENABLED
 
 #if AP_DDS_BATTERY_STATE_PUB_ENABLED
@@ -229,13 +230,13 @@ private:
 #endif // AP_DDS_CLOCK_SUB_ENABLED
 
 #if AP_DDS_STATUS_PUB_ENABLED
-    ardupilot_msgs_msg_Status status_topic;
-    bool update_topic(ardupilot_msgs_msg_Status& msg);
+    abyssal_msgs_msg_Status status_topic;
+    bool update_topic(abyssal_msgs_msg_Status& msg);
     // The last ms timestamps AP_DDS wrote/checked/published a status message
     uint64_t last_status_check_time_ms;
     uint64_t last_status_publish_time_ms;
     // last status values;
-    ardupilot_msgs_msg_Status last_status_msg_;
+    abyssal_msgs_msg_Status last_status_msg_;
     //! @brief Serialize the current status and publish to the IO stream(s)
     void write_status_topic();
 #endif // AP_DDS_STATUS_PUB_ENABLED
@@ -258,7 +259,7 @@ private:
 #endif // AP_DDS_VEL_CTRL_ENABLED
 #if AP_DDS_GLOBAL_POS_CTRL_ENABLED
     // incoming REP147 goal interface global position
-    static ardupilot_msgs_msg_GlobalPosition rx_global_position_control_topic;
+    static abyssal_msgs_msg_GlobalPosition rx_global_position_control_topic;
 #endif // AP_DDS_GLOBAL_POS_CTRL_ENABLED
 #if AP_DDS_DYNAMIC_TF_SUB_ENABLED
     // incoming transforms

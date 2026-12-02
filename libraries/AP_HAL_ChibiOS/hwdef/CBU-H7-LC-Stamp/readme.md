@@ -1,8 +1,9 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # H743 Stamp Flight Controller (& Low Cost)
 
 CBUnmanned H743 Stamp
 
-The [CBUnmanned H743 Stamp](https://cbunmanned.com/store) is a flight controller loosely based on the FMUv6 standards & is designed for low volume OEMs as a drop in way to add ArduPilot to their custom hardware builds. It is a part of CBUnmanned's wider ["Stamp" Eco-System](https://cbunmanned.com/), which brings together all the typical avionics hardware into a neat custom carrier PCB. Mounting footprints and symbols are available along with examples of basic usage on the [Wiki](https://wiki.cbunmanned.com/).
+The [CBUnmanned H743 Stamp](https://cbunmanned.com/store) is a flight controller loosely based on the FMUv6 standards & is designed for low volume OEMs as a drop in way to add Abyssal to their custom hardware builds. It is a part of CBUnmanned's wider ["Stamp" Eco-System](https://cbunmanned.com/), which brings together all the typical avionics hardware into a neat custom carrier PCB. Mounting footprints and symbols are available along with examples of basic usage on the [Wiki](https://wiki.cbunmanned.com/).
 
 A "Low Cost" version is available with a limited feature set.
 | Full Featured Stamp | Low Cost Stamp  |
@@ -52,7 +53,7 @@ A "Low Cost" version is available with a limited feature set.
 
 ## UART Mapping
 
-Ardupilot -> STM32
+Abyssal -> STM32
 
 - SERIAL0 -> USB
 
@@ -148,7 +149,7 @@ The Stamp requires a stable 5v supply input of at least 1.5A. This directly powe
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.
 
 A built in button can be used to activate DFU Mode by pressing during power up. The DFU Activate pin is broken out to allow remote mounting of this button if required.
 

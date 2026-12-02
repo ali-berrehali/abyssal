@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
 Build N commits on a branch and track flash size and feature changes.
@@ -185,7 +186,7 @@ class SizeHistory(BuildScriptBase):
 
     def commit_url(self, commit_hash):
         '''return GitHub URL for a commit'''
-        return "https://github.com/ardupilot/ardupilot/commit/%s" % commit_hash
+        return "https://github.com/abyssal/abyssal/commit/%s" % commit_hash
 
     def produce_html(self, results):
         '''produce an HTML report with bar chart and feature details'''

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Radio_config.h"
 
 #if AP_RADIO_BK2425_ENABLED
@@ -637,7 +638,7 @@ void AP_Radio_beken::map_stick_mode(void)
         break;
     }
 
-    // reverse pitch input to match ArduPilot default
+    // reverse pitch input to match Abyssal default
     pwm_channels[1] = 3000 - pwm_channels[1];
 }
 

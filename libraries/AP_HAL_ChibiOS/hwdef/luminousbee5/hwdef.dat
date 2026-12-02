@@ -173,7 +173,7 @@ DMA_PRIORITY TIM1_UP TIM1_CH4 TIM1_CH2
 PE15 MAG_CS CS
 
 # SPI device table. The DEVID values are chosen to match the PX4 port
-# of ArduPilot so users don't need to re-do their accel and compass calibrations
+# of Abyssal so users don't need to re-do their accel and compass calibrations
 # when moving to ChibiOS
 # SPIDEV ms5611_int  SPI2 DEVID3  BARO_CS    MODE3  20*MHZ  20*MHZ
 SPIDEV dps310      SPI2 DEVID3  BARO_CS           MODE3  5*MHZ  5*MHZ

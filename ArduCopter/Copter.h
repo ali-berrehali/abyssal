@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -28,16 +29,16 @@
 #include <AP_HAL/AP_HAL.h>
 
 // Common dependencies
-#include <AP_Common/AP_Common.h>            // Common definitions and utility routines for the ArduPilot libraries
+#include <AP_Common/AP_Common.h>            // Common definitions and utility routines for the Abyssal libraries
 #include <AP_Common/Location.h>             // Library having the implementation of location class         
 #include <AP_Param/AP_Param.h>              // A system for managing and storing variables that are of general interest to the system.
 #include <StorageManager/StorageManager.h>  // library for Management for hal.storage to allow for backwards compatible mapping of storage offsets to available storage
 
 // Application dependencies
-#include <AP_Logger/AP_Logger.h>            // ArduPilot Mega Flash Memory Library
-#include <AP_Math/AP_Math.h>                // ArduPilot Mega Vector/Matrix math Library
+#include <AP_Logger/AP_Logger.h>            // Abyssal Mega Flash Memory Library
+#include <AP_Math/AP_Math.h>                // Abyssal Mega Vector/Matrix math Library
 #include <AP_AccelCal/AP_AccelCal.h>        // interface and maths for accelerometer calibration
-#include <AP_AHRS/AP_AHRS.h>                                    // AHRS (Attitude Heading Reference System) interface library for ArduPilot
+#include <AP_AHRS/AP_AHRS.h>                                    // AHRS (Attitude Heading Reference System) interface library for Abyssal
 #include <AP_Mission/AP_Mission.h>                              // Mission command library
 #include <AP_Mission/AP_Mission_ChangeDetector.h>               // Mission command change detection library
 #include <AC_AttitudeControl/AC_AttitudeControl_Multi.h>        // Attitude control library
@@ -51,22 +52,22 @@
 #include <AC_WPNav/AC_WPNav.h>              // ArduCopter waypoint navigation library
 #include <AC_WPNav/AC_Loiter.h>             // ArduCopter Loiter Mode Library
 #include <AC_WPNav/AC_Circle.h>             // circle navigation library
-#include <AP_Declination/AP_Declination.h>  // ArduPilot Mega Declination Helper Library
+#include <AP_Declination/AP_Declination.h>  // Abyssal Mega Declination Helper Library
 #include <AP_RCMapper/AP_RCMapper.h>        // RC input mapping library
 #include <AP_BattMonitor/AP_BattMonitor.h>  // Battery monitor library
 #include <AP_LandingGear/AP_LandingGear.h>  // Landing Gear library
 #include <AC_InputManager/AC_InputManager.h>        // Pilot input handling library
 #include <AC_InputManager/AC_InputManager_Heli.h>   // Heli specific pilot input handling library
-#include <AP_Arming/AP_Arming.h>            // ArduPilot motor arming library
-#include <AP_SmartRTL/AP_SmartRTL.h>        // ArduPilot Smart Return To Launch Mode (SRTL) library
+#include <AP_Arming/AP_Arming.h>            // Abyssal motor arming library
+#include <AP_SmartRTL/AP_SmartRTL.h>        // Abyssal Smart Return To Launch Mode (SRTL) library
 #include <AP_TempCalibration/AP_TempCalibration.h>  // temperature calibration library
 #include <AC_AutoTune/AC_AutoTune_Multi.h>  // ArduCopter autotune library. support for autotune of multirotors.
 #include <AC_AutoTune/AC_AutoTune_Heli.h>   // ArduCopter autotune library. support for autotune of helicopters.
-#include <AP_Parachute/AP_Parachute.h>      // ArduPilot parachute release library
+#include <AP_Parachute/AP_Parachute.h>      // Abyssal parachute release library
 #include <AC_Sprayer/AC_Sprayer.h>          // Crop sprayer library
 #include <AP_Avoidance/AP_Avoidance.h>      // "ADSB" avoidance library
 #include <AP_ADSB/AP_ADSB.h>                // ADS-B RF based collision avoidance module library
-#include <AP_Proximity/AP_Proximity.h>      // ArduPilot proximity sensor library
+#include <AP_Proximity/AP_Proximity.h>      // Abyssal proximity sensor library
 #include <AC_PrecLand/AC_PrecLand_config.h>
 #include <AP_OpticalFlow/AP_OpticalFlow.h>
 #include <AP_Winch/AP_Winch_config.h>
@@ -367,7 +368,7 @@ private:
         bool unused_receiver_present;        // 10
         bool compass_mot;                    // 11 true if we are currently performing compassmot calibration
         bool motor_test;                     // 12 true if we are currently performing the motors test
-        bool initialised;                    // 13 true once the init_ardupilot function has completed.  Extended status to GCS is not sent until this completes
+        bool initialised;                    // 13 true once the init_abyssal function has completed.  Extended status to GCS is not sent until this completes
         bool land_complete_maybe;            // 14 true if we may have landed (less strict version of land_complete)
         bool throttle_zero;                  // 15 true if the throttle stick is at zero, debounced, determines if pilot intends shut-down when not using motor interlock
         bool system_time_set_unused;         // 16 true if the system time has been set from the GPS
@@ -1009,7 +1010,7 @@ private:
     void takeoff_check();
 
     // system.cpp
-    void init_ardupilot() override;
+    void init_abyssal() override;
     void startup_INS_ground();
     bool position_ok() const;
     bool ekf_has_absolute_position() const;

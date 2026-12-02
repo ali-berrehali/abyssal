@@ -1,4 +1,4 @@
-// Unix domain socket terminal for host-side ArduPilot tools. Renode's stock
+// Unix domain socket terminal for host-side Abyssal tools. Renode's stock
 // server terminal only accepts TCP port numbers.
 using System;
 using System.Collections.Concurrent;

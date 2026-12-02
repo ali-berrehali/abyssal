@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <AP_DDS/AP_DDS_config.h>
 
 #include "builtin_interfaces/msg/Time.h"
@@ -219,7 +220,7 @@ constexpr struct AP_DDS_Client::Topic_table AP_DDS_Client::topics[] = {
         .dr_id = uxrObjectId{.id=to_underlying(TopicIndex::LOCAL_AIRSPEED_PUB), .type=UXR_DATAREADER_ID},
         .topic_rw = Topic_rw::DataWriter,
         .topic_name = "airspeed",
-        .type_name = "ardupilot_msgs::msg::dds_::Airspeed_",
+        .type_name = "abyssal_msgs::msg::dds_::Airspeed_",
         .qos = {
             .durability = UXR_DURABILITY_VOLATILE,
             .reliability = UXR_RELIABILITY_BEST_EFFORT,
@@ -237,7 +238,7 @@ constexpr struct AP_DDS_Client::Topic_table AP_DDS_Client::topics[] = {
         .dr_id = uxrObjectId{.id=to_underlying(TopicIndex::LOCAL_RC_PUB), .type=UXR_DATAREADER_ID},
         .topic_rw = Topic_rw::DataWriter,
         .topic_name = "rc",
-        .type_name = "ardupilot_msgs::msg::dds_::Rc_",
+        .type_name = "abyssal_msgs::msg::dds_::Rc_",
         .qos = {
             .durability = UXR_DURABILITY_VOLATILE,
             .reliability = UXR_RELIABILITY_BEST_EFFORT,
@@ -345,7 +346,7 @@ constexpr struct AP_DDS_Client::Topic_table AP_DDS_Client::topics[] = {
         .dr_id = uxrObjectId{.id=to_underlying(TopicIndex::STATUS_PUB), .type=UXR_DATAREADER_ID},
         .topic_rw = Topic_rw::DataWriter,
         .topic_name = "status",
-        .type_name = "ardupilot_msgs::msg::dds_::Status_",
+        .type_name = "abyssal_msgs::msg::dds_::Status_",
         .qos = {
             .durability = UXR_DURABILITY_TRANSIENT_LOCAL,
             .reliability = UXR_RELIABILITY_RELIABLE,
@@ -417,7 +418,7 @@ constexpr struct AP_DDS_Client::Topic_table AP_DDS_Client::topics[] = {
         .dr_id = uxrObjectId{.id=to_underlying(TopicIndex::GLOBAL_POSITION_SUB), .type=UXR_DATAREADER_ID},
         .topic_rw = Topic_rw::DataReader,
         .topic_name = "cmd_gps_pose",
-        .type_name = "ardupilot_msgs::msg::dds_::GlobalPosition_",
+        .type_name = "abyssal_msgs::msg::dds_::GlobalPosition_",
         .qos = {
             .durability = UXR_DURABILITY_VOLATILE,
             .reliability = UXR_RELIABILITY_BEST_EFFORT,

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -17,7 +18,7 @@
    (eg iA6B, iA10) by Nicole Ashley <nicole@ashley.kiwi>.
 
    Originally based on work by Jan Verhulst:
-     https://github.com/ArduPilot/ardupilot/pull/16545
+     https://github.com/Abyssal/abyssal/pull/16545
 
    Libraries used for reference and inspiration:
 

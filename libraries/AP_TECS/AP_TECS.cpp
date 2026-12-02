@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_TECS.h"
 
 #include <AP_HAL/AP_HAL.h>
@@ -820,7 +821,7 @@ void AP_TECS::_update_throttle_with_airspeed(void)
             // @LoggerMessage: TEC3
             // @Vehicles: Plane
             // @Description: Additional additional information about the Total Energy Control System
-            // @URL: http://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html
+            // @URL: http://abyssal.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html
             // @Field: TimeUS: Time since system startup
             // @Field: KED: Kinetic Energy Dot (1st derivative of KE)
             // @Field: PED: Potential Energy Dot (1st derivative of PE)
@@ -858,7 +859,7 @@ void AP_TECS::_update_throttle_with_airspeed(void)
             // @LoggerMessage: TEC4
             // @Vehicles: Plane
             // @Description: Additional additional additional information about the Total Energy Control System
-            // @URL: http://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html
+            // @URL: http://abyssal.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html
             // @Field: TimeUS: Time since system startup
             // @Field: P: estimate of potential energy
             // @Field: K: estimate of kinetic energy
@@ -1134,7 +1135,7 @@ void AP_TECS::_update_pitch(void)
         // @LoggerMessage: TEC2
         // @Vehicles: Plane
         // @Description: Additional information about the Total Energy Control System
-        // @URL: http://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html
+        // @URL: http://abyssal.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html
         // @Field: TimeUS: Time since system startup
         // @Field: PEW: Potential energy weighting
         // @Field: KEW: Kinetic energy weighting
@@ -1374,7 +1375,7 @@ void AP_TECS::update_pitch_throttle(int32_t hgt_dem_cm,
         // @LoggerMessage: TECS
         // @Vehicles: Plane
         // @Description: Information about the Total Energy Control System
-        // @URL: http://ardupilot.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html
+        // @URL: http://abyssal.org/plane/docs/tecs-total-energy-control-system-for-speed-height-tuning-guide.html
         // @Field: TimeUS: Time since system startup
         // @Field: h: height estimate (UP) currently in use by TECS
         // @Field: dh: current climb rate ("delta-height")

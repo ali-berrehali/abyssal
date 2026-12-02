@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  *       Example of Filter library.
  *       Code by Randy Mackay and Jason Short. DIYDrones.com
@@ -27,7 +28,7 @@ butter50hz8_0 butter;
 void setup()
 {
     // introduction
-    hal.console->printf("ArduPilot ModeFilter library test ver 1.0\n\n");
+    hal.console->printf("Abyssal ModeFilter library test ver 1.0\n\n");
 
     // Wait for the serial connection
     hal.scheduler->delay(500);

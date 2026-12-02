@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Camera identity and MAVLink links
 
 AP_Camera supports native MAVLink cameras and cameras controlled through other
@@ -185,7 +186,7 @@ A GCS sends native camera commands to the discovered camera system/component IDs
 This includes zoom/focus, point/rectangle/stop tracking, message requests and
 message interval changes. The camera supplies the command result and capability
 flags. An addressed command is not translated into an FC camera command by the
-router. ArduPilot's existing mission/RC camera controls can independently use the
+router. Abyssal's existing mission/RC camera controls can independently use the
 configured backend.
 
 For thermal and tracking telemetry, the GCS requests the message or stream at the
@@ -219,7 +220,7 @@ On a broadcast link these cached replies may arrive alongside the original
 gimbal stream, with different sequence counters under the same identity.
 
 Capture status expires after three seconds without an update. Cached capture
-status also includes interval capture scheduled by ArduPilot. Until remote status
+status also includes interval capture scheduled by Abyssal. Until remote status
 is available, the native backend does not invent FC-owned capture status. It also
 does not emit the generic FC-owned settings or field-of-view messages for native
 cameras: those are obtained from the camera itself. Explicit FC requests are a

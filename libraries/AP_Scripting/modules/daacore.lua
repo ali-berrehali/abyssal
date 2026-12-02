@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
     The avoidance MECHANISM for planedaa.lua: "where can I safely go?"
 
@@ -87,7 +88,7 @@ function DAAcore.new(deps)
     local OBSTACLE_TYPE         = obstacles.OBSTACLE_TYPE
     local MAV_SEVERITY          = deps.MAV_SEVERITY
     local SCRIPT_NAME_SHORT     = DAAcore.SCRIPT_NAME_SHORT
-    -- ahrs, gcs, logger, fence and OAScripting are ArduPilot singletons: global in every chunk
+    -- ahrs, gcs, logger, fence and OAScripting are Abyssal singletons: global in every chunk
 
     -- the module helpers this file leans on, bound once so the sweep reaches them as
     -- upvalues rather than through a table on every probe

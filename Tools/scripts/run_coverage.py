@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 """
 Runs tests with gcov coverage support.
@@ -70,7 +71,7 @@ class CoverageRunner(object):
         print(formatted_text)
 
     def init_coverage(self, use_example=False) -> None:
-        """Initialize ArduPilot for coverage.
+        """Initialize Abyssal for coverage.
 
         This needs to be run with the binaries built.
         """
@@ -185,7 +186,7 @@ class CoverageRunner(object):
             sys.exit(1)
 
     def run_full(self, use_example=False) -> None:
-        """Run full coverage on maximum of ArduPilot binaries and test functions."""
+        """Run full coverage on maximum of Abyssal binaries and test functions."""
         self.progress("Running full test suite...")
         self.run_build()
         self.init_coverage()
@@ -323,9 +324,9 @@ if __name__ == '__main__':
                         help='Add examples to coverage.')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('-i', '--init', action='store_true',
-                       help='Initialise ArduPilot for coverage. It should be run after building the binaries.')
+                       help='Initialise Abyssal for coverage. It should be run after building the binaries.')
     group.add_argument('-f', '--full', action='store_true',
-                       help='Run ArduPilot full coverage. This will run all tests and example. It is really long.')
+                       help='Run Abyssal full coverage. This will run all tests and example. It is really long.')
     group.add_argument('-b', '--build', action='store_true',
                        help='Clean the build directory and build binaries for coverage.')
     group.add_argument('-u', '--update', action='store_true',

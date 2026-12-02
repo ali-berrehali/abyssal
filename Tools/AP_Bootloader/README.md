@@ -1,6 +1,7 @@
-# ArduPilot Bootloader
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# Abyssal Bootloader
 
-This is the bootloader used for STM32 boards for ArduPilot. To build
+This is the bootloader used for STM32 boards for Abyssal. To build
 the bootloader do this:
 
 ```bash

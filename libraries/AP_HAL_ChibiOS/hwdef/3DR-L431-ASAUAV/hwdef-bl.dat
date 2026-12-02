@@ -2,4 +2,4 @@ include ../3DR-L431/hwdef-bl.inc
 
 APJ_BOARD_ID AP_HW_3DR-ASAUAV
 
-define CAN_APP_NODE_NAME "org.ardupilot.3DR-L431-ASAUAV"
+define CAN_APP_NODE_NAME "org.abyssal.3DR-L431-ASAUAV"

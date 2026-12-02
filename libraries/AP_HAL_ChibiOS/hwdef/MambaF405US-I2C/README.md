@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Mamba Basic F405 Flight Controllers
 
 30x30: [Diatone](https://www.diatone.us/products/mamba-basic-f405-mk3-lite-flight-controlle)
@@ -82,5 +83,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

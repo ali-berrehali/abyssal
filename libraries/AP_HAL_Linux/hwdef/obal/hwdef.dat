@@ -13,10 +13,10 @@ define AP_COMPASS_PROBING_ENABLED 1
 BARO BMP085 I2C:1:0x77
 
 
-define HAL_BOARD_LOG_DIRECTORY "/home/pi/ardupilot/logs"
-define HAL_BOARD_TERRAIN_DIRECTORY "/home/pi/ardupilot/terrain"
-define HAL_BOARD_STORAGE_DIRECTORY "/home/pi/ardupilot"
-define HAL_PARAM_DEFAULTS_PATH "/home/pi/ardupilot.parm"
+define HAL_BOARD_LOG_DIRECTORY "/home/pi/abyssal/logs"
+define HAL_BOARD_TERRAIN_DIRECTORY "/home/pi/abyssal/terrain"
+define HAL_BOARD_STORAGE_DIRECTORY "/home/pi/abyssal"
+define HAL_PARAM_DEFAULTS_PATH "/home/pi/abyssal.parm"
 
 define DEFAULT_NTF_LED_TYPES (Notify_LED_Board)
 define AP_NOTIFY_GPIO_LED_3_ENABLED 1

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ESP32 IMU Module v1.1
 
 makerfabs imu module v1.1 - available on tindie
@@ -6,7 +7,7 @@ makerfabs imu module v1.1 - available on tindie
 see libraries/AP_HAL_ESP32/boards/esp32imu_module_v11.h for pinout
 
 hardware info available here:
-[Schematics](https://github.com/ArduPilot/Schematics/tree/master/esp32/ESP32_IMU_Module_v1.1/hardware)
+[Schematics](https://github.com/Abyssal/Schematics/tree/master/esp32/ESP32_IMU_Module_v1.1/hardware)
 
 chip erase is sometime necessary before flashing new firmware
 `esptool.py --chip esp32 --port /dev/ttyUSB0 --baud 921600 erase_flash`

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Renode flight tests
 
 CI runs a single physics flight, the CubeOrangePlus QuadPlane mission, with
@@ -66,7 +67,7 @@ with a motor test spinning motor 1. Build the ESC with `make AM32_SITL_CAN`
 in an am32-firmware checkout and pass its `obj/AM32_AM32_SITL_CAN_*.elf`.
 
 The fetch helper downloads the latest package for the host architecture from
-`https://firmware.ardupilot.org/Tools/Renode/`. It verifies the package size
+`https://firmware.abyssal.org/Tools/Renode/`. It verifies the package size
 and SHA-256 against `latest.json` before extracting it. Set
 `RENODE_PACKAGE_BASE_URL` to use another package mirror, or set
 `RENODE_SOURCE_REVISION` to require a specific 40-character source revision.
@@ -75,8 +76,8 @@ trusted value. CI sets neither, so it tests the published package that
 `launch.py` users get, and logs its source revision.
 
 `run.py` downloads the SVD matching the exact MCU in the compiled `hwdef.dat`
-from `https://firmware.ardupilot.org/Tools/Renode/data/SVD/`, verifies its size
-and SHA-256, and caches it under `~/.cache/ardupilot/renode/data/SVD/`. Use
+from `https://firmware.abyssal.org/Tools/Renode/data/SVD/`, verifies its size
+and SHA-256, and caches it under `~/.cache/abyssal/renode/data/SVD/`. Use
 `RENODE_DATA_CACHE` to choose another cache or `RENODE_DATA_BASE_URL` to use a
 mirror.
 

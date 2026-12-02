@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -138,7 +139,7 @@ AC_Avoid::AC_Avoid()
 void AC_Avoid::convert_params()
 {
 #if AP_AVOIDANCE_ALTHOLD_ENABLED
-    // PARAMETER_CONVERSION - Added: Feb-2026 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Feb-2026 for Abyssal-4.7
 
     // exit immediately if ANG_MAX has already been configured
     if (_angle_max_deg.configured()) {

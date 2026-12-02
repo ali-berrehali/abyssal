@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
@@ -181,7 +182,7 @@ def _validate_geometry(path, size, fat_bits, sectors_per_cluster):
 
 
 def create_image(path, size, fat_bits=32, sectors_per_cluster=None,
-                 label='ARDUPILOT'):
+                 label='ABYSSAL'):
     """Create a persistent sparse FAT image without replacing existing state."""
     path = Path(path)
     if path.exists():

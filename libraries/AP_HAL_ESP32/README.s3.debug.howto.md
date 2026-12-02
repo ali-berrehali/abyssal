@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ESP32 's3' Debugging Guide
 
 The ESP32 's3' variant has some built-in debug capabilities for using 'gdb' but has a few quirks.
@@ -6,7 +7,7 @@ This document is written for a "dev" machine running Ubuntu or similar Linux, an
 
 ## Setup
 
-1. Open **four terminal windows**. You will use all four. Make "ardupilot" the current directory in all four.
+1. Open **four terminal windows**. You will use all four. Make "abyssal" the current directory in all four.
 
 2. In any of the windows, run the following commands to install the ESP-IDF:
 
@@ -43,7 +44,7 @@ We'll be using the 4 windows for the following tasks:
 - **Window C** - Running gdb to debug the target device:
 
     ```bash
-    xtensa-esp32s3-elf-gdb ./build/esp32s3empty/esp-idf_build/ardupilot.elf
+    xtensa-esp32s3-elf-gdb ./build/esp32s3empty/esp-idf_build/abyssal.elf
     ```
 
 - **Window D** - Running "mavproxy" or a similar tool to monitor the console output of the target device and see what it's "doing":
@@ -76,7 +77,7 @@ You will see a `(gdb)` prompt, and you can type "help" to see the commands `gdb`
 
 In this window, run the above-mentioned `mavproxy` command to monitor the console output of the target device.
 
-You should look to get hints about what the board is doing in this screen. It shows you bootup messages being emitted from `ardupilot` if you start or restart it *immediately* after the `--upload` command finishes in window A. If you wait a few seconds, you will miss the bootup messages, and you will need to stop and restart the firmware to see them again. If it says this... then it's telling you that the BOOTLOADER is running, not the main firmware:
+You should look to get hints about what the board is doing in this screen. It shows you bootup messages being emitted from `abyssal` if you start or restart it *immediately* after the `--upload` command finishes in window A. If you wait a few seconds, you will miss the bootup messages, and you will need to stop and restart the firmware to see them again. If it says this... then it's telling you that the BOOTLOADER is running, not the main firmware:
 
 ```plaintext
 rst:0x15 (USB_UART_CHIP_RESET),boot:0x0 (DOWNLOAD(USB/UART0))

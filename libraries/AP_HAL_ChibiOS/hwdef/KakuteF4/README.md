@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # KakuteF4 AIO Flight Controller
 
 The [KakuteF4 AIO](http://www.holybro.com/product/47) is a flight controller produced by [Holybro](http://www.holybro.com).
@@ -53,7 +54,7 @@ The KakuteF4 supports OSD using OSD_TYPE 1 (MAX7456 driver).
 The KakuteF4 supports up to 4 PWM outputs. The pads for motor output
 M1 to M4 on the above diagram are for the 4 outputs. All 4 outputs
 support DShot as well as all PWM types. The M5 and M6 outputs are not
-currently available with ArduPilot.
+currently available with Abyssal.
 
 The PWM is in 2 groups:
 
@@ -92,5 +93,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

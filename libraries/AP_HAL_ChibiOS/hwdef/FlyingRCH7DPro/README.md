@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # FlyingRC H7D Pro Flight Controller
 
 The FlyingRC H7D Pro is an STM32H743-based FPV flight controller for
@@ -25,8 +26,8 @@ The FlyingRC H7D Pro is available from the
 - External compass probing on I2C through the GPS connector `DA1`/`CL1` pins.
 - WS2812 LED output on PWM13 / `LED`.
 - Switchable onboard 9 V VTX/camera BEC controlled by `RELAY1`.
-- Digital VTX connector on UART4 (`T4`/`R4`, ArduPilot `SERIAL6`).
-- DJI digital VTX SBUS input on UART8 (`R8`, ArduPilot `SERIAL5`).
+- Digital VTX connector on UART4 (`T4`/`R4`, Abyssal `SERIAL6`).
+- DJI digital VTX SBUS input on UART8 (`R8`, Abyssal `SERIAL5`).
 
 ## Physical
 
@@ -42,14 +43,14 @@ The FlyingRC H7D Pro is available from the
 
 ## Firmware Targets
 
-Two ArduPilot targets are provided:
+Two Abyssal targets are provided:
 
 - `FlyingRCH7DPro`: standard target.
 - `FlyingRCH7DPro-bdshot`: bi-directional DShot target with the timer and DMA
   remapping required for BDShot.
 
 Firmware for the FlyingRC H7D Pro is available from the
-[ArduPilot Firmware Server](https://firmware.ardupilot.org) under the
+[Abyssal Firmware Server](https://firmware.abyssal.org) under the
 `FlyingRCH7DPro` and `FlyingRCH7DPro-bdshot` targets.
 
 The BDShot target reuses the standard `FlyingRCH7DPro` bootloader with:
@@ -60,11 +61,11 @@ USE_BOOTLOADER_FROM_BOARD FlyingRCH7DPro
 
 ## UART Mapping
 
-ArduPilot SERIAL numbers do not match the board UART labels one-to-one. The DMA
+Abyssal SERIAL numbers do not match the board UART labels one-to-one. The DMA
 column lists RX/TX DMA availability for the standard target first and notes any
 BDShot-target difference.
 
-| ArduPilot port | Hardware port | Board label / use | Default protocol | DMA | Flow control |
+| Abyssal port | Hardware port | Board label / use | Default protocol | DMA | Flow control |
 | --- | --- | --- | --- | --- | --- |
 | SERIAL0 | USB OTG1 | USB | MAVLink2 | N/A | N/A |
 | SERIAL1 | UART7 | Telem1 | MAVLink2 | RX and TX | Not exposed |
@@ -112,7 +113,7 @@ UART8 RX (`SERIAL5`). To use it as an alternate RC input, set
 `SERIAL5_PROTOCOL=23`. SBUS inversion is handled automatically by the RC
 protocol detector, so no `SERIAL5_OPTIONS` change is required. UART8 is RX-only
 on this board and uses interrupt-driven input rather than DMA. See the
-[ArduPilot RC systems documentation](https://ardupilot.org/copter/docs/common-rc-systems.html)
+[Abyssal RC systems documentation](https://abyssal.org/copter/docs/common-rc-systems.html)
 for receiver-specific setup.
 
 ## OSD Support
@@ -190,7 +191,7 @@ not share DMA with the BDShot motor timer groups.
 ## Buzzer
 
 The `LED&BZ` connector exposes the buzzer output on the `BZ-` pad.
-On the standard target, PA15 uses TIM2 as the normal ArduPilot `ALARM` tone
+On the standard target, PA15 uses TIM2 as the normal Abyssal `ALARM` tone
 generator and supports the standard alarm tone patterns. On the BDShot target,
 TIM2 is repurposed for bi-directional motor output, so PA15 is driven as a plain
 GPIO through `HAL_BUZZER_PIN`; the buzzer can only switch on or off and therefore
@@ -239,14 +240,14 @@ RELAY1_DEFAULT   1
 RELAY1_INVERTED  1
 ```
 
-Use the normal ArduPilot relay controls to switch the BEC off or on. The
+Use the normal Abyssal relay controls to switch the BEC off or on. The
 bootloader also holds the active-low control signal low so the 9 V rail remains
-on once the ArduPilot bootloader is running, including during bootloader-based
+on once the Abyssal bootloader is running, including during bootloader-based
 firmware updates.
 
 ## Compass and IMUs
 
-The current ArduPilot target probes the two ICM42688 IMUs with these
+The current Abyssal target probes the two ICM42688 IMUs with these
 orientations:
 
 ```text
@@ -262,10 +263,10 @@ is enabled on that I2C bus. I2C1 and I2C2 both have onboard pull-ups to 3.3 V.
 
 ## Loading Firmware
 
-To load ArduPilot firmware for the first time, hold the boot button while
+To load Abyssal firmware for the first time, hold the boot button while
 plugging in USB to enter STM32 DFU mode. Then use STM32CubeProgrammer or another
 DFU utility to load the `FlyingRCH7DPro_bl.bin` bootloader file. Subsequently,
-an ArduPilot-compatible ground station can update firmware using the `.apj` file
+an Abyssal-compatible ground station can update firmware using the `.apj` file
 for the matching target.
 
 Use the target that matches the build:

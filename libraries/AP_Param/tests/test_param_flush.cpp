@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #define AP_PARAM_VEHICLE_NAME testvehicle
 
 #include <AP_gtest.h>
@@ -51,7 +52,7 @@ public:
     AP_Param param_loader{var_info};
 
 protected:
-    void init_ardupilot() override {}
+    void init_abyssal() override {}
     const AP_UInt32 &get_log_bitmask() override
     {
         return unused_log_bitmask;

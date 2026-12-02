@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Parameter Lockdown Script
 
 ## Description
@@ -6,18 +7,18 @@ This Lua script adds a safety-focused layer to MAVLink parameter setting. When e
 
 This is especially useful in scenarios where parameter integrity is critical (e.g., automated testing, payload-hosted GCS systems, or shared telemetry environments).
 
-When enabled, the script disables ArduPilot's default GCS handling for parameter writes and takes over that responsibility with additional filtering.
+When enabled, the script disables Abyssal's default GCS handling for parameter writes and takes over that responsibility with additional filtering.
 
 ## How It Works
 
 - Intercepts MAVLink `PARAM_SET` messages targeted at the vehicle.
 - Validates that the parameter ID is in the whitelist.
 - Only whitelisted parameters will be updated.
-- Dynamically toggles ArduPilot’s `gcs:set_allow_param_set()` based on enable state.
+- Dynamically toggles Abyssal’s `gcs:set_allow_param_set()` based on enable state.
 
 ## Requirements
 
-- ArduPilot 4.7 or later with Lua scripting enabled (`SCR_ENABLE = 1`)
+- Abyssal 4.7 or later with Lua scripting enabled (`SCR_ENABLE = 1`)
 - copy the script to the vehicle autopilot's "scripts" directory
 - The script must be placed in appropriate directories:
 
@@ -67,10 +68,10 @@ Example output:
 
 - Only handles `PARAM_SET` messages (not `PARAM_REQUEST_*`).
 - The parameter whitelist is hardcoded; changes require script edits.
-- ArduPilot must support the `gcs:set_allow_param_set()` interface.
+- Abyssal must support the `gcs:set_allow_param_set()` interface.
 - parameter upload via FTP is denied when this script is running
 
 ## Author
 
-[Contributed via PR #29989](https://github.com/ArduPilot/ardupilot/pull/29989)  
+[Contributed via PR #29989](https://github.com/Abyssal/abyssal/pull/29989)  
 May 2025

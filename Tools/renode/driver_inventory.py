@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
-"""Inventory ArduPilot I2C/UART drivers and validate Renode coverage."""
+"""Inventory Abyssal I2C/UART drivers and validate Renode coverage."""
 
 import argparse
 import json
@@ -527,7 +528,7 @@ def inventory(root):
 
 def print_report(result):
     probes = result['hwdef_i2c_probes']
-    print('ArduPilot Renode peripheral-driver inventory')
+    print('Abyssal Renode peripheral-driver inventory')
     print('  attachable catalog: %u devices' % len(result['catalog']))
     print('  direct I2C source candidates: %u' %
           len(result['direct_i2c_sources']))
@@ -564,7 +565,7 @@ def main(argv=None):
     parser.add_argument(
         '--root', type=Path,
         default=Path(__file__).resolve().parents[2],
-        help='ArduPilot repository root')
+        help='Abyssal repository root')
     parser.add_argument('--json', action='store_true',
                         help='write the complete inventory as JSON')
     parser.add_argument('--check', action='store_true',

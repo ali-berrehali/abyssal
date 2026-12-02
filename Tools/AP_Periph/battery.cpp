@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Periph.h"
 
 #if AP_PERIPH_BATTERY_ENABLED
@@ -87,7 +88,7 @@ void AP_Periph_FW::can_battery_update(void)
         pkt.model_instance_id = i+1;
 
 #if !defined(HAL_PERIPH_BATTERY_SKIP_NAME)
-        // example model_name: "org.ardupilot.ap_periph SN 123"
+        // example model_name: "org.abyssal.ap_periph SN 123"
         hal.util->snprintf((char*)pkt.model_name.data, sizeof(pkt.model_name.data), "%s %ld", AP_PERIPH_BATTERY_MODEL_NAME, (long int)serial_number);
         pkt.model_name.len = strnlen((char*)pkt.model_name.data, sizeof(pkt.model_name.data));
 #endif //defined(HAL_PERIPH_BATTERY_SKIP_NAME)

@@ -1,4 +1,5 @@
--- get GPS data from ardupilot's native bindings then resynthesize into a
+-- Copyright (C) 2026 Ali Berrehail
+-- get GPS data from abyssal's native bindings then resynthesize into a
 -- virtual NMEA GPS and feed back through the serial device sim bindings.
 -- demonstrates the bindings and provides the opportunity for script-controlled
 -- tampering and other such activities.
@@ -19,7 +20,7 @@ if not ser_device then
 end
 
 function convert_coord(coord, dir)
-  -- convert ardupilot degrees*1e7 to NMEA degrees + decimal minutes + dir.
+  -- convert abyssal degrees*1e7 to NMEA degrees + decimal minutes + dir.
   -- the first character of dir is used if the coordinate is positive,
   -- the second if negative.
 
@@ -39,7 +40,7 @@ function convert_coord(coord, dir)
 end
 
 function convert_time(time_week, time_week_ms)
-  -- convert ardupilot GPS time to NMEA UTC date/time strings
+  -- convert abyssal GPS time to NMEA UTC date/time strings
 
   -- GPS week 1095 starts on Dec 31 2000
   local seconds_per_week = uint32_t(86400*7)
@@ -95,7 +96,7 @@ function convert_time(time_week, time_week_ms)
 end
 
 function get_gps_data(instance)
-  -- get GPS data from ardupilot scripting bindings in native format
+  -- get GPS data from abyssal scripting bindings in native format
   local data = {
     hdop = gps:get_hdop(instance),
     time_week_ms = gps:time_week_ms(instance),
@@ -113,7 +114,7 @@ function get_gps_data(instance)
 end
 
 function arrange_nmea(data)
-  -- convert ardupilot data entries to NMEA-compatible format
+  -- convert abyssal data entries to NMEA-compatible format
   local ts_date, ts_time = convert_time(data.time_week, data.time_week_ms)
 
   return {
@@ -160,7 +161,7 @@ function update()
 
     if ser_device:writestring(rmc) ~= #rmc 
         or ser_device:writestring(gga) ~= #gga then
-      error("overflow, ardupilot is not processing the data, check config!")
+      error("overflow, abyssal is not processing the data, check config!")
     end
   end
 

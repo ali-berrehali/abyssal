@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # JPilot-C
 
 Autopilot board for small UAV.
@@ -139,7 +140,7 @@ Channels within the same group need to use the same output rate. If any channel 
 
 ## RC Input
 
-Any of the serial ports can be used for a bidirectional RC connection. Change its `SERIALx_PROTOCOL` to "23" and follow the instructions in [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) to other setup info for the RC system being used.
+Any of the serial ports can be used for a bidirectional RC connection. Change its `SERIALx_PROTOCOL` to "23" and follow the instructions in [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) to other setup info for the RC system being used.
 
 ## Battery Monitoring
 
@@ -170,6 +171,6 @@ JPilot-C does not have a builtin compass, but you can attach an external compass
 
 ## Firmware
 
-Firmware for JPilot-C can be found [here](https://firmware.ardupilot.org) in sub-folders labeled "JPilot-C".
+Firmware for JPilot-C can be found [here](https://firmware.abyssal.org) in sub-folders labeled "JPilot-C".
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of xxxxxx.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of xxxxxx.apj firmware files with any Abyssal compatible ground station.

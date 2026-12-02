@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Blimp.h"
 
 #if HAL_LOGGING_ENABLED
@@ -308,7 +309,7 @@ const struct LogStructure Blimp::log_structure[] = {
 
     // @LoggerMessage: PTUN
     // @Description: Parameter Tuning information
-    // @URL: https://ardupilot.org/blimp/docs/tuning.html#in-flight-tuning
+    // @URL: https://abyssal.org/blimp/docs/tuning.html#in-flight-tuning
     // @Field: TimeUS: Time since system startup
     // @Field: Param: Parameter being tuned
     // @Field: TunVal: Normalized value used inside tuning() function

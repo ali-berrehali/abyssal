@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -53,7 +54,7 @@ bool AP_EFI_Currawong_ECU::handle_message(AP_HAL::CANFrame &frame)
 {
     bool valid  = true;
 
-    // There are differences between Ardupilot EFI_State and types/scaling of Piccolo packets.
+    // There are differences between Abyssal EFI_State and types/scaling of Piccolo packets.
     // First decode to Piccolo structs, and then store the data we need in internal_state with any scaling required.
 
     // Structs to decode Piccolo messages into

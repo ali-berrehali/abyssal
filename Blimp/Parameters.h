@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #define AP_PARAM_VEHICLE_NAME blimp
@@ -121,18 +122,18 @@ public:
 
         // 110: Telemetry control
         //
-        k_param_gcs0_unused = 110,        // unused in ArduPilot-4.7
-        k_param_gcs1_unused,              // unused in ArduPilot-4.7
+        k_param_gcs0_unused = 110,        // unused in Abyssal-4.7
+        k_param_gcs1_unused,              // unused in Abyssal-4.7
         k_param_sysid_this_mav_old,
         k_param_sysid_my_gcs_old,
-        k_param_telem_delay_old,          // used for conversion in ArduPilot-4.7
-        k_param_gcs2_unused,              // unused in ArduPilot-4.7
+        k_param_telem_delay_old,          // used for conversion in Abyssal-4.7
+        k_param_gcs2_unused,              // unused in Abyssal-4.7
         k_param_serial_manager_old,
-        k_param_gcs3_unused,              // unused in ArduPilot-4.7
+        k_param_gcs3_unused,              // unused in Abyssal-4.7
         k_param_gcs_pid_mask,
-        k_param_gcs4_unused,              // unused in ArduPilot-4.7
-        k_param_gcs5_unused,              // unused in ArduPilot-4.7
-        k_param_gcs6_unused,              // unused in ArduPilot-4.7
+        k_param_gcs4_unused,              // unused in Abyssal-4.7
+        k_param_gcs5_unused,              // unused in Abyssal-4.7
+        k_param_gcs6_unused,              // unused in Abyssal-4.7
 
         //
         // 135 : reserved for Solo until features merged with master

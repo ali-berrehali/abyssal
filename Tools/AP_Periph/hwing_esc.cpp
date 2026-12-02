@@ -1,6 +1,7 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   ESC Telemetry for Hobbywing Pro 80A HV ESC. This will be
-  incorporated into a broader ESC telemetry library in ArduPilot
+  incorporated into a broader ESC telemetry library in Abyssal
   master in the future
 
   This protocol only allows for one ESC per UART RX line, so using a

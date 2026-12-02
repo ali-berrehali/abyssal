@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  *       Example of RC_Channel library.
  *       Based on original sketch by Jason Short. 2010
@@ -62,7 +63,7 @@ static void print_radio_values();
 
 void setup()
 {
-    hal.console->printf("ArduPilot RC Channel test\n");
+    hal.console->printf("Abyssal RC Channel test\n");
 
 #if HAL_WITH_IO_MCU
     BoardConfig.init();

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
@@ -18,8 +19,8 @@ import urllib.request
 
 from pathlib import Path
 
-MANIFEST_URL = 'https://firmware.ardupilot.org/manifest.json.gz'
-FIRMWARE_HOST = 'firmware.ardupilot.org'
+MANIFEST_URL = 'https://firmware.abyssal.org/manifest.json.gz'
+FIRMWARE_HOST = 'firmware.abyssal.org'
 MAX_MANIFEST_DOWNLOAD = 16 * 1024 * 1024
 MAX_MANIFEST_SIZE = 128 * 1024 * 1024
 MAX_FIRMWARE_SIZE = 128 * 1024 * 1024
@@ -29,8 +30,8 @@ SAFE_COMPONENT_RE = re.compile(r'^[A-Za-z0-9_.+-]+$')
 def default_cache():
     root = os.environ.get('XDG_CACHE_HOME')
     if root:
-        return Path(root).expanduser() / 'ardupilot' / 'renode' / 'firmware'
-    return Path.home() / '.cache' / 'ardupilot' / 'renode' / 'firmware'
+        return Path(root).expanduser() / 'abyssal' / 'renode' / 'firmware'
+    return Path.home() / '.cache' / 'abyssal' / 'renode' / 'firmware'
 
 
 def _read_limited(response, maximum, progress=None):

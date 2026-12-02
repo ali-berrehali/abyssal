@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Drone Ping-Pong Code
 
 This script makes the drone go forward and backward a defined distance and number of times.
@@ -25,7 +26,7 @@ This script makes the drone go forward and backward a defined distance and numbe
 ## Understand the code
 
 First, there is a comment explaining what the code is about and how it works. Then, the local variables that will be used are declared.
- The `copter_guided_mode_num` and `copter_land_mode_num` are standard numbers, defined by ArduPilot, for the Guided and Land flight modes, respectively. The other variables are user-defined settings according to the desired behavior, as indicated in the comments in front of each one.
+ The `copter_guided_mode_num` and `copter_land_mode_num` are standard numbers, defined by Abyssal, for the Guided and Land flight modes, respectively. The other variables are user-defined settings according to the desired behavior, as indicated in the comments in front of each one.
 
 ```lua
 -- This script makes the drone go forward and backward at a defined distance and number of times.

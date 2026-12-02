@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -40,7 +41,7 @@ void AP_RangeFinder_MAVLink::handle_msg(const mavlink_message_t &msg)
             // MAVLink's 0 means invalid/unset, so we map it to -1
             signal_quality = RangeFinder::SIGNAL_QUALITY_UNKNOWN;
         } else if (signal_quality == 1) {
-            // Map 1 to 0 as that is what ardupilot uses as the worst signal quality
+            // Map 1 to 0 as that is what abyssal uses as the worst signal quality
             signal_quality = RangeFinder::SIGNAL_QUALITY_MIN;
         }
     }

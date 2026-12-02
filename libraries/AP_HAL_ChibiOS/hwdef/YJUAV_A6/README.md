@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # A6 Flight Controller
 
 The A6 flight controller is manufactured and sold by [YJUAV](http://www.yjuav.net).
@@ -206,7 +207,7 @@ The A6 flight controller built-in industrial-grade electronic compass chip RM310
 
 All 14 PWM channels can be used for GPIO functions (relays, buttons, RPM etc).
 
-The pin numbers for these PWM channels in ArduPilot are shown below:
+The pin numbers for these PWM channels in Abyssal are shown below:
 
 | PWM Channels | Pin  | PWM Channels | Pin  |
 | ------------ | ---- | ------------ | ---- |
@@ -237,4 +238,4 @@ The compiled firmware is located in folder **"build/YJUAV_A6/bin/arducopter.apj"
 
 ## Loading Firmware
 
-The A6 flight controller comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The A6 flight controller comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.

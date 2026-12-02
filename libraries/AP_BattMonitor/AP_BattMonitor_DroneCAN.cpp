@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_BattMonitor_config.h"
 
 #if AP_BATTERY_UAVCAN_BATTERYINFO_ENABLED

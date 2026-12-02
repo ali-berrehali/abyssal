@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -2352,7 +2353,7 @@ bool AP_Param::parse_param_line(char *line, char **vname, float &value, bool &re
 
 #if CONFIG_HAL_BOARD == HAL_BOARD_SITL
     // Workaround to prevent FORMAT_VERSION in param file resulting in invalid
-    // EEPROM. For details, see: https://github.com/ArduPilot/ardupilot/issues/15579
+    // EEPROM. For details, see: https://github.com/Abyssal/abyssal/issues/15579
     if (strcmp(pname, "FORMAT_VERSION") == 0) {
         ::printf("Warning: Ignoring FORMAT_VERSION in param file\n");
         return false;

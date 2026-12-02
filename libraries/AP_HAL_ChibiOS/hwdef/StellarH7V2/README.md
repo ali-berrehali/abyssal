@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # StellarH7V2 Flight Controller
 
 [Stingbee](https://stingbee.com.ua/flight_controllers/stellarh7v2)
@@ -55,17 +56,17 @@ StellarH7V2 supports 1x CAN bus and 1x I2C bus
 
 ## RC Input
 
-The default RC input is configured on the UART4 RX4 input and can be used for all ArduPilot supported unidirectional receiver protocols.
+The default RC input is configured on the UART4 RX4 input and can be used for all Abyssal supported unidirectional receiver protocols.
 
 - PPM is not supported.
 - SBUS/DSM/SRXL connects to the RX4 pin.
-- FPort requires connection to TX4 and [SERIAL4_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial4-options-serial4-options) set to "7". See [FPort receivers](https://ardupilot.org/copter/docs/common-FPort-receivers.html).
+- FPort requires connection to TX4 and [SERIAL4_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial4-options-serial4-options) set to "7". See [FPort receivers](https://abyssal.org/copter/docs/common-FPort-receivers.html).
 - CRSF also requires a TX4 connection, in addition to RX4, and automatically provides telemetry.
-- SRXL2 requires a connection to TX4 and automatically provides telemetry. Set [SERIAL4_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial4-options-serial4-options) to "4".
+- SRXL2 requires a connection to TX4 and automatically provides telemetry. Set [SERIAL4_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial4-options-serial4-options) to "4".
 
 ## OSD Support
 
-StellarH7V2 supports using its internal OSD using OSD_TYPE 1 (MAX7456 driver). Simultaneous DisplayPort OSD operation  is preconfigured on SERIAL 6 but requires OSD_TYPE2 = 5. See [MSP OSD](https://ardupilot.org/copter/docs/common-msp-osd-overview-4.2.html) for more info.
+StellarH7V2 supports using its internal OSD using OSD_TYPE 1 (MAX7456 driver). Simultaneous DisplayPort OSD operation  is preconfigured on SERIAL 6 but requires OSD_TYPE2 = 5. See [MSP OSD](https://abyssal.org/copter/docs/common-msp-osd-overview-4.2.html) for more info.
 
 ## PWM Output
 
@@ -102,7 +103,7 @@ StellarH7V2 does not have a built-in compass, but you can attach an external com
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled StellarH7V2.
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled StellarH7V2.
 
 Initial firmware load can be done with DFU by plugging in USB with the
 boot button pressed. Then you should load the "ardu*_with_bl.hex" firmware, using your favourite DFU loading tool. eg STM32CubeProgrammer

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
@@ -24,9 +25,9 @@ class FirmwareVersionType(enum.Enum):
     def get_release(version: int) -> str:
         """
         Return the closest release type for a given version type, going down.
-        This is required because it is common in ardupilot to increase the version type
+        This is required because it is common in abyssal to increase the version type
         for successive betas, such as here:
-        https://github.com/ArduPilot/ardupilot/blame/8890c44370a7cf27d5efc872ef6da288ae3bc41f/ArduCopter/version.h#L12
+        https://github.com/Abyssal/abyssal/blame/8890c44370a7cf27d5efc872ef6da288ae3bc41f/ArduCopter/version.h#L12
         """
         for release in reversed(FirmwareVersionType):
             if version >= release.value:
@@ -257,7 +258,7 @@ if __name__ == "__main__":
         "-f",
         dest="file",
         required=True,
-        help="File that contains a valid ardupilot firmware in ELF format.",
+        help="File that contains a valid abyssal firmware in ELF format.",
     )
     parser.add_argument(
         "--expected-hash",

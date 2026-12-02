@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 AP_FLAKE8_CLEAN
 '''
@@ -446,7 +447,7 @@ def asan_log_filepath(binary, model):
 
 
 def kill_screen_gdb():
-    cmd = ["screen", "-X", "-S", "ardupilot-gdb", "quit"]
+    cmd = ["screen", "-X", "-S", "abyssal-gdb", "quit"]
     subprocess.Popen(cmd)
 
 
@@ -641,7 +642,7 @@ def start_SITL(binary,
             if disable_breakpoints:
                 f.write("disable\n")
             f.close()
-            run_cmd('screen -d -m -S ardupilot-gdbserver '
+            run_cmd('screen -d -m -S abyssal-gdbserver '
                     'bash -c "gdb -x /tmp/x.gdb"')
     elif gdb:
         f = open("/tmp/x.gdb", "w")
@@ -663,7 +664,7 @@ def start_SITL(binary,
                         '-L', '-Logfile', 'gdb.log',
                         '-d',
                         '-m',
-                        '-S', 'ardupilot-gdb',
+                        '-S', 'abyssal-gdb',
                         'gdb', '--cd', os.getcwd(), '-x', '/tmp/x.gdb', binary, '--args'])
     elif strace:
         cmd.append("strace")
@@ -772,7 +773,7 @@ def start_SITL(binary,
         subprocess.Popen(cmd, cwd=cwd)
         atexit.register(kill_screen_gdb)
         # we are expected to return a pexpect wrapped around the
-        # stdout of the ArduPilot binary.  Not going to happen until
+        # stdout of the Abyssal binary.  Not going to happen until
         # AP gets a redirect-stdout-to-filehandle option.  So, in the
         # meantime, return a dummy:
         return pexpect.spawn("true", ["true"],
@@ -814,7 +815,7 @@ def start_SITL(binary,
         # connection" is never going to appear on xterm's output.
         # ... so let's give it another magic second.
         time.sleep(1)
-        # TODO: have a SITL-compiled ardupilot able to have its
+        # TODO: have a SITL-compiled abyssal able to have its
         # console on an output fd.
     else:
         child.expect('Waiting for ', timeout=300)
@@ -1081,7 +1082,7 @@ def constrain(value, minv, maxv):
 
 
 def load_local_module(fname):
-    """load a python module from within the ardupilot tree"""
+    """load a python module from within the abyssal tree"""
     fname = os.path.join(topdir(), fname)
     import importlib.util
     spec = importlib.util.spec_from_file_location("local_module", fname)

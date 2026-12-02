@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is part of Cleanflight and Betaflight.
  *
@@ -72,7 +73,7 @@
 #define CLEANFLIGHT_IDENTIFIER "CLFL"
 #define INAV_IDENTIFIER "INAV"
 #define RACEFLIGHT_IDENTIFIER "RCFL"
-#define ARDUPILOT_IDENTIFIER "ARDU"
+#define ABYSSAL_IDENTIFIER "ARDU"
 
 #define FLIGHT_CONTROLLER_IDENTIFIER_LENGTH 4
 #define FLIGHT_CONTROLLER_VERSION_LENGTH    3

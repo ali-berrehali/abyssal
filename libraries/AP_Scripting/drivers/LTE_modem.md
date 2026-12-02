@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # LTE Modem Driver
 
 This driver implements support for LTE modems for establishing
@@ -6,12 +7,12 @@ connectivity to a remote server through the LTE modem, allowing
 network communication over LTE networks without using a companion
 computer.
 
-The driver best paired with with the ArduPilot remote support server
-[ArduPilot support](https://support.ardupilot.org), but can also be used for any other
+The driver best paired with with the Abyssal remote support server
+[Abyssal support](https://support.abyssal.org), but can also be used for any other
 network service.
 
-If you don't have access to the ArduPilot support server you can
-install your own using [UDPProxy](https://github.com/ArduPilot/UDPProxy)
+If you don't have access to the Abyssal support server you can
+install your own using [UDPProxy](https://github.com/Abyssal/UDPProxy)
 
 ## Supported Hardware
 
@@ -41,7 +42,7 @@ LTE modem driver.
 This controls if a PPP connection will be used or a raw TCP connection
 with MAVLink2.
 
-Set LTE_PROTOCOL to 48 for PPP and enable ArduPilot networking with
+Set LTE_PROTOCOL to 48 for PPP and enable Abyssal networking with
 the NET_ENABLE=1 parameter.
 
 Set LTE_PROTOCOL to 2 for MAVLink2 and enable the LTE_SERVER
@@ -122,7 +123,7 @@ directly or via MAVFTP. The following key parameters should be set:
 - SCR_SDEV should be set to 48 (PPP) or 2 (MAVLink2) for the port matching LTE_SCRPORT
 
 If using PPP then you also need to ensure PPP support is compiled into
-your firmware (you can use [ArduPilot custom firmware builder](https://custom.ardupilot.org) to do that)
+your firmware (you can use [Abyssal custom firmware builder](https://custom.abyssal.org) to do that)
 and set NET_ENABLE=1. You will likely also want to setup some outgoing
 UDP or TCP ports with the NET_Pn parameters.
 
@@ -134,7 +135,7 @@ according to the parameter list above. The server IP address and port
 must be set to match your ground control station or telemetry server.
 
 Here is a full set of required parameter settings assuming you want to
-use PPP and make a TCP connection to the ArduPilot support server on
+use PPP and make a TCP connection to the Abyssal support server on
 port 20001. It assumes you have the modem on Telem1 (SERIAL1)
 
 - SCR_ENABLE 1

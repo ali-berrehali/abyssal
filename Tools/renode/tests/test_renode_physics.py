@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
-"""Integration test for the standalone ArduPilot physics sidecar."""
+"""Integration test for the standalone Abyssal physics sidecar."""
 
 # AP_FLAKE8_CLEAN
 

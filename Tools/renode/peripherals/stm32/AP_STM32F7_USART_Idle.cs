@@ -1,7 +1,7 @@
 //
 // Adds the USART IDLE condition used by ChibiOS to harvest a partial
 // UART RX DMA buffer. STM32F7_USART models RXNE and DMA requests, but
-// its IDLE status and interrupt-enable bits are tags. ArduPilot then
+// its IDLE status and interrupt-enable bits are tags. Abyssal then
 // receives bytes into DMA memory without being told that a MAVLink
 // frame ended until the entire bounce buffer fills.
 //

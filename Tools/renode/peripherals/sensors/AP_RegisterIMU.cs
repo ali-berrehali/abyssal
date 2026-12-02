@@ -1,4 +1,4 @@
-// Register-oriented IMUs used by ArduPilot, with physics-driven samples:
+// Register-oriented IMUs used by Abyssal, with physics-driven samples:
 // I2C MPU6000/ICM20789/BMI160/BMI270/ICM20948 models, and an SPI model for
 // Bosch BMI055/BMI088/BMI160/BMI270 and ST LSM9DS0/LSM6DSV/ASM330 devices.
 //
@@ -869,7 +869,7 @@ namespace Antmicro.Renode.Peripherals.Sensors
     // ST LSM9DS0 (gyro and accel/mag dies), LSM6DSV16X/32X, LSM6DSK320X and
     // ASM330LHH, selected by whoAmI, on SPI or, for the Bosch dies, I2C.
     // Each FIFO or status poll latches physics samples in the register and
-    // FIFO layout the ArduPilot backend decodes: one per poll, or for BMI160
+    // FIFO layout the Abyssal backend decodes: one per poll, or for BMI160
     // and ASM330 (polled slower than their ODR) as many as the ODR produced.
     public class AP_RegisterIMU : ISPIPeripheral, II2CPeripheral, IGPIOReceiver
     {

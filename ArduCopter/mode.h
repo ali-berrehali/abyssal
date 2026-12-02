@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include "Copter.h"
@@ -106,7 +107,7 @@ public:
         // Mode number 30 reserved for "offboard" for external/lua control.
 
         // Mode number 127 reserved for the "drone show mode" in the Skybrush
-        // fork at https://github.com/skybrush-io/ardupilot
+        // fork at https://github.com/skybrush-io/abyssal
     };
 
     // constructor

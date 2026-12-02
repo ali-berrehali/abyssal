@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 echo "---------- $0 start ----------"
 set -e
 set -x
@@ -9,8 +10,8 @@ if [ $EUID == 0 ]; then
 fi
 
 OPT="/opt"
-# Ardupilot Tools
-ARDUPILOT_TOOLS="Tools/autotest"
+# Abyssal Tools
+ABYSSAL_TOOLS="Tools/autotest"
 
 ASSUME_YES=false
 QUIET=false
@@ -104,7 +105,7 @@ case ${RELEASE_DISTRIBUTOR} in
                 RELEASE_CODENAME='bullseye'
                 ;;
             *)
-                echo "Unable to map ${RELEASE_CODENAME} to an Ubuntu release.  Please patch this script and submit a pull request, or report at https://github.com/ArduPilot/ardupilot/issues"
+                echo "Unable to map ${RELEASE_CODENAME} to an Ubuntu release.  Please patch this script and submit a pull request, or report at https://github.com/Abyssal/abyssal/issues"
                 exit 1
         esac
         ;;
@@ -125,7 +126,7 @@ case "${RELEASE_CODENAME}" in
     plucky)   ;&
     questing) ;&
     _LISTENDA)
-        echo "ArduPilot no longer supports developing on this operating system that has reached end of standard support."
+        echo "Abyssal no longer supports developing on this operating system that has reached end of standard support."
         exit 1
         ;;
 
@@ -215,7 +216,7 @@ if [[ $SKIP_AP_COV_ENV -ne 1 ]]; then
   COVERAGE_PKGS="lcov gcovr"
 fi
 
-# ArduPilot official Toolchain for STM32 boards
+# Abyssal official Toolchain for STM32 boards
 function install_arm_none_eabi_toolchain() {
     # GNU Tools for ARM Embedded Processors
     # (see https://launchpad.net/gcc-arm-embedded/)
@@ -241,10 +242,10 @@ function install_arm_none_eabi_toolchain() {
         ARM_TARBALL="$ARM_ROOT-$ARM_ARCH-linux.tar.bz2"
         sudo rm -rf "$ARM_STAGING"
         sudo mkdir "$ARM_STAGING"
-        echo "Downloading from ArduPilot server"
+        echo "Downloading from Abyssal server"
         # wget retries network errors itself, retry here on checksum mismatch
         for ARM_ATTEMPT in 1 2 3; do
-            sudo wget --progress=dot:giga -O "$ARM_STAGING/$ARM_TARBALL" "https://firmware.ardupilot.org/Tools/STM32-tools/$ARM_TARBALL" &&
+            sudo wget --progress=dot:giga -O "$ARM_STAGING/$ARM_TARBALL" "https://firmware.abyssal.org/Tools/STM32-tools/$ARM_TARBALL" &&
                 echo "$ARM_SHA256  $ARM_STAGING/$ARM_TARBALL" | sudo sha256sum -c - &&
                 break
             if [ $ARM_ATTEMPT -eq 3 ]; then
@@ -311,7 +312,7 @@ $APT_GET install $BASE_PKGS $SITL_PKGS $ARM_LINUX_PKGS $COVERAGE_PKGS
 
 if [[ $SKIP_AP_GRAPHIC_ENV -ne 1 ]]; then
     # If xfonts-base was just installed, you need to rebuild the font information cache.
-    # https://discuss.ardupilot.org/t/using-the-gdb-window-on-a-high-dpi-display/128150/2
+    # https://discuss.abyssal.org/t/using-the-gdb-window-on-a-high-dpi-display/128150/2
     fc-cache
 fi
 
@@ -324,13 +325,13 @@ echo "Done!"
 
 SHELL_LOGIN=".profile"
 if $IS_DOCKER; then
-    echo "Inside docker, we add the tools path into ~/.ardupilot_env, sourced from .bashrc"
-    SHELL_LOGIN=".ardupilot_env"
-    echo "# ArduPilot env file. Need to be loaded by your Shell." > ~/$SHELL_LOGIN
+    echo "Inside docker, we add the tools path into ~/.abyssal_env, sourced from .bashrc"
+    SHELL_LOGIN=".abyssal_env"
+    echo "# Abyssal env file. Need to be loaded by your Shell." > ~/$SHELL_LOGIN
 fi
 
 SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
-ARDUPILOT_ROOT=$(realpath "$SCRIPT_DIR/../../")
+ABYSSAL_ROOT=$(realpath "$SCRIPT_DIR/../../")
 
 PIP_USER_ARGUMENT="--user"
 
@@ -338,19 +339,19 @@ PIP_USER_ARGUMENT="--user"
 if ! $IS_JAMMY; then
     $APT_GET install python3-venv
 
-    # Check if venv already exists in ARDUPILOT_ROOT (check both venv-ardupilot and venv)
+    # Check if venv already exists in ABYSSAL_ROOT (check both venv-abyssal and venv)
     VENV_PATH=""
-    if [ -d "$ARDUPILOT_ROOT/venv-ardupilot" ]; then
-        VENV_PATH="$ARDUPILOT_ROOT/venv-ardupilot"
+    if [ -d "$ABYSSAL_ROOT/venv-abyssal" ]; then
+        VENV_PATH="$ABYSSAL_ROOT/venv-abyssal"
         echo "Found existing venv at $VENV_PATH"
-    elif [ -d "$ARDUPILOT_ROOT/venv" ]; then
-        VENV_PATH="$ARDUPILOT_ROOT/venv"
+    elif [ -d "$ABYSSAL_ROOT/venv" ]; then
+        VENV_PATH="$ABYSSAL_ROOT/venv"
         echo "Found existing venv at $VENV_PATH"
-    elif [ -d "$ARDUPILOT_ROOT/.venv" ]; then
-        VENV_PATH="$ARDUPILOT_ROOT/.venv"
+    elif [ -d "$ABYSSAL_ROOT/.venv" ]; then
+        VENV_PATH="$ABYSSAL_ROOT/.venv"
         echo "Found existing venv at $VENV_PATH"
     else
-        VENV_PATH="$HOME/venv-ardupilot"
+        VENV_PATH="$HOME/venv-abyssal"
         echo "Creating new venv at $VENV_PATH"
         python3 -m venv --system-site-packages "$VENV_PATH"
     fi
@@ -362,14 +363,14 @@ if ! $IS_JAMMY; then
     PIP_USER_ARGUMENT=""
 
     grep -Fxq "$SOURCE_LINE" ~/$SHELL_LOGIN 2>/dev/null || {
-        if [[ -z "${DO_PYTHON_VENV_ENV}" ]] && maybe_prompt_user "Make ArduPilot venv default for python [N/y]?\nThis means that any terminal will open and load ArduPilot venv" ; then
+        if [[ -z "${DO_PYTHON_VENV_ENV}" ]] && maybe_prompt_user "Make Abyssal venv default for python [N/y]?\nThis means that any terminal will open and load Abyssal venv" ; then
             DO_PYTHON_VENV_ENV=1
         fi
 
         if [[ $DO_PYTHON_VENV_ENV -eq 1 ]]; then
             echo "$SOURCE_LINE" >> ~/$SHELL_LOGIN
         else
-            echo "Please use \`$SOURCE_LINE\` to activate the ArduPilot venv"
+            echo "Please use \`$SOURCE_LINE\` to activate the Abyssal venv"
         fi
     }
 fi
@@ -420,7 +421,7 @@ for PACKAGE in $PYTHON_PKGS; do
     fi
 done
 
-if [[ -z "${DO_AP_STM_ENV}" ]] && maybe_prompt_user "Install ArduPilot STM32 toolchain [N/y]?" ; then
+if [[ -z "${DO_AP_STM_ENV}" ]] && maybe_prompt_user "Install Abyssal STM32 toolchain [N/y]?" ; then
     DO_AP_STM_ENV=1
 fi
 
@@ -438,7 +439,7 @@ if [[ $DO_AP_STM_ENV -eq 1 ]]; then
   install_arm_none_eabi_toolchain
 fi
 
-heading "Adding ArduPilot Tools to environment"
+heading "Adding Abyssal Tools to environment"
 
 if [[ $DO_AP_STM_ENV -eq 1 ]]; then
 exportline="export PATH=$OPT/$ARM_ROOT/bin:\$PATH";
@@ -452,24 +453,24 @@ grep -Fxq "$exportline" ~/$SHELL_LOGIN 2>/dev/null || {
 }
 fi
 
-exportline2="export PATH=\"$ARDUPILOT_ROOT/$ARDUPILOT_TOOLS:\"\$PATH";
+exportline2="export PATH=\"$ABYSSAL_ROOT/$ABYSSAL_TOOLS:\"\$PATH";
 grep -Fxq "$exportline2" ~/$SHELL_LOGIN 2>/dev/null || {
-    if maybe_prompt_user "Add $ARDUPILOT_ROOT/$ARDUPILOT_TOOLS to your PATH [N/y]?" ; then
+    if maybe_prompt_user "Add $ABYSSAL_ROOT/$ABYSSAL_TOOLS to your PATH [N/y]?" ; then
         echo "$exportline2" >> ~/$SHELL_LOGIN
         eval "$exportline2"
     else
-        echo "Skipping adding $ARDUPILOT_ROOT/$ARDUPILOT_TOOLS to PATH."
+        echo "Skipping adding $ABYSSAL_ROOT/$ABYSSAL_TOOLS to PATH."
     fi
 }
 
 if [[ $SKIP_AP_COMPLETION_ENV -ne 1 ]]; then
-exportline3="source \"$ARDUPILOT_ROOT/Tools/completion/completion.bash\"";
+exportline3="source \"$ABYSSAL_ROOT/Tools/completion/completion.bash\"";
 grep -Fxq "$exportline3" ~/.bashrc 2>/dev/null || {
-    if maybe_prompt_user "Add ArduPilot Bash Completion to your bash shell [N/y]?" ; then
+    if maybe_prompt_user "Add Abyssal Bash Completion to your bash shell [N/y]?" ; then
         echo "$exportline3" >> ~/.bashrc
         eval "$exportline3"
     else
-        echo "Skipping adding ArduPilot Bash Completion."
+        echo "Skipping adding Abyssal Bash Completion."
     fi
 }
 fi
@@ -486,17 +487,17 @@ grep -Fxq "$exportline4" ~/$SHELL_LOGIN 2>/dev/null || {
 echo "Done!"
 
 if [[ $SKIP_AP_GIT_CHECK -ne 1 ]]; then
-  if [ -e "$ARDUPILOT_ROOT/.git" ] && git -C "$ARDUPILOT_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
+  if [ -e "$ABYSSAL_ROOT/.git" ] && git -C "$ABYSSAL_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
     heading "Update git submodules"
-    cd "$ARDUPILOT_ROOT"
+    cd "$ABYSSAL_ROOT"
     git submodule update --init --recursive
     echo "Done!"
   fi
 fi
 
 if $IS_DOCKER; then
-    echo "Finalizing ArduPilot env for Docker"
-    grep -Fxq "source ~/.ardupilot_env" ~/.bashrc 2>/dev/null || echo "source ~/.ardupilot_env" >> ~/.bashrc
+    echo "Finalizing Abyssal env for Docker"
+    grep -Fxq "source ~/.abyssal_env" ~/.bashrc 2>/dev/null || echo "source ~/.abyssal_env" >> ~/.bashrc
 fi
 
 echo "---------- $0 end ----------"

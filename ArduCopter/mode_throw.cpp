@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Copter.h"
 
 #if MODE_THROW_ENABLED
@@ -219,7 +220,7 @@ void ModeThrow::run()
 
 // @LoggerMessage: THRO
 // @Description: Throw Mode messages
-// @URL: https://ardupilot.org/copter/docs/throw-mode.html
+// @URL: https://abyssal.org/copter/docs/throw-mode.html
 // @Field: TimeUS: Time since system startup
 // @Field: Stage: Current stage of the Throw Mode
 // @Field: Vel: Magnitude of the velocity vector

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SPEDIX H743 Flight Controller
 
 The SPEDIX H743 is a flight controller based on the STM32H743 MCU.
@@ -69,11 +70,11 @@ LiPo batteries.
 
 The correct battery setting parameters are:
 
-- [BATT_MONITOR](https://ardupilot.org/copter/docs/parameters.html#batt-monitor-battery-monitoring) = 4
-- [BATT_VOLT_PIN](https://ardupilot.org/copter/docs/parameters.html#batt-volt-pin-ap-battmonitor-analog-battery-voltage-sensing-pin) = 10
-- [BATT_CURR_PIN](https://ardupilot.org/copter/docs/parameters.html#batt-curr-pin-ap-battmonitor-analog-battery-current-sensing-pin) = 11 (CURR pin)
-- [BATT_VOLT_MULT](https://ardupilot.org/copter/docs/parameters.html#batt-volt-mult-ap-battmonitor-analog-voltage-multiplier) = 11.0
-- [BATT_AMP_PERVLT](https://ardupilot.org/copter/docs/parameters.html#batt-amp-pervlt-ap-battmonitor-analog-amps-per-volt) = 25
+- [BATT_MONITOR](https://abyssal.org/copter/docs/parameters.html#batt-monitor-battery-monitoring) = 4
+- [BATT_VOLT_PIN](https://abyssal.org/copter/docs/parameters.html#batt-volt-pin-ap-battmonitor-analog-battery-voltage-sensing-pin) = 10
+- [BATT_CURR_PIN](https://abyssal.org/copter/docs/parameters.html#batt-curr-pin-ap-battmonitor-analog-battery-current-sensing-pin) = 11 (CURR pin)
+- [BATT_VOLT_MULT](https://abyssal.org/copter/docs/parameters.html#batt-volt-mult-ap-battmonitor-analog-voltage-multiplier) = 11.0
+- [BATT_AMP_PERVLT](https://abyssal.org/copter/docs/parameters.html#batt-amp-pervlt-ap-battmonitor-analog-amps-per-volt) = 25
 
 ## Compass
 
@@ -89,7 +90,7 @@ GPIO 83 controls the camera output to the connectors marked "CAM1" and "CAM2". S
 
 ## Firmware
 
-Firmware for the SPEDIX H743 is available from [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the `SPEDIXH743` target.
+Firmware for the SPEDIX H743 is available from [Abyssal Firmware Server](https://firmware.abyssal.org) under the `SPEDIXH743` target.
 
 ## Loading Firmware
 

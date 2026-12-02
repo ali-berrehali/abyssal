@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -13,7 +14,7 @@
  * with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// this include file *defines* the structure holding the version information for the ArduPilot binary.  It must only be 
+// this include file *defines* the structure holding the version information for the Abyssal binary.  It must only be 
 // included in a single place, thus the following protection:
 
 #ifndef FORCE_VERSION_H_INCLUDE

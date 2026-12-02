@@ -1,4 +1,4 @@
-// Reusable timed UART frame source for ArduPilot serial peripheral models.
+// Reusable timed UART frame source for Abyssal serial peripheral models.
 using System;
 using Antmicro.Migrant;
 using Antmicro.Renode.Core;

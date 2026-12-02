@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # MicoAir405v2 Flight Controller
 
 The MicoAir405v2 is a flight controller produced by [MicoAir](http://micoair.com/).
@@ -81,4 +82,4 @@ The MicoAir405v2 does not have a built-in compass, but you can attach an externa
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "with_bl.hex" firmware, using your favorite DFU loading tool.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the "*.apj" firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the "*.apj" firmware files.

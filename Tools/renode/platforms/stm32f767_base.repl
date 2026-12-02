@@ -1,6 +1,6 @@
 // STM32F767 platform built on Renode's F746 model. The peripheral maps are
 // compatible; these declarations add the F767 memory and serial/SPI blocks
-// used by ArduPilot flight-controller hwdefs.
+// used by Abyssal flight-controller hwdefs.
 
 using "Tools/renode/platforms/stm32f746_ap_base.repl"
 

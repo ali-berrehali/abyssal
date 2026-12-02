@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 """
-script to determine what features have been built into an ArduPilot binary
+script to determine what features have been built into an Abyssal binary
 
 AP_FLAKE8_CLEAN
 """
@@ -489,7 +490,7 @@ class ExtractFeatures(BuildScriptBase):
                     # filter to just the defines present in
                     # build_options.py - otherwise we end up with (e.g.)
                     # AP_AIRSPEED_BACKEND_ENABLED, even 'though that
-                    # doesn't exist in the ArduPilot codebase.
+                    # doesn't exist in the Abyssal codebase.
                     some_define = feature_define.format(**d)
                     if some_define not in build_options_defines:
                         continue
@@ -527,7 +528,7 @@ class ExtractFeatures(BuildScriptBase):
 
 if __name__ == '__main__':
 
-    parser = argparse.ArgumentParser(prog='extract_features.py', description='Extract ArduPilot features from binaries')
+    parser = argparse.ArgumentParser(prog='extract_features.py', description='Extract Abyssal features from binaries')
     parser.add_argument('firmware_file', help='firmware binary')
     parser.add_argument('--nm', type=str, default="arm-none-eabi-nm", help='nm binary to use.')
     args = parser.parse_args()

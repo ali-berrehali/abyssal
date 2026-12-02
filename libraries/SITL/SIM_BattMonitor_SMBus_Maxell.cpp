@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "SIM_config.h"
 
 #if AP_SIM_BATT_MONITOR_SMBUS_MAXELL_ENABLED
@@ -9,7 +10,7 @@ SITL::Maxell::Maxell() :
 {
     // TO DO set maxell batteries PEC version to V1
     
-    // Note Maxell batteries do not support PEC and ArduPilot checks for this by
+    // Note Maxell batteries do not support PEC and Abyssal checks for this by
     // checking that the manufacturer name matches "Hitachi maxell"
     const char *manufacturer_name = "Hitachi maxell";
     set_block(SMBusBattDevReg::MANUFACTURE_NAME, manufacturer_name);

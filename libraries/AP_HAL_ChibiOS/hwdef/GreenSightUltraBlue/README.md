@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # GreenSight UltraBlue Flight Controller
 
 The UltraBlue flight controller is sold by [GreenSight](https://greensightag.com).
@@ -281,7 +282,7 @@ External Pin Information:
 
 ## RC Input
 
-The RCIN pin, which is physically mapped to UART8 and configured by default as SERIAL5, can be used for most ArduPilot supported unidirectional receiver protocols. For this reason SERIAL5_PROTOCOL defaults to “23” (RCIN).
+The RCIN pin, which is physically mapped to UART8 and configured by default as SERIAL5, can be used for most Abyssal supported unidirectional receiver protocols. For this reason SERIAL5_PROTOCOL defaults to “23” (RCIN).
 
 - PPM: Connect to the JP1 connector. PPM input is only supported on JP1 as it requires a special interrupt.
 - SBUS: Connect to the JP1 connector.
@@ -314,7 +315,7 @@ Channels within the same group need to use the same output rate and protocol. Ou
 
 All PWM outputs can be used as GPIO (relays, buttons, RPM, etc.). To use them you need to set the output's SERVOx_FUNCTION to -1. See GPIOs page for more information.
 
-The numbering of the GPIOs for PIN parameters in ArduPilot is:
+The numbering of the GPIOs for PIN parameters in Abyssal is:
 
 - PWM1 50
 - PWM2 51
@@ -333,7 +334,7 @@ The numbering of the GPIOs for PIN parameters in ArduPilot is:
 
 ## Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.
 
 ## Battery Monitoring
 

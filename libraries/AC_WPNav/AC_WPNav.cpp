@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <AP_HAL/AP_HAL.h>
 #include <AP_Vehicle/AP_Vehicle_Type.h>
 #include "AC_WPNav.h"
@@ -115,7 +116,7 @@ const AP_Param::GroupInfo AC_WPNav::var_info[] = {
 // perform any required parameter conversions
 void AC_WPNav::convert_parameters()
 {
-    // PARAMETER_CONVERSION - Added: Feb-2026 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Feb-2026 for Abyssal-4.7
 
     // return immediately if no conversion is needed
     if (_wp_speed_ms.configured() || _wp_radius_m.configured() || _wp_speed_up_ms.configured() || 

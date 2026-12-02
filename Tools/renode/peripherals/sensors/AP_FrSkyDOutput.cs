@@ -1,4 +1,4 @@
-// Receiver and analyser for ArduPilot FrSky D telemetry output.
+// Receiver and analyser for Abyssal FrSky D telemetry output.
 using Antmicro.Renode.Core;
 using Antmicro.Renode.Peripherals.Miscellaneous;
 

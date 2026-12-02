@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # MFT-SEMA100 Flight Controller
 
 The MFT-SEMA100 is a flight controller designed and produced by MFT Savunma ve Havacılık LTD. ŞTİ.
@@ -62,7 +63,7 @@ Channels within the same group need to use the same output rate.
 
 ## GPIOs
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - PWM1 50
 - PWM2 51
@@ -106,4 +107,4 @@ The IMU heater in the MFT-SEMA100 can be controlled with the BRD_HEAT_TARG param
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.

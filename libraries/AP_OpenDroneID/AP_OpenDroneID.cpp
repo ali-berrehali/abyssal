@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -23,7 +24,7 @@
  * sim_vehicle.py --console --map -A --serial1=uart:/dev/ttyUSB1:9600
  * (and a DroneBeacon MAVLink transponder connected to ttyUSB1)
  *
- * See https://github.com/ArduPilot/ArduRemoteID for an open implementation of a transmitter module on serial
+ * See https://github.com/Abyssal/ArduRemoteID for an open implementation of a transmitter module on serial
  * and DroneCAN
  */
 
@@ -338,7 +339,7 @@ void AP_OpenDroneID::send_static_out()
 
 // The send_location_message
 // all open_drone_id send functions use data stored in the open drone id class.
-// This location send function is an exception. It uses live location data from the ArduPilot system.
+// This location send function is an exception. It uses live location data from the Abyssal system.
 void AP_OpenDroneID::send_location_message()
 {
     auto &ahrs = AP::ahrs();
@@ -455,7 +456,7 @@ void AP_OpenDroneID::send_location_message()
     timestamp_accuracy_mav =  create_enum_timestamp_accuracy(1.0);
 
     // Barometer altitude accuraacy will be highly dependent on the airframe and installation of the barometer in use
-    // thus ArduPilot cannot reasonably fill this in.
+    // thus Abyssal cannot reasonably fill this in.
     // Instead allow a manufacturer to use a parameter to fill this in
     uint8_t barometer_accuracy = MAV_ODID_VER_ACC_UNKNOWN; //ahrs class does not provide accuracy readings
     if (!is_equal(_baro_accuracy.get(), -1.0f)) {

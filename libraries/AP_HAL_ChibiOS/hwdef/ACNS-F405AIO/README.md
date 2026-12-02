@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ACNS-F405AIO Integrated Flight Controller
 
 The ACNS-F405AIO is a low-cost compact flight controller for multi-rotor UAVs which integrated 4 BLheli_s ESCs on board.
@@ -44,7 +45,7 @@ The PWM is in 3 groups:
 ## GPIOs
 
 4 External PWM channels can be used for GPIO functions.
-The pin numbers for these PWM channels in ArduPilot are shown below:
+The pin numbers for these PWM channels in Abyssal are shown below:
 
 | PWM Channels | Pin  |
 | ------------ | ---- |
@@ -69,7 +70,7 @@ The ACNS-F405AIO has one built-in compass LIS3MDLTR, you can also attach an exte
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled “ACNS-F405AIO”.
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled “ACNS-F405AIO”.
 
 Initial firmware load can be done with DFU by plugging in USB with the
 boot button pressed. Then you should load the "xxx_bl.hex"

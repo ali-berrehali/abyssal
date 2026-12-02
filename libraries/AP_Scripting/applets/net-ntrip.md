@@ -1,16 +1,17 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # NTRIP Applet
 
 Script for direct connection to an NTRIP caster (Ethernet enabled autopilots). Allows direct receipt of RTCM3 correction data for RTK GPS hardware without the use of a GCS.
 
 ## Requirements
 
-Autopilot must be [Ethernet enabled](https://ardupilot.org/copter/docs/common-network.html) and connected to an Internet facing network when operating.
+Autopilot must be [Ethernet enabled](https://abyssal.org/copter/docs/common-network.html) and connected to an Internet facing network when operating.
 
 NTRIP caster must accept insecure http connections (not https).
 
 ## Configuration
 
-Configure the autopilot with [DHCP or a static IP, proper gateway, and netmask](https://ardupilot.org/copter/docs/common-network.html).
+Configure the autopilot with [DHCP or a static IP, proper gateway, and netmask](https://abyssal.org/copter/docs/common-network.html).
 
 Open the script in a text editor and edit the  CASTER_IP, CASTER_PORT, MOUNTPOINT, USERNAME, and PASSWORD variables to match your NTRIP caster and credentials.
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 
 # Try to run a command in an appropriate type of terminal window
 # depending on whats available
@@ -60,7 +61,7 @@ else
   shift
 # the following "true" is to avoid bash optimising the following call
 # to avoid creating a subshell.  We need that subshell, or
-# _fdm_input_step sees ArduPilot has no parent and kills ArduPilot!
+# _fdm_input_step sees Abyssal has no parent and kills Abyssal!
   ( : ; "$cmd" $* &>"$filename" < /dev/null ) &
 fi
 exit 0

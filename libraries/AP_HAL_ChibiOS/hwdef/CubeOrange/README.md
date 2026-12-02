@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CubeOrange Flight Controller
 
 The CubePilot CubeOrange flight controller is sold by a range of resellers
@@ -218,7 +219,7 @@ Spektrum satellite receivers.
 The CubeOrange supports up to 14 PWM outputs. First first 8 outputs (labelled
 "MAIN") are controlled by a dedicated STM32F100 IO controller. These 8
 outputs support all PWM output formats. DShot can be enabled on them by
-setting [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to 1
+setting [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to 1
 and rebooting, which loads the DShot firmware onto the IO controller.
 Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
 
@@ -263,7 +264,7 @@ PWM by setting the BRD_PWM_COUNT to a number less than 6. For example
 if you set BRD_PWM_COUNT to 4 then PWM5 and PWM6 will be available for
 use as GPIOs.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - PWM1 50
 - PWM2 51
@@ -295,8 +296,8 @@ BRD_HEAT_TARG parameter, which is in degrees C.
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.
 
 ## Acknowledgements

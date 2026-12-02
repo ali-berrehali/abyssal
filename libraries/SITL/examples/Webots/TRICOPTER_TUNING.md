@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Tricopter stability: how the numbers were calculated
 
 This documents the calibration behind the `webots_tricopter.wbt` /
@@ -222,7 +223,7 @@ not derived from the formulas above:
   actuator, which is what let a whole-vehicle mass added at that boom start
   injecting real momentum kicks into the airframe every control step).
 
-  This value is used by `ardupilot_SITL_TRICOPTER.c` too: it used to hard-code
+  This value is used by `abyssal_SITL_TRICOPTER.c` too: it used to hard-code
   `wb_motor_set_velocity(servo, 1000)`, which silently exceeded a lowered
   world `maxVelocity` and spammed a Webots warning on every control step
   (~32,000 times in one flight test, and enough load in the two-vehicle world

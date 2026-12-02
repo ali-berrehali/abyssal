@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ZenFC H743 Flight Controller
 
 The _ZenFC H743_ is a flight controller designed by [Zenithra Tech](https://www.zenithratech.com/contact).
@@ -90,7 +91,7 @@ RC input is on the RCIN connector (UART6, SERIAL5). PPM is not supported on this
 - FPort requires connection to TX6, with `SERIAL5_OPTIONS` set to "7".
 - SRXL2 requires connection to TX6 only, with `SERIAL5_OPTIONS` set to "4", and automatically provides telemetry.
 
-See [RC Systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for details on all supported receiver protocols.
+See [RC Systems](https://abyssal.org/plane/docs/common-rc-systems.html) for details on all supported receiver protocols.
 
 ## OSD Support
 
@@ -108,7 +109,7 @@ The DJIO3 connector supports a DJI O3/O4 Air Unit or other HD VTX. Protocol defa
 
 The ZenFC H743 supports up to 8 PWM outputs, all on the FMU (there is no IO co-processor). Outputs 1-4 are on the ESC1 connector, labeled M1-M4. Outputs 5-8 are on the ESC2 connector, labeled M5-M8.
 
-The motor order follows the standard ArduPilot/PX4 quad-X convention:
+The motor order follows the standard Abyssal/PX4 quad-X convention:
 
 - M1: Front Right
 - M2: Back Left
@@ -164,22 +165,22 @@ All 8 PWM outputs can be used as GPIOs (relays, buttons, RPM etc). To use them y
 
 ## Firmware
 
-ArduPilot firmware for the ZenFC H743 can be found at the [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the **ZenFC743** target.
+Abyssal firmware for the ZenFC H743 can be found at the [Abyssal Firmware Server](https://firmware.abyssal.org) under the **ZenFC743** target.
 
 ### Loading Firmware
 
-The method used to load ArduPilot depends on the firmware currently installed on the board:
+The method used to load Abyssal depends on the firmware currently installed on the board:
 
-- **Boards shipped with ArduPilot:** These units come with the ArduPilot bootloader (AP_Bootloader) pre-installed. You can flash `*.apj` firmware files directly from any ArduPilot-compatible ground station (Mission Planner, QGroundControl, etc.). No separate first-time installation step is required.
-- **Boards shipped with other firmware:** If your board was supplied with PX4 or another firmware, the ArduPilot bootloader is not yet present. You must follow the **First-time Installation (DFU)** procedure below once to "migrate" the board to ArduPilot.
+- **Boards shipped with Abyssal:** These units come with the Abyssal bootloader (AP_Bootloader) pre-installed. You can flash `*.apj` firmware files directly from any Abyssal-compatible ground station (Mission Planner, QGroundControl, etc.). No separate first-time installation step is required.
+- **Boards shipped with other firmware:** If your board was supplied with PX4 or another firmware, the Abyssal bootloader is not yet present. You must follow the **First-time Installation (DFU)** procedure below once to "migrate" the board to Abyssal.
 
 ### First-time Installation / Recovery (DFU)
 
-DFU mode is required to install ArduPilot for the first time on boards shipped with non-ArduPilot firmware, or to recover a board if the bootloader becomes corrupted.
+DFU mode is required to install Abyssal for the first time on boards shipped with non-Abyssal firmware, or to recover a board if the bootloader becomes corrupted.
 
 1. Locate the **BOOT** button next to the USB-C connector (see `zenfc_h743_layout_back.png` in the **Layout** section).
 2. Connect the flight controller to your computer via USB while holding the **BOOT** button down.
-3. Use [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) to flash the firmware. See [Loading Firmware onto ChibiOS boards](https://ardupilot.org/copter/docs/common-loading-firmware-onto-chibios-only-boards.html#upload-the-firmware-to-autopilot) for a detailed walkthrough.
-4. **Important:** Select the firmware file ending in **`_with_bl.hex`**. This file contains both the ArduPilot bootloader and the firmware itself.
+3. Use [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) to flash the firmware. See [Loading Firmware onto ChibiOS boards](https://abyssal.org/copter/docs/common-loading-firmware-onto-chibios-only-boards.html#upload-the-firmware-to-autopilot) for a detailed walkthrough.
+4. **Important:** Select the firmware file ending in **`_with_bl.hex`**. This file contains both the Abyssal bootloader and the firmware itself.
 
-Once this process is complete, the board will have the ArduPilot bootloader installed, and all future updates can be done normally via your Ground Control Station using `*.apj` files.
+Once this process is complete, the board will have the Abyssal bootloader installed, and all future updates can be done normally via your Ground Control Station using `*.apj` files.

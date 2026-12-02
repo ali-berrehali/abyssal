@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
-Extracts parameter default values from an ArduPilot .bin log file. Unittests.
+Extracts parameter default values from an Abyssal .bin log file. Unittests.
 
 AP_FLAKE8_CLEAN
 

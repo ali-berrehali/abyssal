@@ -1,5 +1,5 @@
 # extra hwdef used by build_ci.sh's mavlink-deprecations target to
-# check that ArduPilot can be built without using any work-in-progress,
+# check that Abyssal can be built without using any work-in-progress,
 # deprecated or superseded MAVLink messages.  The generated MAVLink
 # headers attach these attributes to the functions for each flagged
 # message and to each flagged enum entry, and builds use

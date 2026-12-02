@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 
-# Usage - From ardupilot root directory, run - libraries/SITL/examples/follow-copter.sh $GCS_IP
+# Usage - From abyssal root directory, run - libraries/SITL/examples/follow-copter.sh $GCS_IP
 # $GCS_IP is the IP address of the system running the GCs, by default is 127.0.0.1
 # Use "follow-mavproxy.sh" to run MAVProxy with all vehicles
 # Or connect your GCS using multicast UDP
@@ -10,7 +11,7 @@
 # Kill all SITL binaries when exiting
 trap "killall -9 arducopter" SIGINT SIGTERM EXIT
 
-# Get the ArduPilot directory (ROOTDIR)
+# Get the Abyssal directory (ROOTDIR)
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 ROOTDIR="$(dirname "$(dirname "$(dirname $SCRIPT_DIR)")")"
 COPTER=$ROOTDIR/build/sitl/bin/arducopter

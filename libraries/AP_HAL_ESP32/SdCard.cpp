@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -43,7 +44,7 @@
 sdmmc_card_t* card = nullptr;
 
 const size_t buffer_size = 8*1024;
-const char* fw_name = "/SDCARD/APM/ardupilot.bin";
+const char* fw_name = "/SDCARD/APM/abyssal.bin";
 
 static bool sdcard_running;
 static HAL_Semaphore sem;

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -74,7 +75,7 @@ static uint32_t get_gps_tow_ms()
     // +3 days (259200 sec) aligns the modulo to Sunday.
     // 18 leap seconds (approx) for current time.
 
-    // However, the most robust way in ArduPilot SITL is to use the
+    // However, the most robust way in Abyssal SITL is to use the
     // simulation start time which is aligned to the host clock.
 
     uint64_t now_us = AP_HAL::micros64();
@@ -108,7 +109,7 @@ void SensAItion::update(void)
     read_from_autopilot(trash_buf, sizeof(trash_buf));
 
     // [CPO FIX] The "Gentle Start" Delay
-    // Wait 2 seconds after boot to allow ArduPilot to initialize
+    // Wait 2 seconds after boot to allow Abyssal to initialize
     // serial ports and parameters before we flood it with data.
     // This prevents race conditions during the reboot test.
     if (AP_HAL::millis() < 1000) {

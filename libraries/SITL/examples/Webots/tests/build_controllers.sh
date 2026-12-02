@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 # Compile-check the Webots controllers without Webots installed.
 #
 # Builds each controller against tests/webots_stub, a header-and-link-only
@@ -22,7 +23,7 @@ CFLAGS="${CFLAGS:--std=c11 -Wall -Wextra -Wno-unused-parameter -Werror}"
 common="$root/controllers/common"
 
 status=0
-for dir in "$root"/controllers/ardupilot_SITL_*/; do
+for dir in "$root"/controllers/abyssal_SITL_*/; do
     name="$(basename "$dir")"
     printf '==> %s\n' "$name"
     if ! $CC $CFLAGS -I"$stub" -I"$dir" -I"$common" \

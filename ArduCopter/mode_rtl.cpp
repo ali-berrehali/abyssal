@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Copter.h"
 
 #if MODE_RTL_ENABLED
@@ -54,7 +55,7 @@ ModeRTL::ModeRTL() : Mode()
 // convert parameters
 void ModeRTL::convert_params()
 {
-    // PARAMETER_CONVERSION - Added: Jan-2026 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Jan-2026 for Abyssal-4.7
 
     // return immediately if parameter conversion has already been performed
     if (altitude_m.configured() || speed_ms.configured() || alt_final_m.configured() || climb_min_m.configured()) {

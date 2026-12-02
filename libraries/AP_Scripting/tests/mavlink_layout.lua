@@ -1,4 +1,5 @@
--- Run by test.Rover.ScriptingMAVLink using ArduPilot's embedded Lua.
+-- Copyright (C) 2026 Ali Berrehail
+-- Run by test.Rover.ScriptingMAVLink using Abyssal's embedded Lua.
 assert(string.packsize('j') == 4 and string.packsize('n') == 4)
 local mav = require('MAVLink/mavlink_msgs')
 -- Independent wire CRC fixtures for all signing/source-width/target flags.

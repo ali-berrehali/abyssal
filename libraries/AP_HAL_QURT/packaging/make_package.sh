@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2026 Ali Berrehail
 
 set -e # exit on error to prevent bad ipk from being generated
 
@@ -54,28 +55,28 @@ rm -rf $DEB_DIR
 ## install compiled stuff into data directory
 ################################################################################
 
-if [ -f ../../../build/$BOARD/ardupilot ] && \
+if [ -f ../../../build/$BOARD/abyssal ] && \
    [ -f ../../../build/$BOARD/bin/$VEHICLE_BINARY ]; then
 
 	# Copy the SLPI DSP AP library
     mkdir -p $DATA_DIR/usr/lib/rfsa/adsp
-	cp ../../../build/$BOARD/bin/$VEHICLE_BINARY $DATA_DIR/usr/lib/rfsa/adsp/ArduPilot.so
+	cp ../../../build/$BOARD/bin/$VEHICLE_BINARY $DATA_DIR/usr/lib/rfsa/adsp/Abyssal.so
 
     # Install executables
 	mkdir -p $DATA_DIR/usr/bin
-	cp ../../../build/$BOARD/ardupilot $DATA_DIR/usr/bin
-	cp ../ap_host/service/voxl-ardupilot $DATA_DIR/usr/bin
-	chmod a+x $DATA_DIR/usr/bin/ardupilot
-	chmod a+x $DATA_DIR/usr/bin/voxl-ardupilot
+	cp ../../../build/$BOARD/abyssal $DATA_DIR/usr/bin
+	cp ../ap_host/service/voxl-abyssal $DATA_DIR/usr/bin
+	chmod a+x $DATA_DIR/usr/bin/abyssal
+	chmod a+x $DATA_DIR/usr/bin/voxl-abyssal
 
-    # Create necessary directories for ArduPilot operation
+    # Create necessary directories for Abyssal operation
 	mkdir -p $DATA_DIR/data/APM
 
 	# Install default parameter files
 	cp ../../../Tools/Frame_params/ModalAI/*.parm $DATA_DIR/data/APM
 
 	mkdir -p $DATA_DIR/etc/systemd/system/
-	cp ../ap_host/service/voxl-ardupilot.service $DATA_DIR/etc/systemd/system/
+	cp ../ap_host/service/voxl-abyssal.service $DATA_DIR/etc/systemd/system/
 
 else
 	echo "Error: Build artifacts not found"

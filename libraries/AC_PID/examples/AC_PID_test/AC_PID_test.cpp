@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  *       Example of PID library.
  *       2012 Code by Jason Short, Randy Mackay. DIYDrones.com
@@ -58,7 +59,7 @@ RC_Channels_PIDTest _rc;
 // setup function
 void setup()
 {
-    hal.console->printf("ArduPilot AC_PID library test\n");
+    hal.console->printf("Abyssal AC_PID library test\n");
 
 #if HAL_WITH_IO_MCU
     BoardConfig.init();

@@ -1,4 +1,4 @@
-#NOTE: Hexsoon EDU450 params for ArduPilot Copter 4.0.0
+#NOTE: Hexsoon EDU450 params for Abyssal Copter 4.0.0
 ACRO_YAW_P,1.5
 ATC_ACC_P_MAX,700
 ATC_ACC_R_MAX,700

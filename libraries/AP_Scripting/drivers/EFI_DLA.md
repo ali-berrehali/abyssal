@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # EFI DLA Driver
 
 This driver implements support for the DLA EFI serial protocol for
@@ -44,5 +45,5 @@ consumption rate, throttle position atmospheric pressure and ECU
 voltage.
 
 Note that this EFI system only sends data when the enable PWM enable
-signal is high. If that is hooked to the ignition control in ArduPilot
+signal is high. If that is hooked to the ignition control in Abyssal
 ICE system then you won't see any data until you start the engine.

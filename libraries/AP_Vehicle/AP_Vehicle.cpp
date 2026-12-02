@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Vehicle_config.h"
 
 #if AP_VEHICLE_ENABLED
@@ -394,7 +395,7 @@ void AP_Vehicle::setup()
 #if AP_SCRIPTING_LUA_ENABLED
 #if AP_SCRIPTING_SERIALDEVICE_ENABLED
     // must be done now so ports are registered and drivers get set up properly
-    // (in particular mavlink which checks during init_ardupilot())
+    // (in particular mavlink which checks during init_abyssal())
     scripting.init_serialdevice_ports();
 #endif
 #endif
@@ -424,7 +425,7 @@ void AP_Vehicle::setup()
 #endif
 
 #if AP_EXTERNAL_AHRS_ENABLED
-    // call externalAHRS init before init_ardupilot to allow for external sensors
+    // call externalAHRS init before init_abyssal to allow for external sensors
     externalAHRS.init();
 #endif
 
@@ -438,7 +439,7 @@ void AP_Vehicle::setup()
 #endif
 
 #if HAL_MSP_ENABLED
-    // call MSP init before init_ardupilot to allow for MSP sensors
+    // call MSP init before init_abyssal to allow for MSP sensors
     msp.init();
 #endif
 
@@ -456,8 +457,8 @@ void AP_Vehicle::setup()
     beacon.init();
 #endif  // AP_BEACON_ENABLED
 
-    // init_ardupilot is where the vehicle does most of its initialisation.
-    init_ardupilot();
+    // init_abyssal is where the vehicle does most of its initialisation.
+    init_abyssal();
 
 #if AP_SCRIPTING_LUA_ENABLED
     scripting.init();
@@ -570,7 +571,7 @@ void AP_Vehicle::setup()
     // initialisation
     AP_Param::invalidate_count();
 
-    GCS_SEND_TEXT(MAV_SEVERITY_INFO, "ArduPilot Ready");
+    GCS_SEND_TEXT(MAV_SEVERITY_INFO, "Abyssal Ready");
 
 #if AP_DDS_ENABLED
     if (!init_dds_client()) {
@@ -783,7 +784,7 @@ void AP_Vehicle::scheduler_delay_callback()
         if (AP_BoardConfig::in_config_error()) {
             GCS_SEND_TEXT(MAV_SEVERITY_CRITICAL, "Config Error: fix problem then reboot");
         } else {
-            GCS_SEND_TEXT(MAV_SEVERITY_INFO, "Initialising ArduPilot");
+            GCS_SEND_TEXT(MAV_SEVERITY_INFO, "Initialising Abyssal");
         }
     }
 

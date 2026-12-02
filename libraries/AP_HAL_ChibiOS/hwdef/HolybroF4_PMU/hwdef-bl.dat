@@ -38,7 +38,7 @@ PB4 GPIO_CAN1_TERM OUTPUT PUSHPULL SPEED_LOW LOW
 define HAL_USE_CAN TRUE
 define STM32_CAN_USE_CAN1 TRUE
 
-define CAN_APP_NODE_NAME "org.ardupilot.f405_HolybroPMU"
+define CAN_APP_NODE_NAME "org.abyssal.f405_HolybroPMU"
 
 
 # Add CS pins to ensure they are high in bootloader

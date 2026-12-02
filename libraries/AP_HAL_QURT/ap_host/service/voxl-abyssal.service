@@ -1,0 +1,14 @@
+# Copyright (C) 2026 Ali Berrehail
+[Unit]
+Description=Abyssal
+After=sscrpcd.service
+Requires=sscrpcd.service
+
+[Service]
+Restart=always
+RestartSec=1s
+ExecStartPre=/bin/sleep 1
+ExecStart=/usr/bin/voxl-abyssal
+
+[Install]
+WantedBy=multi-user.target

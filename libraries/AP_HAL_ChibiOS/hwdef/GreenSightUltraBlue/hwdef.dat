@@ -262,7 +262,7 @@ PJ4  VDD_5V_HIPOWER_OC INPUT PULLUP
 # which are responding.
 
 # The DEVID values and device names are chosen to match the PX4 port
-# of ArduPilot so users don't need to re-do their accel and compass
+# of Abyssal so users don't need to re-do their accel and compass
 # calibrations when moving to ChibiOS.
 
 # SPI devices

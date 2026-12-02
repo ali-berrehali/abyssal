@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 """
 script to build the latest binaries for each vehicle type, ready to upload
@@ -41,7 +42,7 @@ else:
 
 
 def topdir():
-    '''return path to ardupilot checkout directory.  This is to cope with
+    '''return path to abyssal checkout directory.  This is to cope with
     running on developer's machines (where autotest is typically
     invoked from the root directory), and on the autotest server where
     it is invoked in the checkout's parent directory.
@@ -52,7 +53,7 @@ def topdir():
             ]:
         if os.path.exists(os.path.join(path, "libraries", "AP_HAL_ChibiOS")):
             return os.path.abspath(path)
-    raise Exception("Unable to find ardupilot checkout dir")
+    raise Exception("Unable to find abyssal checkout dir")
 
 
 def add_pdef_provenance(xml_path, git_tag, git_sha):
@@ -761,7 +762,7 @@ is bob we will attempt to checkout bob-AVR'''
         self.progress("Generate stable releases done")
 
         self.progress("Generating manifest")
-        base_url = 'https://firmware.ardupilot.org'
+        base_url = 'https://firmware.abyssal.org'
         generator = generate_manifest.ManifestGenerator(self.binaries,
                                                         base_url)
         generator.run()

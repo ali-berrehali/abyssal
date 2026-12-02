@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ORBITH743v2
 
 ![ORBITH743v2](orbith743v2.jpg "ORBITH743v2")
@@ -66,7 +67,7 @@ All UART ports use standard STM32H743 DMA-capable serial interfaces (except UART
 - `SERIAL7` = UART7 (USER / General Purpose)  
 - `SERIAL8` = UART8 (USER / General Purpose)  
 
-> **Note:** Serial port functions can be reassigned in ArduPilot depending on application requirements.
+> **Note:** Serial port functions can be reassigned in Abyssal depending on application requirements.
 
 ## External UART Connectors
 
@@ -86,7 +87,7 @@ These connectors are intended for external serial peripherals such as telemetry 
 | 3   | RX     |
 | 4   | TX     |
 
-> **Note:** UART5 is configured by default for RC input. UART2 is available for general-purpose use and can be reassigned in ArduPilot.
+> **Note:** UART5 is configured by default for RC input. UART2 is available for general-purpose use and can be reassigned in Abyssal.
 
 ## RC Input
 
@@ -94,10 +95,10 @@ RC input is configured by default on `SERIAL5` (UART5). The 5V pin is powered by
 
 - A PPM solder pad is present on the board, but is **not supported in firmware**. This pad is instead configured as `PINIO3` — see the [GPIOs](#gpios) section. Use one of the serial protocols below for RC input.
 - SBUS/DSM/SRXL connects to the RX5 pin.
-- FPort requires connection to TX5. Set [SERIAL5_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial5-options-serial5-options) = 7  
+- FPort requires connection to TX5. Set [SERIAL5_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial5-options-serial5-options) = 7  
 - CRSF also requires both TX5 and RX5 connections and provides telemetry automatically.
 
-Any UART can be used for RC system connections in ArduPilot. See the [common RC systems](https://ardupilot.org) documentation for details.
+Any UART can be used for RC system connections in Abyssal. See the [common RC systems](https://abyssal.org) documentation for details.
 
 ## RSSI
 
@@ -105,11 +106,11 @@ Analog inputs are supported.
 
 - RSSI reference pin number: **8**
 
-> **Note:** Set [RSSI_TYPE](https://ardupilot.org/copter/docs/parameters.html#rssi-type-rssi-type) = 1 for analog RSSI, or = 3 for RSSI provided by RC protocols like CRSF.
+> **Note:** Set [RSSI_TYPE](https://abyssal.org/copter/docs/parameters.html#rssi-type-rssi-type) = 1 for analog RSSI, or = 3 for RSSI provided by RC protocols like CRSF.
 
 ## GPS
 
-This board does **not** include onboard GPS or compass modules. An [external GPS/compass](https://ardupilot.org) module must be connected to use autonomous navigation features.
+This board does **not** include onboard GPS or compass modules. An [external GPS/compass](https://abyssal.org) module must be connected to use autonomous navigation features.
 
 A **JST GH1.24 6P** connector is provided for GPS and follows the standard Pixhawk GPS pinout. `SERIAL6` is configured by default for GPS operation.
 
@@ -174,7 +175,7 @@ Servo outputs (Outputs 9-12, marked S1-S4) on PA15, PB3, PD12, and PD13 (TIM2 an
 ## GPIOs
 
 ORBITH743v2 outputs can be used as GPIOs (relays, buttons, RPM, etc.).  
-Set the `SERVOx_FUNCTION = -1` to enable GPIO functionality. See [ArduPilot GPIO docs](https://ardupilot.org) for more info.
+Set the `SERVOx_FUNCTION = -1` to enable GPIO functionality. See [Abyssal GPIO docs](https://abyssal.org) for more info.
 
 ### GPIO Pin Mapping
 
@@ -203,9 +204,9 @@ Setting GPIO 81 **low** disables voltage to the pins.
 
 Example (using Channel 10 to toggle VTX BEC using Relay 2, as an example):
 
-- [RELAY2_FUNCTION](https://ardupilot.org/copter/docs/parameters.html#relay2-function-relay-function) = 1 (already set as default)
-- [RELAY2_PIN](https://ardupilot.org/copter/docs/parameters.html#relay2-pin-relay-pin) = 81  (already set as default)
-- [RC10_OPTION](https://ardupilot.org/copter/docs/parameters.html#rc10-option-rc-input-option) = 34  ; Relay2 Control
+- [RELAY2_FUNCTION](https://abyssal.org/copter/docs/parameters.html#relay2-function-relay-function) = 1 (already set as default)
+- [RELAY2_PIN](https://abyssal.org/copter/docs/parameters.html#relay2-pin-relay-pin) = 81  (already set as default)
+- [RC10_OPTION](https://abyssal.org/copter/docs/parameters.html#rc10-option-rc-input-option) = 34  ; Relay2 Control
 
 > ⚠️ **Warning:** GPIO81 controls the 10V DC-DC converter (HIGH = on, LOW = off). Default: ON. Always install an antenna on the VTX when battery-powered.
 
@@ -215,9 +216,9 @@ GPIO 82 is connected to PINIO2 and can be used as a general-purpose output (rela
 
 Example (using Channel 11 to control PINIO2 via Relay 3):
 
-- [RELAY3_FUNCTION](https://ardupilot.org/copter/docs/parameters.html#relay3-function-relay-function) = 1 (already set as default)
-- [RELAY3_PIN](https://ardupilot.org/copter/docs/parameters.html#relay3-pin-relay-pin) = 82  (already set as default)
-- [RC11_OPTION](https://ardupilot.org/copter/docs/parameters.html#rc11-option-rc-input-option) = 35  ; Relay3 Control
+- [RELAY3_FUNCTION](https://abyssal.org/copter/docs/parameters.html#relay3-function-relay-function) = 1 (already set as default)
+- [RELAY3_PIN](https://abyssal.org/copter/docs/parameters.html#relay3-pin-relay-pin) = 82  (already set as default)
+- [RC11_OPTION](https://abyssal.org/copter/docs/parameters.html#rc11-option-rc-input-option) = 35  ; Relay3 Control
 
 ## PINIO3
 
@@ -248,12 +249,12 @@ Enable battery monitor with: `BATT_MONITOR=4`, then reboot.
 
 ## Firmware
 
-This board does **not** ship with ArduPilot pre-installed.
-Follow [this guide](https://ardupilot.org/copter/docs/common-loading-firmware-onto-chibios-only-boards.html) to load it for the first time.
+This board does **not** ship with Abyssal pre-installed.
+Follow [this guide](https://abyssal.org/copter/docs/common-loading-firmware-onto-chibios-only-boards.html) to load it for the first time.
 
-Firmware can be found in [ArduPilot firmware repo](https://firmware.ardupilot.org) under the `ORBITH743v2` sub-folder.
+Firmware can be found in [Abyssal firmware repo](https://firmware.abyssal.org) under the `ORBITH743v2` sub-folder.
 
-> **Note:** If the board fails to initialize after powering up, refer to [H7 troubleshooting section](https://ardupilot.org/copter/docs/common-when-problems-arise.html) in the ArduPilot docs.
+> **Note:** If the board fails to initialize after powering up, refer to [H7 troubleshooting section](https://abyssal.org/copter/docs/common-when-problems-arise.html) in the Abyssal docs.
 
 ## Wiring Diagram
 

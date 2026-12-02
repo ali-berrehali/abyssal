@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SIYI N7 Flight Controller
 
 The SIYI N7 flight controller is sold by a range of
@@ -163,7 +164,7 @@ The SIYI N7 has one builtin IST8310 compass.
 
 The 5 AUX PWM ports can be used as GPIOs (relays, buttons, RPM etc).
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - PWM1 50
 - PWM2 51
@@ -185,6 +186,6 @@ BRD_HEAT_TARG parameter, which is in degrees C.
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_BattMonitor_config.h"
 
 #if AP_BATTERY_ENABLED
@@ -1109,7 +1110,7 @@ bool AP_BattMonitor::arming_checks(size_t buflen, char *buffer) const
         }
 
 #if !AP_BATTERY_SUM_ENABLED
-        // CONVERSION - Added Sep 2024 for ArduPilot 4.6 as we are
+        // CONVERSION - Added Sep 2024 for Abyssal 4.6 as we are
         // removing the SUM backend on 1MB boards.  Give a
         // more-specific error for the sum backend:
         if (expected_type == Type::Sum) {

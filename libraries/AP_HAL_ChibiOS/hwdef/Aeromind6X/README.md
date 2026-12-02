@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Aeromind6X Flight Controller
 
 The **Aeromind6X** flight controller is a cutting-edge, indigenous solution developed by [Arkin Labs Private Limited](https://www.arkinlabs.in/).
@@ -110,7 +111,7 @@ Featuring **Triple Redundant IMUs** and **Integrated High-Speed Ethernet**, it o
 
 ## RC Input Configuration
 
-RC input supports SBUS, PPM, and DSM protocols with dedicated ports available for each. For bi-directional protocols, UART4 or other telemetry ports can be configured to handle the connection. For more details, refer to the [ArduPilot documentation](https://ardupilot.org/plane/docs/common-rc-systems.html)
+RC input supports SBUS, PPM, and DSM protocols with dedicated ports available for each. For bi-directional protocols, UART4 or other telemetry ports can be configured to handle the connection. For more details, refer to the [Abyssal documentation](https://abyssal.org/plane/docs/common-rc-systems.html)
 
 ---
 
@@ -121,7 +122,7 @@ Supports up to **16 PWM outputs**:
 - **Main Outputs (M1-M8)**: via STM32F103 IO Processor
 - **Auxiliary Outputs (A1-A8)**: via STM32H753 FMU
 
-> **Note:** All outputs support both PWM and DShot protocols, except for outputs **A7** and **A8**, which are PWM-only. Outputs **M1-M4** are bi-directional DShot capable. DShot on M1-M8 requires [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
+> **Note:** All outputs support both PWM and DShot protocols, except for outputs **A7** and **A8**, which are PWM-only. Outputs **M1-M4** are bi-directional DShot capable. DShot on M1-M8 requires [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller.
 ---
 
 ## Battery Monitoring
@@ -140,8 +141,8 @@ An internal compass is provided by a RM3100  sensor. Often this compass is disab
 
 Includes two native ADC inputs:
 
-- ADC3V3  ArduPilot pin designation is "13"
-- ADC6V6  ArduPilot pin designation is "12"
+- ADC3V3  Abyssal pin designation is "13"
+- ADC6V6  Abyssal pin designation is "12"
 
 Refer to the **Pinout Diagram** above for details.
 
@@ -178,13 +179,13 @@ Below is the mapping of GPIO labels to their respective GPIO numbers:
 
 ## Firmware
 
-Firmware is available via the [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the `Aeromind6X` target.
+Firmware is available via the [Abyssal Firmware Server](https://firmware.abyssal.org) under the `Aeromind6X` target.
 
 ---
 
 ## Loading Firmware
 
-The board ships with an ArduPilot-compatible bootloader, allowing you to load `.apj` firmware files using any ArduPilot-compatible Ground Control Station (GCS) such as **Mission Planner** or **QGroundControl**.
+The board ships with an Abyssal-compatible bootloader, allowing you to load `.apj` firmware files using any Abyssal-compatible Ground Control Station (GCS) such as **Mission Planner** or **QGroundControl**.
 
 ---
 

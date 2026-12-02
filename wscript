@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # encoding: utf-8
+# Copyright (C) 2026 Ali Berrehail
 # flake8: noqa
 
 import optparse
@@ -9,10 +10,10 @@ import sys
 import subprocess
 import json
 import fnmatch
-sys.path.insert(0, 'Tools/ardupilotwaf/')
+sys.path.insert(0, 'Tools/abyssalwaf/')
 sys.path.insert(0, 'Tools/scripts/')
 
-import ardupilotwaf
+import abyssalwaf
 import boards
 import shutil
 import build_options
@@ -36,8 +37,8 @@ from waflib.Configure import conf
 default_prefix = '/usr/'
 
 # Override Build execute and Configure post_recurse methods for autoconfigure purposes
-Build.BuildContext.execute = ardupilotwaf.ap_autoconfigure(Build.BuildContext.execute)
-Configure.ConfigurationContext.post_recurse = ardupilotwaf.ap_configure_post_recurse()
+Build.BuildContext.execute = abyssalwaf.ap_autoconfigure(Build.BuildContext.execute)
+Configure.ConfigurationContext.post_recurse = abyssalwaf.ap_configure_post_recurse()
 
 
 # Get the GitHub Actions summary file path
@@ -144,7 +145,7 @@ def add_script_options(g):
 
 def options(opt):
     opt.load('compiler_cxx compiler_c waf_unit_test python')
-    opt.load('ardupilotwaf')
+    opt.load('abyssalwaf')
     opt.load('build_summary')
 
     g = opt.ap_groups['configure']
@@ -324,8 +325,8 @@ submodules at specific revisions.
         action='store',
         default='',
         help='''Where to save data like parameters, log and terrain.
-This is the --localstatedir + ArduPilots subdirectory [default:
-board-dependent, usually /var/lib/ardupilot]''')
+This is the --localstatedir + Abyssals subdirectory [default:
+board-dependent, usually /var/lib/abyssal]''')
 
     g.add_option('--rsync-dest',
         dest='rsync_dest',
@@ -925,7 +926,7 @@ def _build_recursion(bld):
 
 def _build_post_funs(bld):
     if bld.cmd == 'check':
-        bld.add_post_fun(ardupilotwaf.test_summary)
+        bld.add_post_fun(abyssalwaf.test_summary)
     else:
         bld.build_summary_post_fun()
 
@@ -949,7 +950,7 @@ def build(bld):
 
     bld.post_mode = Build.POST_LAZY
 
-    bld.load('ardupilotwaf')
+    bld.load('abyssalwaf')
 
     bld.env.AP_LIBRARIES_OBJECTS_KW.update(
         use=['mavlink'],
@@ -992,28 +993,28 @@ def build(bld):
         import vscode_helper
         vscode_helper.update_settings(bld)
 
-ardupilotwaf.build_command('check',
+abyssalwaf.build_command('check',
     program_group_list='all',
     doc='builds all programs and run tests',
 )
-ardupilotwaf.build_command('check-all',
+abyssalwaf.build_command('check-all',
     program_group_list='all',
     doc='shortcut for `waf check --alltests`',
 )
 
 for name in (vehicles + ['bootloader','iofirmware','AP_Periph','replay']):
-    ardupilotwaf.build_command(name,
+    abyssalwaf.build_command(name,
         program_group_list=name,
         doc='builds %s programs' % name,
     )
 
-ardupilotwaf.build_command('renode-physics',
+abyssalwaf.build_command('renode-physics',
     targets='tool/renode-physics',
     doc='builds the Renode physics sidecar (needs --board sitl)',
 )
 
 for program_group in ('all', 'bin', 'tool', 'examples', 'tests', 'benchmarks'):
-    ardupilotwaf.build_command(program_group,
+    abyssalwaf.build_command(program_group,
         program_group_list=program_group,
         doc='builds all programs of %s group' % program_group,
     )

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,7 +16,7 @@
  */
 
 /*
- * Adapted from Pierre Kancir's ArduPilot plugin for Gazebo
+ * Adapted from Pierre Kancir's Abyssal plugin for Gazebo
  */
 
 #include "libAP_JSON.h"
@@ -25,7 +26,7 @@
 // SITL JSON interface supplies 16 servo channels
 #define MAX_SERVO_CHANNELS 16
 
-// The servo packet received from ArduPilot SITL. Defined in SIM_JSON.h.
+// The servo packet received from Abyssal SITL. Defined in SIM_JSON.h.
 struct servo_packet {
     uint16_t magic; // 18458 expected magic value
     uint16_t frame_rate;
@@ -51,18 +52,18 @@ bool libAP_JSON::InitSockets(const char *fdm_address, const uint16_t fdm_port_in
 }
 
 bool libAP_JSON::ReceiveServoPacket(uint16_t servo_out[]) {
-    // Added detection for whether ArduPilot is online or not.
-    // If ArduPilot is detected (receive of fdm packet from someone),
+    // Added detection for whether Abyssal is online or not.
+    // If Abyssal is detected (receive of fdm packet from someone),
     // then socket receive wait time is increased from 1ms to 1 sec
     // to accommodate network jitter.
-    // If ArduPilot is not detected, receive call blocks for 1ms
+    // If Abyssal is not detected, receive call blocks for 1ms
     // on each call.
-    // Once ArduPilot presence is detected, it takes this many
+    // Once Abyssal presence is detected, it takes this many
     // missed receives before declaring the FCS offline.
 
     uint32_t waitMs;
     if (ap_online) {
-        // Increase timeout for recv once we detect a packet from ArduPilot FCS.
+        // Increase timeout for recv once we detect a packet from Abyssal FCS.
         // If this value is too high then it will block the main Gazebo update loop
         // and adversely affect the RTF.
         waitMs = 10;
@@ -100,7 +101,7 @@ bool libAP_JSON::ReceiveServoPacket(uint16_t servo_out[]) {
             if (++connectionTimeoutCount > connectionTimeoutMaxCount) {
                 connectionTimeoutCount = 0;
                 ap_online = false;
-                std::cout << "[libAP_JSON] " << "Broken ArduPilot connection (no packets received)" << std::endl;
+                std::cout << "[libAP_JSON] " << "Broken Abyssal connection (no packets received)" << std::endl;
             }
         }
         return false;
@@ -131,7 +132,7 @@ bool libAP_JSON::ReceiveServoPacket(uint16_t servo_out[]) {
     fcu_frame_rate = pkt.frame_rate;
     if (pkt.frame_count < fcu_frame_count) {
         // @TODO - implement re-initialisation
-        std::cout << "[libAP_JSON] ArduPilot controller has reset\n";
+        std::cout << "[libAP_JSON] Abyssal controller has reset\n";
     }
     else if (pkt.frame_count == fcu_frame_count) {
         // received duplicate frame, skip
@@ -149,7 +150,7 @@ bool libAP_JSON::ReceiveServoPacket(uint16_t servo_out[]) {
     if (!ap_online) {
         ap_online = true;
 
-        std::cout << "[libAP_JSON] " << "Connected to ArduPilot controller @ "
+        std::cout << "[libAP_JSON] " << "Connected to Abyssal controller @ "
                   << fcu_address << ":" << fcu_port_out << "\n";
     }
 
@@ -172,7 +173,7 @@ void libAP_JSON::SendState(double timestamp, // seconds
     //   y right
     //   z down
 
-    // Example ArduPilot JSON interface messages. Preceed and terminate with \n
+    // Example Abyssal JSON interface messages. Preceed and terminate with \n
     // {"timestamp":2500,"imu":{"gyro":[0,0,0],"accel_body":[0,0,0]},"position":[0,0,0],"attitude":[0,0,0],"velocity":[0,0,0]}
 
     // using namespace rapidjson;
@@ -204,7 +205,7 @@ void libAP_JSON::SendState(double timestamp, // seconds
 
     s = s + "}\n"; // close the JSON
     
-    // send JSON string to ArduPilot
+    // send JSON string to Abyssal
     auto bytes_sent = sock.sendto(
         s.c_str(), s.size(),
         fcu_address,

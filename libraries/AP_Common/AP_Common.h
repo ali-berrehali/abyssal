@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,7 +15,7 @@
  */
 ///
 /// @file       AP_Common.h
-/// @brief		Common definitions and utility routines for the ArduPilot
+/// @brief		Common definitions and utility routines for the Abyssal
 ///				libraries.
 ///
 

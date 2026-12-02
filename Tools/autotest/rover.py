@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 Drive Rover in SITL
 
@@ -2903,7 +2904,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
             raise NotAchievedException("Expected lat=%d got=%d" % (1 * 1e7, downloaded_items[0].x))
         if abs(int(downloaded_items[0].y) - int(1 * 1e7)) > 10:
             raise NotAchievedException("Expected lng=%d got=%d" % (1 * 1e7, downloaded_items[0].y))
-        # at some stage ArduPilot will stop rounding altitude.  This
+        # at some stage Abyssal will stop rounding altitude.  This
         # will break then.
         if abs(downloaded_items[0].z - int(17.6)) > 0.0001:
             raise NotAchievedException("Expected alt=%f got=%f" % (17.6, downloaded_items[0].z))
@@ -2912,7 +2913,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
             raise NotAchievedException("Expected lat=%d got=%d" % (2 * 1e7, downloaded_items[0].x))
         if abs(int(downloaded_items[1].y) - int(2 * 1e7)) > 10:
             raise NotAchievedException("Expected lng=%d got=%d" % (2 * 1e7, downloaded_items[0].y))
-        # at some stage ArduPilot will stop rounding altitude.  This
+        # at some stage Abyssal will stop rounding altitude.  This
         # will break then.
         if abs(downloaded_items[1].z - int(19.1)) > 0.0001:
             raise NotAchievedException("Expected alt=%f got=%f" % (19.1, downloaded_items[1].z))
@@ -2932,7 +2933,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
             raise NotAchievedException("Expected lat=%d got=%d" % (1 * 1e7, downloaded_items[0].x))
         if abs(int(downloaded_items[0].y) - int(1 * 1e7)) > 10:
             raise NotAchievedException("Expected lng=%d got=%d" % (1 * 1e7, downloaded_items[0].y))
-        # at some stage ArduPilot will stop rounding altitude.  This
+        # at some stage Abyssal will stop rounding altitude.  This
         # will break then.
         if abs(int(downloaded_items[0].z) - int(17.3)) > 0.0001:
             raise NotAchievedException("Expected alt=%f got=%f" % (17.3, downloaded_items[0].z))
@@ -2941,7 +2942,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
             raise NotAchievedException("Expected lat=%d got=%d" % (2 * 1e7, downloaded_items[0].x))
         if abs(int(downloaded_items[1].y) - int(2 * 1e7)) > 10:
             raise NotAchievedException("Expected lng=%d got=%d" % (2 * 1e7, downloaded_items[0].y))
-        # at some stage ArduPilot will stop rounding altitude.  This
+        # at some stage Abyssal will stop rounding altitude.  This
         # will break then.
         if abs(int(downloaded_items[1].z) - int(17.3)) > 0.0001:
             raise NotAchievedException("Expected alt=%f got=%f" % (17.3, downloaded_items[0].z))
@@ -3403,7 +3404,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
             mav2.mav.srcSystem = self.mav.mav.srcSystem
             mav2.mav.srcComponent = self.mav.mav.srcComponent
             self.progress("Sending item on second link")
-            # note that the routing table in ArduPilot now will say
+            # note that the routing table in Abyssal now will say
             # this sysid/compid is on both links which may cause
             # weirdness...
             items[0].pack(mav2.mav)
@@ -4392,9 +4393,9 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
     def test_fence_upload_timeouts_2(self, target_system=1, target_component=1):
         self.start_subtest("fence upload timeouts 2")
         self.progress("Telling victim there will be two items coming")
-        # avoid a timeout race condition where ArduPilot re-requests a
+        # avoid a timeout race condition where Abyssal re-requests a
         # fence point before we receive and respond to the first one.
-        # Since ArduPilot has a 1s timeout on re-requesting, This only
+        # Since Abyssal has a 1s timeout on re-requesting, This only
         # requires a round-trip delay of 1/speedup seconds to trigger
         # - and that has been seen in practise on Travis
         self.context_push()
@@ -4767,7 +4768,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
         self.set_parameters({
             "AVOID_ENABLE": 3,
             "OA_TYPE": 2,
-            "FENCE_MARGIN": 0, # FIXME: https://github.com/ArduPilot/ardupilot/issues/11601
+            "FENCE_MARGIN": 0, # FIXME: https://github.com/Abyssal/abyssal/issues/11601
         })
         self.reboot_sitl()
         self.change_mode('AUTO')
@@ -4804,7 +4805,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
         self.set_parameters({
             "AVOID_ENABLE": 3,
             "OA_TYPE": 2,
-            "FENCE_MARGIN": 0, # FIXME: https://github.com/ArduPilot/ardupilot/issues/11601
+            "FENCE_MARGIN": 0, # FIXME: https://github.com/Abyssal/abyssal/issues/11601
         })
         self.reboot_sitl()
         self.change_mode('GUIDED')
@@ -5458,7 +5459,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
             ])
 
     def SendToComponents(self):
-        '''Test ArduPilot send_to_components function'''
+        '''Test Abyssal send_to_components function'''
         self.set_parameter("CAM1_TYPE", 5) # Camera with MAVlink trigger
         self.reboot_sitl() # needed for CAM1_TYPE to take effect
         self.progress("Introducing ourselves to the autopilot as a component")
@@ -6528,7 +6529,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
                                           robust_parsing=True,
                                           source_system=7,
                                           source_component=7)
-        # send a heartbeat or two to make sure ArduPilot's aware:
+        # send a heartbeat or two to make sure Abyssal's aware:
 
         def heartbeat_on_mav2(mav, m):
             '''send a heartbeat on mav2 whenever we get one on mav'''
@@ -6818,7 +6819,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
         import urllib.request
 
         main_page = urllib.request.urlopen(url).read().decode('utf-8')
-        if main_page.find('ArduPilot Web Server') == -1:
+        if main_page.find('Abyssal Web Server') == -1:
             raise NotAchievedException("Expected banner on main page")
 
         board_status = urllib.request.urlopen(url + '/@DYNAMIC/board_status.shtml').read().decode('utf-8')
@@ -6844,7 +6845,7 @@ Brakes have negligible effect (with=%0.2fm without=%0.2fm delta=%0.2fm)
 
             try:
                 mav2 = mavutil.mavlink_connection(
-                    "tcp:localhost:%u" % self.adjust_ardupilot_port(5763),
+                    "tcp:localhost:%u" % self.adjust_abyssal_port(5763),
                     source_system=42, source_component=7)
                 self.wait_heartbeat(timeout=60)
                 self.assert_receive_message('HEARTBEAT', mav=mav2, timeout=30,
@@ -7048,7 +7049,7 @@ return update()
 
                 self.wait_ready_to_arm()
                 peer = mavutil.mavlink_connection(
-                    "tcp:localhost:%u" % self.adjust_ardupilot_port(5763),
+                    "tcp:localhost:%u" % self.adjust_abyssal_port(5763),
                     source_system=0xFFFFFFFE, source_component=7)
                 # A follow target in the upper half must not be treated as a
                 # negative/unset parameter, nor confused with its low-byte alias.
@@ -7175,7 +7176,7 @@ return update()
                 # our own GCS with a 32 bit source system, and a targeted
                 # message each way
                 mav2 = mavutil.mavlink_connection(
-                    "tcp:localhost:%u" % self.adjust_ardupilot_port(5763),
+                    "tcp:localhost:%u" % self.adjust_abyssal_port(5763),
                     robust_parsing=True,
                     source_system=70000,
                     source_component=7,
@@ -8278,7 +8279,7 @@ return update()
         self.wait_radio_rc_channels_pwm(values, expected_pwm[0:8], 8, count=8)
 
         self.start_subtest("oversize count is clamped")
-        # the message carries 32 channels and ArduPilot takes at most
+        # the message carries 32 channels and Abyssal takes at most
         # MAX_RCIN_CHANNELS of them.  RC_CHANNELS is all we can see here and
         # it reports at most NUM_RC_CHANNELS, so this demonstrates only that
         # no more than 16 channels come back, not where the input-side clamp

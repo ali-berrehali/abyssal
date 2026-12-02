@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Heli_IM_Col_Tune Lua Script
 
 This is a useful tool when setting up a traditional heli.  It is used to tune the `IM_STAB_COL_<X>` input curve.  Typically, it is awkward to tune the `IM_STAB_COL_2` and `IM_STAB_COL_3` parameters to get the heli hovering around mid-stick with the desired finesse to maintain the hover, unless you have someone working on the GCS for you.  This tool provides a more intuitive approach using two pots on your RC transmitter.
@@ -8,7 +9,7 @@ One pot controls the output value that correlates to the 50% input (i.e. mid-sti
 
 The script updates the parameters every 0.5 seconds based on the position of the pots, allowing for easy tuning until the desired 'feel' is achieved.
 
-It is worth noting that this script preserves the constraints set by ArduPilot:
+It is worth noting that this script preserves the constraints set by Abyssal:
 
 0 <= `IM_STAB_COL_1` < `IM_STAB_COL_2` < `IM_STAB_COL_3` < `IM_STAB_COL_4` <= 100
 
@@ -26,7 +27,7 @@ The limits imposed on the values controlled by the pots are as follows:
 
 ## Setup and Use
 
-- If you have not done so already, follow the instructions on ArduPilot's wiki page to enable scripting.
+- If you have not done so already, follow the instructions on Abyssal's wiki page to enable scripting.
 
 - To get appropriate feedback from the script it is advised to set `SCR_DEBUG_LVL` to 3.
 

@@ -1,6 +1,7 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   polynomial fitting class, originally written by Siddharth Bharat Purohit
-  re-written for ArduPilot by Andrew Tridgell
+  re-written for Abyssal by Andrew Tridgell
 
   This fits a polynomial of a given order to a set of data, running as
   an online algorithm with minimal storage

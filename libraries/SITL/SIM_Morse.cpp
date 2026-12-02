@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -503,7 +504,7 @@ void Morse::update(const struct sitl_input &input)
         initial_time_s = state.timestamp - dt_s;
     }
 
-    // convert from state variables to ardupilot conventions
+    // convert from state variables to abyssal conventions
     dcm.from_euler(state.pose.roll, -state.pose.pitch, -state.pose.yaw);
 
     gyro = Vector3f(state.imu.angular_velocity[0],

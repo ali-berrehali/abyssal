@@ -9,7 +9,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/project
 EXTERNPROTO "../protos/Iris.proto"
 
 WorldInfo {
-  title "Iris Ardupilot"
+  title "Iris Abyssal"
   basicTimeStep 2
   FPS 20
 }
@@ -53,7 +53,7 @@ StraightRoadSegment {
 }
 Iris {
   translation 0 0 0.09
-  controller "ardupilot_vehicle_controller"
+  controller "abyssal_vehicle_controller"
   controllerArgs [
     "--motors"
     "m1_motor, m2_motor, m3_motor, m4_motor"

@@ -3,7 +3,7 @@
 # References:
 #   Website:       https://www.t3gemstone.org/en
 #   Board Specs:   https://docs.t3gemstone.org/en/boards/o1/introduction
-#   Documentation: https://docs.t3gemstone.org/en/projects/ardupilot
+#   Documentation: https://docs.t3gemstone.org/en/projects/abyssal
 
 env TOOLCHAIN aarch64-linux-gnu
 
@@ -47,10 +47,10 @@ LINUX_SPIDEV "icm20948" 0   3      SPI_MODE_3 8   SPI_CS_KERNEL 4*MHZ  8*MHZ
 LINUX_SPIDEV "bmp390"   0   1      SPI_MODE_3 8   SPI_CS_KERNEL 10*MHZ 10*MHZ
 
 # Directories:
-define HAL_BOARD_LOG_DIRECTORY     "/opt/ardupilot/var/log"
-define HAL_BOARD_TERRAIN_DIRECTORY "/opt/ardupilot/var/terrain"
-define HAL_BOARD_STORAGE_DIRECTORY "/opt/ardupilot/var/storage"
-define HAL_PARAM_DEFAULTS_PATH     "/opt/ardupilot/etc/ardupilot.parm"
+define HAL_BOARD_LOG_DIRECTORY     "/opt/abyssal/var/log"
+define HAL_BOARD_TERRAIN_DIRECTORY "/opt/abyssal/var/terrain"
+define HAL_BOARD_STORAGE_DIRECTORY "/opt/abyssal/var/storage"
+define HAL_PARAM_DEFAULTS_PATH     "/opt/abyssal/etc/abyssal.parm"
 
 // FIXME: use of this define should go away:
 define CONFIG_HAL_BOARD_SUBTYPE HAL_BOARD_SUBTYPE_LINUX_T3_GEM_O1

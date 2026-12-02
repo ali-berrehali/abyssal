@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -253,7 +254,7 @@ private:
     uint32_t last_pps_ms; // Timestamp of the last PPS (packets per second) calculation, in milliseconds.
     uint32_t tx_pps; // Last telemetry PPS received from Tx
     uint32_t have_tx_pps; // 0=never received, 1=received at least one, 2=received recently
-    uint32_t valid_connection; // Take some time before admitting to ardupilot we have a connection
+    uint32_t valid_connection; // Take some time before admitting to abyssal we have a connection
     uint32_t telem_send_count; // How many telemetry packets have i sent?
 
     // Parameters

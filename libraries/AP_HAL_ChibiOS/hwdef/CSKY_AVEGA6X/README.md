@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CSKY_AVEGA6X
 
 The CSKY_AVEGA6X autopilot is manufactured by [CSKY](https://csky.space).
@@ -97,7 +98,7 @@ Channels within the same timer group must use the same output rate. If any chann
 
 The board has a single-wire RC input (`RC IN`) supporting PPM, S.Bus, and other single-wire protocols. A dedicated DSM connector is also provided for Spektrum satellite receivers.
 
-For serial protocols such as CRSF, ELRS, or SRXL2, use a spare UART (e.g., SERIAL6) and set `SERIALx_PROTOCOL` to `23` (RCIN). See the ArduPilot [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) documentation for protocol-specific options.
+For serial protocols such as CRSF, ELRS, or SRXL2, use a spare UART (e.g., SERIAL6) and set `SERIALx_PROTOCOL` to `23` (RCIN). See the Abyssal [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) documentation for protocol-specific options.
 
 ## RSSI / Analog Inputs
 
@@ -165,13 +166,13 @@ These ports can be used to flash firmware or debug the respective processors usi
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot-compatible bootloader. The standard way to load firmware is via Mission Planner or QGroundControl, which can flash the `.apj` file. Firmware is available from the [ArduPilot firmware server](https://firmware.ardupilot.org) under the `CSKY_AVEGA6X` folder.
+The board comes pre-installed with an Abyssal-compatible bootloader. The standard way to load firmware is via Mission Planner or QGroundControl, which can flash the `.apj` file. Firmware is available from the [Abyssal firmware server](https://firmware.abyssal.org) under the `CSKY_AVEGA6X` folder.
 
 ### SD Card Flashing
 
 The bootloader can automatically flash a file from an SD card:
 
-1. Insert an SD card containing a file named exactly `ardupilot.abin` in the root directory.
+1. Insert an SD card containing a file named exactly `abyssal.abin` in the root directory.
 2. Power on the board.
 3. The bootloader will automatically flash the firmware.
 

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 Fly ArduPlane QuadPlane in SITL
 
@@ -3469,7 +3470,7 @@ class AutoTestQuadPlane(vehicle_test_suite.TestSuite):
         self.install_applet_script_context(applet_script)
         self.reboot_sitl()
         self.wait_ekf_happy()
-        self.wait_text("ArduPilot Ready", check_context=True)
+        self.wait_text("Abyssal Ready", check_context=True)
         self.wait_text("Arming Checks .* loaded", timeout=30, check_context=True, regex=True)
         '''self.install_messageprinter_handlers_context(['PARAM_VALUE'])'''
 

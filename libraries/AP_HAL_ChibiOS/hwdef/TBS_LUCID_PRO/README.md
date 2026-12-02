@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # TBS LUCID PRO Flight Controller
 
 The TBS LUCID PRO/Freestyle is a flight controller produced by [Team Black Sheep](https://www.team-blacksheep.com/).
@@ -90,7 +91,7 @@ The TBS LUCID PRO does not have a builtin compass, but you can attach an externa
 
 ## Firmware
 
-Firmware for this board can be found [here](https://firmware.ardupilot.org) in sub-folders labeled “TBS_LUCID_PRO”
+Firmware for this board can be found [here](https://firmware.abyssal.org) in sub-folders labeled “TBS_LUCID_PRO”
 
 ## Loading Firmware
 
@@ -99,5 +100,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

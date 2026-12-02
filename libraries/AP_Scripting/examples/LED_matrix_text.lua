@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
 Script to control LED strips based on the roll of the aircraft. This is an example to demonstrate
 the LED interface for WS2812 LEDs
@@ -190,7 +191,7 @@ gcs:send_text(6, "LEDs: chan=" .. tostring(chan))
 serialLED:set_num_profiled(chan,  matrix_x * matrix_y)
 
 local offset = 8;
-local text_string = "ArduPilot"
+local text_string = "Abyssal"
 
 local function display_char(char,r,g,b,offset_in)
 local char_offset = 0

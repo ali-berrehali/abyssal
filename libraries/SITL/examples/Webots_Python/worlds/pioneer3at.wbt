@@ -8,7 +8,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/appearances/protos/Grass.proto"
 
 WorldInfo {
-  title "Pioneer3at Ardupilot"
+  title "Pioneer3at Abyssal"
   basicTimeStep 2
   FPS 20
 }
@@ -36,7 +36,7 @@ StraightRoadSegment {
   length 140
 }
 Pioneer3at {
-  controller "ardupilot_vehicle_controller"
+  controller "abyssal_vehicle_controller"
   controllerArgs [
     "--motors"
     "front left wheel, back left wheel, front right wheel, back right wheel"

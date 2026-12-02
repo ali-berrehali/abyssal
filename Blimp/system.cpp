@@ -1,7 +1,8 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Blimp.h"
 
 /*****************************************************************************
-*   The init_ardupilot function processes everything we need for an in - air restart
+*   The init_abyssal function processes everything we need for an in - air restart
 *        We will determine later if we are actually on the ground and process a
 *        ground start in that case.
 *
@@ -12,7 +13,7 @@ static void failsafe_check_static()
     blimp.failsafe_check();
 }
 
-void Blimp::init_ardupilot()
+void Blimp::init_abyssal()
 {
     // initialise notify system
     notify.init();

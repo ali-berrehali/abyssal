@@ -28,7 +28,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
             captureLock = new object();
             pendingInputs = new Dictionary<int, bool>();
             edges = new List<Edge>();
-            deviceName = "ArduPilot";
+            deviceName = "Abyssal";
             sampleRate = DefaultSampleRate;
             spiFrequency = DefaultSpiFrequency;
         }
@@ -642,7 +642,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
             listenerThread = new Thread(() => AcceptLoop(listener))
             {
                 IsBackground = true,
-                Name = "ArduPilot sigrok " + value,
+                Name = "Abyssal sigrok " + value,
             };
             listenerThread.Start();
             this.Log(LogLevel.Info,

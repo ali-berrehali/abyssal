@@ -1,4 +1,4 @@
-// Physics-driven I2C compass models used by ArduPilot production backends.
+// Physics-driven I2C compass models used by Abyssal production backends.
 using System;
 using Antmicro.Renode.Core;
 using Antmicro.Renode.Peripherals.Miscellaneous;
@@ -116,7 +116,7 @@ namespace Antmicro.Renode.Peripherals.Sensors
         private const byte Ready = 1 << 3;
         private const byte DeviceId = 0xC4;
         // The MAG3110 data sheet specifies 0.1 microtesla (1 milligauss) per
-        // LSB, but the ArduPilot backend uses 1000 milligauss per LSB. Match
+        // LSB, but the Abyssal backend uses 1000 milligauss per LSB. Match
         // the production backend here so Renode exercises its existing scale.
         private const double MilligaussPerLsb = 1000.0;
     }
@@ -187,7 +187,7 @@ namespace Antmicro.Renode.Peripherals.Sensors
 
         protected override void UpdateSample()
         {
-            // ArduPilot's external-I2C auto probe applies ROTATION_YAW_90.
+            // Abyssal's external-I2C auto probe applies ROTATION_YAW_90.
             WriteS16LE(Output, ScaleS16(Field[1], MilligaussPerLsb));
             WriteS16LE(Output + 2, ScaleS16(-Field[0], MilligaussPerLsb));
             WriteS16LE(Output + 4, ScaleS16(Field[2], MilligaussPerLsb));
@@ -538,7 +538,7 @@ namespace Antmicro.Renode.Peripherals.Sensors
             }
             if((Registers[ConfigA] & BiasMask) != NormalBias)
             {
-                // Values chosen so ArduPilot's startup calibration produces
+                // Values chosen so Abyssal's startup calibration produces
                 // unit scaling on all three axes.
                 WriteS16(Output, -696);
                 WriteS16(Output + 2, -696);

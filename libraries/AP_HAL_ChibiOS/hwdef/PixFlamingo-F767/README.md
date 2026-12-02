@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # PixFlamingo-F767 Flight Controller
 
 The PixFlamingo-F767 is a flight controller produced by Dheeran Labs.
@@ -118,7 +119,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 Supports I-Bus/S-bus
 
-Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM. See Radio Control Systems for details.
+Any UART can be used for RC system connections in Abyssal also, and is compatible with all protocols except PPM. See Radio Control Systems for details.
 
 ## PWM Output
 
@@ -135,7 +136,7 @@ The PWM is in 5 groups:
 
 All 10 PWM channels can be used for GPIO functions (relays, buttons, RPM etc).
 
-The pin numbers for these PWM channels in ArduPilot are shown below:
+The pin numbers for these PWM channels in Abyssal are shown below:
 
 | PWM Channels | Pin  | PWM Channels | Pin  |
 | ------------ | ---- | ------------ | ---- |
@@ -185,4 +186,4 @@ The compiled firmware is located in folder **"build/PixFlamingo-F767/bin/arducop
 
 ## Loading Firmware
 
-The PixFlamingo-F767 flight controller comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The PixFlamingo-F767 flight controller comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.

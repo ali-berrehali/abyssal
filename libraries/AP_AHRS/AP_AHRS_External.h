@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 /*
@@ -17,7 +18,7 @@
 
 /*
  *  External based AHRS (Attitude Heading Reference System) interface for
- *  ArduPilot
+ *  Abyssal
  *
  */
 

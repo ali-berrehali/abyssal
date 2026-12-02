@@ -1,4 +1,4 @@
-// Observable I2C RGB LED controllers for ArduPilot notification backends.
+// Observable I2C RGB LED controllers for Abyssal notification backends.
 using System;
 using Antmicro.Renode.Peripherals.I2C;
 

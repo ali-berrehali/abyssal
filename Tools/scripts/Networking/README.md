@@ -1,6 +1,7 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Tools/scripts/Networking
 
-Host-side helpers for ArduPilot's SITL networking. The scripts here
+Host-side helpers for Abyssal's SITL networking. The scripts here
 manage the host plumbing that lets SITL binaries with the optional
 `AP_NETWORKING_BACKEND_SITL_TUN` backend bridge their lwIP stack to a
 real TAP device and reach (or be reached from) the wider host network.

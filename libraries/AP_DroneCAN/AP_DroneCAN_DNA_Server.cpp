@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -92,7 +93,7 @@ void AP_DroneCAN_DNA_Server::Database::init_server(uint8_t own_node_id, const ui
     WITH_SEMAPHORE(sem);
 
     // register server node ID and unique ID if not correctly registered. note
-    // that ardupilot mixes the node ID into the unique ID so changing the node
+    // that abyssal mixes the node ID into the unique ID so changing the node
     // ID will "leak" the old node ID
     if (own_node_id != find_node_id(own_unique_id, own_unique_id_len)) {
         register_uid(own_node_id, own_unique_id, own_unique_id_len);

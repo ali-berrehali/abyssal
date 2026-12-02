@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 Common base class for each of the autotest suites
 
@@ -1900,7 +1901,7 @@ class FRSkySPort(FRSky):
         now = self.get_time()
         # self.progress("check poll (%u)" % now)
 
-        # sometimes ArduPilot will not respond to a poll - for
+        # sometimes Abyssal will not respond to a poll - for
         # example, if you poll an unhealthy RPM sensor then we will
         # *never* get a response back.  So we must re-poll (which
         # moves onto the next sensor):
@@ -2414,7 +2415,7 @@ class TestSuite(abc.ABC):
         """Allow subclasses to override SITL streamrate."""
         return 10
 
-    def adjust_ardupilot_port(self, port):
+    def adjust_abyssal_port(self, port):
         '''adjust port in case we do not wish to use the default range (5760 and 5501 etc)'''
         return port
 
@@ -2424,7 +2425,7 @@ class TestSuite(abc.ABC):
             raise ValueError("offset too large")
         return 8000 + offset
 
-    def autotest_connection_string_to_ardupilot(self):
+    def autotest_connection_string_to_abyssal(self):
         return self.sitl_serial_endpoint(0)
 
     def sitl_serial_endpoint(self, serial):
@@ -2441,7 +2442,7 @@ class TestSuite(abc.ABC):
             raise ValueError("SERIAL%u does not have a default MAVLink endpoint" % serial)
         if self.unix_domain_socket:
             return "uds:" + util.unix_domain_socket_path(serial, self.unix_domain_socket_dir)
-        return "tcp:127.0.0.1:%u" % self.adjust_ardupilot_port(tcp_ports[serial])
+        return "tcp:127.0.0.1:%u" % self.adjust_abyssal_port(tcp_ports[serial])
 
     def sitl_rcin_port(self, offset=0):
         if offset > 2:
@@ -2616,7 +2617,7 @@ class TestSuite(abc.ABC):
                 break
 
         old_bootcount = self.get_parameter('STAT_BOOTCNT')
-        # ardupilot SITL may actually NAK the reboot; replace with
+        # abyssal SITL may actually NAK the reboot; replace with
         # run_cmd when we don't do that.
         do_context = False
         if self.valgrind or self.callgrind:
@@ -2668,7 +2669,7 @@ class TestSuite(abc.ABC):
             self.context_pop()
 
     def send_cmd_enter_cpu_lockup(self):
-        """Poke ArduPilot to stop the main loop from running"""
+        """Poke Abyssal to stop the main loop from running"""
         self.mav.mav.command_long_send(self.sysid_thismav(),
                                        1,
                                        mavutil.mavlink.MAV_CMD_PREFLIGHT_REBOOT_SHUTDOWN,
@@ -2996,7 +2997,7 @@ class TestSuite(abc.ABC):
         return ret
 
     def vehicle_code_dirpath(self):
-        '''returns path to vehicle-specific code directory e.g. ~/ardupilot/Rover'''
+        '''returns path to vehicle-specific code directory e.g. ~/abyssal/Rover'''
         dirname = self.log_name()
         if dirname == "QuadPlane":
             dirname = "ArduPlane"
@@ -3036,7 +3037,7 @@ class TestSuite(abc.ABC):
             linestate_within = 46
             linestate = linestate_none
             debug = False
-            if f == "/home/pbarker/rc/ardupilot/libraries/AP_HAL_ChibiOS/LogStructure.h":
+            if f == "/home/pbarker/rc/abyssal/libraries/AP_HAL_ChibiOS/LogStructure.h":
                 debug = True
             for line in open(f).readlines():
                 if debug:
@@ -3662,7 +3663,7 @@ class TestSuite(abc.ABC):
         '''run SITL with --model JSON against pysim's JSON physics backend,
         sending fields from the first frame'''
         # SITL sends to 9002, moved by 10 for each instance like its other ports
-        kwargs.setdefault('port', self.adjust_ardupilot_port(9002))
+        kwargs.setdefault('port', self.adjust_abyssal_port(9002))
         physics = json_physics.JSONPhysics(**kwargs)
         physics.set(**(fields or {}))
         physics.start()
@@ -4040,7 +4041,7 @@ class TestSuite(abc.ABC):
                 break
             count += 1
             if time.time() - tstart > timeout:
-                # ArduPilot can produce messages faster than we can
+                # Abyssal can produce messages faster than we can
                 # consume them.  Until a better solution is found,
                 # just die if that seems to be the case:
                 failed_to_drain = True
@@ -4174,7 +4175,7 @@ class TestSuite(abc.ABC):
         self.HIGH_LATENCY2_links()
 
     def context_set_send_debug_trap_on_exceptions(self, value=True):
-        '''send a debug trap to ArduPilot if an ErrorException is raised.'''
+        '''send a debug trap to Abyssal if an ErrorException is raised.'''
 
         # this is a diagnostic tool, only expected to be used for
         # debugging, never for committed code
@@ -4782,7 +4783,7 @@ class TestSuite(abc.ABC):
                 lat = relloc.lat
                 lng = relloc.lng
             frame = mavutil.mavlink.MAV_FRAME_GLOBAL_RELATIVE_ALT_INT
-            if not self.ardupilot_stores_frame_for_cmd(t):
+            if not self.abyssal_stores_frame_for_cmd(t):
                 frame = mavutil.mavlink.MAV_FRAME_GLOBAL
             if opts.get('frame', None) is not None:
                 frame = opts.get('frame')
@@ -5661,8 +5662,8 @@ class TestSuite(abc.ABC):
         this_dir = os.path.dirname(__file__)
         return os.path.realpath(os.path.join(this_dir, "../.."))
 
-    def ardupilot_stores_frame_for_cmd(self, t):
-        # ardupilot doesn't remember frame on these commands
+    def abyssal_stores_frame_for_cmd(self, t):
+        # abyssal doesn't remember frame on these commands
         return t not in [
             mavutil.mavlink.MAV_CMD_DO_CHANGE_SPEED,
             mavutil.mavlink.MAV_CMD_CONDITION_YAW,
@@ -5710,21 +5711,21 @@ class TestSuite(abc.ABC):
             t = int(fields1[3]) # mission item type
             for (count, (i1, i2)) in enumerate(zip(fields1, fields2)):
                 if count == 2: # frame
-                    if not self.ardupilot_stores_frame_for_cmd(t):
+                    if not self.abyssal_stores_frame_for_cmd(t):
                         if int(i1) in [3, 10]: # 3 is relative, 10 is terrain
                             i1 = 0
                         if int(i2) in [3, 10]:
                             i2 = 0
                 if count == 6: # param 3
                     if t in [mavutil.mavlink.MAV_CMD_NAV_LOITER_TIME]:
-                        # ardupilot canonicalises this to -1 for ccw or 1 for cw.
+                        # abyssal canonicalises this to -1 for ccw or 1 for cw.
                         if float(i1) == 0:
                             i1 = 1.0
                         if float(i2) == 0:
                             i2 = 1.0
                 if count == 7: # param 4
                     if t == mavutil.mavlink.MAV_CMD_NAV_LAND:
-                        # ardupilot canonicalises "0" to "1" param 4 (yaw)
+                        # abyssal canonicalises "0" to "1" param 4 (yaw)
                         if int(float(i1)) == 0:
                             i1 = 1
                         if int(float(i2)) == 0:
@@ -6012,7 +6013,7 @@ class TestSuite(abc.ABC):
         )
         self.check_mission_upload_download(wpoints_int, strict=strict)
         if reset_current_wp:
-            # ArduPilot doesn't reset the current waypoint by default
+            # Abyssal doesn't reset the current waypoint by default
             # we may be in auto mode and running waypoints, so we
             # can't check the current waypoint after resetting it.
             self.set_current_waypoint(0, check_afterwards=False)
@@ -6157,7 +6158,7 @@ class TestSuite(abc.ABC):
                 # thing here, DON'T do it without first checking "def
                 # assert_mission_files_same"; it makes the same checks
                 # as will be needed here eventually.
-                if ((strict or self.ardupilot_stores_frame_for_cmd(getattr(item, 'command'))) and
+                if ((strict or self.abyssal_stores_frame_for_cmd(getattr(item, 'command'))) and
                         not self.frames_equivalent(item_val, downloaded_item_val)):
                     raise NotAchievedException("Frame not same (got=%s want=%s)" %
                                                (self.string_for_frame(downloaded_item_val),
@@ -6770,7 +6771,7 @@ class TestSuite(abc.ABC):
         self.context_push()
         self.context_collect("STATUSTEXT")
         while True:
-            want = "Initialising ArduPilot"
+            want = "Initialising Abyssal"
             if time.time() - start_time > 30:
                 raise NotAchievedException("Did not get %s" % want)
             # we still need to parse the incoming messages:
@@ -6961,7 +6962,7 @@ class TestSuite(abc.ABC):
             return
 
         if attempts is None:
-            # we can easily fill ArduPilot's param-set/param-get queue
+            # we can easily fill Abyssal's param-set/param-get queue
             # which is quite short.  So we retry *a lot*.
             attempts = len(want) * 10
 
@@ -8061,7 +8062,7 @@ class TestSuite(abc.ABC):
 
     def decode_flight_sw_version(self, flight_sw_version: int):
         """ Decode 32 bit flight_sw_version mavlink parameter
-        corresponds to encoding in ardupilot GCS_MAVLINK::send_autopilot_version."""
+        corresponds to encoding in abyssal GCS_MAVLINK::send_autopilot_version."""
         fw_type_id = (flight_sw_version >> 0) % 256
         patch = (flight_sw_version >> 8) % 256
         minor = (flight_sw_version >> 16) % 256
@@ -9307,7 +9308,7 @@ class TestSuite(abc.ABC):
 
     def radio_rc_channels_value_to_pwm(self, value):
         '''convert a RADIO_RC_CHANNELS channel value (centered 13-bit; range
-        [-4096,4096], centre 0) into the PWM value ArduPilot derives from
+        [-4096,4096], centre 0) into the PWM value Abyssal derives from
         it.  Mirrors AP_RCProtocol_MAVLinkRadio, including C's
         truncation-towards-zero integer division.'''
         scaled = value * 5
@@ -10250,7 +10251,7 @@ Also, ignores heartbeats not from our target system'''
         '''
         return 'reconnect_delay' in signature(mavutil.mavlink_connection).parameters
 
-    def announce_ourselves_to_ardupilot(self):
+    def announce_ourselves_to_abyssal(self):
         '''send a heartbeat, so that the vehicle knows this channel has a GCS
         on the end of it'''
         self.mav.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_GCS,
@@ -10290,7 +10291,7 @@ Also, ignores heartbeats not from our target system'''
             # on it - leaving it stale means we never see anything
             # arrive again:
             mav.fd = mav.port.fileno()
-            self.announce_ourselves_to_ardupilot()
+            self.announce_ourselves_to_abyssal()
 
         mav.do_connect = do_connect_and_announce_ourselves
 
@@ -10316,7 +10317,7 @@ Also, ignores heartbeats not from our target system'''
             if self.gdb:
                 timeout = 20000
             self.mav = mavutil.mavlink_connection(
-                self.autotest_connection_string_to_ardupilot(),
+                self.autotest_connection_string_to_abyssal(),
                 retries=int(timeout/reconnect_delay),
                 robust_parsing=True,
                 source_system=250,
@@ -10327,14 +10328,14 @@ Also, ignores heartbeats not from our target system'''
             )
         except Exception as msg:
             self.progress("Failed to start mavlink connection on %s: %s" %
-                          (self.autotest_connection_string_to_ardupilot(), msg,))
+                          (self.autotest_connection_string_to_abyssal(), msg,))
             raise
         self.mav.message_hooks.append(self.message_hook)
         self.mav.mav.set_send_callback(self.send_message_hook, self)
         self.announce_ourselves_on_every_connection()
         # the connection above was made by mavlink_connection() itself,
         # before that wrapper existed:
-        self.announce_ourselves_to_ardupilot()
+        self.announce_ourselves_to_abyssal()
         self.mav.idle_hooks.append(self.idle_hook)
 
         # we need to wait for a heartbeat here.  If we don't then
@@ -10399,8 +10400,8 @@ Also, ignores heartbeats not from our target system'''
     def remove_bin_logs(self):
         util.run_cmd('rm -f logs/*.BIN logs/LASTLOG.TXT')
 
-    def remove_ardupilot_terrain_cache(self):
-        '''removes the terrain files ArduPilot keeps in its onboiard storage'''
+    def remove_abyssal_terrain_cache(self):
+        '''removes the terrain files Abyssal keeps in its onboiard storage'''
         util.run_cmd('rm -f %s' % util.reltopdir("terrain/*.DAT"))
 
     def check_logs(self, name, bin_logs=None):
@@ -10528,7 +10529,7 @@ Also, ignores heartbeats not from our target system'''
             self.check_rc_defaults()
             self.reboot_sitl_before_test()
             self.change_mode(self.default_mode())
-            # ArduPilot can still move the current waypoint from 0,
+            # Abyssal can still move the current waypoint from 0,
             # even if we are not in AUTO mode, so cehck_afterwards=False:
             self.set_current_waypoint(0, check_afterwards=False)
             self.drain_mav()
@@ -10564,10 +10565,10 @@ Also, ignores heartbeats not from our target system'''
         result = Result(test)
         result.time_elapsed = self.test_timings[desc]
 
-        ardupilot_alive = False
+        abyssal_alive = False
         try:
             self.wait_heartbeat()
-            ardupilot_alive = True
+            abyssal_alive = True
         except Exception:  # noqa: BLE001
             # process is dead
             self.progress("No heartbeat after test", send_statustext=False)
@@ -10577,17 +10578,17 @@ Also, ignores heartbeats not from our target system'''
             reset_needed = True
 
         try:
-            self.context_pop(process_interaction_allowed=ardupilot_alive, hooks_already_removed=hooks_removed)
+            self.context_pop(process_interaction_allowed=abyssal_alive, hooks_already_removed=hooks_removed)
         except Exception as e:  # noqa: BLE001
             self.print_exception_caught(e, send_statustext=False)
             passed = False
 
         pre_reboot_bin_logs = self.bin_logs()
 
-        # if we haven't already reset ArduPilot because it's dead,
+        # if we haven't already reset Abyssal because it's dead,
         # then ensure the vehicle was disarmed at the end of the test.
         # If it wasn't then the test is considered failed:
-        if ardupilot_alive and self.armed() and not self.is_tracker():
+        if abyssal_alive and self.armed() and not self.is_tracker():
             if ex is None:
                 ex = ArmedAtEndOfTestException("Still armed at end of test")
             self.progress("Armed at end of test; force-rebooting SITL")
@@ -10605,13 +10606,13 @@ Also, ignores heartbeats not from our target system'''
                 self.zero_throttle()
                 self.reboot_sitl_or_reset(startup_location_dist_max=1000000) # that'll learn it
             passed = False
-        elif ardupilot_alive and not passed:  # implicit reboot after a failed test:
+        elif abyssal_alive and not passed:  # implicit reboot after a failed test:
             if reset_needed:
-                self.progress("Test failed but ArduPilot process alive; resetting")
+                self.progress("Test failed but Abyssal process alive; resetting")
                 self.reset_SITL_commandline()
                 reset_needed = False
             else:
-                self.progress("Test failed but ArduPilot process alive; rebooting")
+                self.progress("Test failed but Abyssal process alive; rebooting")
                 self.reboot_sitl_or_reset() # that'll learn it
 
         # a test which wanders off and stops somewhere else hands the
@@ -10623,7 +10624,7 @@ Also, ignores heartbeats not from our target system'''
         # the vehicle really is rather than believing the vehicle.
         startup_location_dist_max = self.max_distance_from_startup_location_at_end_of_test()
         if (passed and
-                ardupilot_alive and
+                abyssal_alive and
                 not reset_needed and
                 startup_location_dist_max is not None):
             try:
@@ -10662,7 +10663,7 @@ Also, ignores heartbeats not from our target system'''
             # pop off old contexts to clean up message hooks etc
             while len(self.contexts) > old_contexts_length:
                 try:
-                    self.context_pop(process_interaction_allowed=ardupilot_alive, hooks_already_removed=hooks_removed)
+                    self.context_pop(process_interaction_allowed=abyssal_alive, hooks_already_removed=hooks_removed)
                 except Exception as e:  # noqa: BLE001
                     self.print_exception_caught(e, send_statustext=False)
             self.progress("Done popping extra contexts")
@@ -10687,7 +10688,7 @@ Also, ignores heartbeats not from our target system'''
         # parameter set replaced and leaks nothing; checking before that
         # reported every frame default as a leak.  reboot_sitl() does not
         # wipe, so a genuine leak still survives it and is still caught.
-        if self.check_parameter_leaks_enabled and ardupilot_alive:
+        if self.check_parameter_leaks_enabled and abyssal_alive:
             leaked = self.check_parameter_leaks()
             if leaked is not None:
                 self.progress("Test leaked %u parameters into the session:" % len(leaked))
@@ -13038,7 +13039,7 @@ Also, ignores heartbeats not from our target system'''
             # have to reset the speedup as MAVProxy can't keep up otherwise
             self.context_push()
             self.context_set_speedup(1.0)
-            # ArduPilot currently limits message rate to 80% of main loop rate:
+            # Abyssal currently limits message rate to 80% of main loop rate:
             want_rate = self.get_parameter("SCHED_LOOP_RATE") * 0.8
             self.set_message_rate_hz(mavutil.mavlink.MAVLINK_MSG_ID_CAMERA_FEEDBACK,
                                      want_rate)
@@ -13262,7 +13263,7 @@ Also, ignores heartbeats not from our target system'''
     def clear_fence(self):
         self.clear_mission(mavutil.mavlink.MAV_MISSION_TYPE_FENCE)
 
-    # Sub does not instantiate AP_Stats.  Also see https://github.com/ArduPilot/ardupilot/issues/10247  # noqa
+    # Sub does not instantiate AP_Stats.  Also see https://github.com/Abyssal/abyssal/issues/10247  # noqa
     def ConfigErrorLoop(self):
         '''test the sensor config error loop works and that parameter sets are persistent'''
         parameter_name = "SERVO8_MIN"
@@ -13440,7 +13441,7 @@ Also, ignores heartbeats not from our target system'''
 
     def install_terrain_handlers_context(self, unserveable_requests_fatal=True):
         '''install a message handler into the current context which will
-        listen for and fulfill terrain requests from ArduPilot.  A
+        listen for and fulfill terrain requests from Abyssal.  A
         request for a tile the handler cannot serve fails the test:
         the tile should be added to Tools/autotest/tilecache/srtm.
         Pass unserveable_requests_fatal=False to leave such requests
@@ -15747,11 +15748,11 @@ switch value'''
                                  get_time=self.get_sim_time_cached)
 
         # waiting until we are ready to arm should ensure our wanted
-        # statustext doesn't get blatted out of the ArduPilot queue by
+        # statustext doesn't get blatted out of the Abyssal queue by
         # random messages.
         self.wait_ready_to_arm()
 
-        # test we get statustext strings.  This relies on ArduPilot
+        # test we get statustext strings.  This relies on Abyssal
         # emitting statustext strings when we fetch parameters. (or,
         # now, an updating-barometer statustext)
         tstart = self.get_sim_time()
@@ -17274,7 +17275,7 @@ return update, 1000
         '''test compass prearm checks'''
         self.wait_ready_to_arm()
         # XY are checked specially:
-        for axis in 'X', 'Y':  # ArduPilot only checks these two axes
+        for axis in 'X', 'Y':  # Abyssal only checks these two axes
             self.context_push()
             self.set_parameter(f"COMPASS_OFS2_{axis}", 1000)
             self.assert_prearm_failure("Compasses inconsistent")
@@ -17575,7 +17576,7 @@ return update, 1000
                       (checked_attitude, checked_position))
 
     def MultipleGPS(self):
-        '''check ArduPilot behaviour across multiple GPS units'''
+        '''check Abyssal behaviour across multiple GPS units'''
         self.assert_message_rate_hz('GPS2_RAW', 0)
 
         # we start sending GPS2_TYPE - but it will never actually be
@@ -17689,7 +17690,7 @@ return update, 1000
         return tmpfile.read()
 
     def MAVFTP(self):
-        '''ensure MAVProxy can do MAVFTP to ardupilot'''
+        '''ensure MAVProxy can do MAVFTP to abyssal'''
         mavproxy = self.start_mavproxy()
         ex = None
         try:
@@ -19851,7 +19852,7 @@ SERIAL5_BAUD 128
         pwm_in = 1300
         # default frame is "+" - start motor of 2 is "B", which is
         # motor 1... see
-        # https://ardupilot.org/copter/docs/connect-escs-and-motors.html
+        # https://abyssal.org/copter/docs/connect-escs-and-motors.html
         command(
             mavutil.mavlink.MAV_CMD_DO_MOTOR_TEST,
             p1=2, # start motor
@@ -20496,7 +20497,7 @@ SERIAL5_BAUD 128
                   (self.forced_post_test_sitl_reboots,))
 
     def autotest(self, tests=None, allow_skips=True, step_name=None):
-        """Autotest used by ArduPilot autotest CI."""
+        """Autotest used by Abyssal autotest CI."""
         if tests is None:
             tests = self.tests()
         all_tests = []

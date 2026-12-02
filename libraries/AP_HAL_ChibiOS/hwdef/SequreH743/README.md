@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 
 # SequreH743 Flight Controller
 
@@ -34,13 +35,13 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 ## RC Input
 
 The default RC input is configured on USART1. RC could  be applied instead to a different UART port such as  and set
-the protocol to receive RC data `SERIALn_PROTOCOL` = 23 and change [SERIAL1_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial1-protocol-telem1-protocol-selection)
+the protocol to receive RC data `SERIALn_PROTOCOL` = 23 and change [SERIAL1_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial1-protocol-telem1-protocol-selection)
 to something other than '23'. For rc protocols other than unidirectional, the USART1_TX pin will need to be used:
 
-- [SERIAL1_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial1-protocol-telem1-protocol-selection) should be set to "23".
-- FPort would require [SERIAL1_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial1-options-telem1-options) be set to "15".
-- CRSF would require [SERIAL1_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial1-options-telem1-options) be set to "0".
-- SRXL2 would require [SERIAL1_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial1-options-telem1-options) be set to "4" and connects only the TX pin.
+- [SERIAL1_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial1-protocol-telem1-protocol-selection) should be set to "23".
+- FPort would require [SERIAL1_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial1-options-telem1-options) be set to "15".
+- CRSF would require [SERIAL1_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial1-options-telem1-options) be set to "0".
+- SRXL2 would require [SERIAL1_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial1-options-telem1-options) be set to "4" and connects only the TX pin.
 - PPM is not supported
 
 ## OSD Support
@@ -55,7 +56,7 @@ be careful not to connect this to a peripheral that can not tolerate this voltag
 
 ## Camera Control
 
-GPIO 81 is a pin for PWM camera control which is not supported by ArduPilot. It can be used as a general GPIO pin. By default RELAY2 is configured to control this pin and sets the GPIO high.
+GPIO 81 is a pin for PWM camera control which is not supported by Abyssal. It can be used as a general GPIO pin. By default RELAY2 is configured to control this pin and sets the GPIO high.
 
 ## PWM Output
 
@@ -81,11 +82,11 @@ The voltage sensor can handle up to 6S LiPo batteries.
 
 The default battery parameters are:
 
-- [BATT_MONITOR](https://ardupilot.org/copter/docs/parameters.html#batt-monitor-battery-monitoring) = 4
-- [BATT_VOLT_PIN](https://ardupilot.org/copter/docs/parameters.html#batt-volt-pin-ap-battmonitor-analog-battery-voltage-sensing-pin) = 13
-- [BATT_CURR_PIN](https://ardupilot.org/copter/docs/parameters.html#batt-curr-pin-ap-battmonitor-analog-battery-current-sensing-pin) = 12 (CURR pin)
-- [BATT_VOLT_MULT](https://ardupilot.org/copter/docs/parameters.html#batt-volt-mult-ap-battmonitor-analog-voltage-multiplier) = 11.0
-- [BATT_AMP_PERVLT](https://ardupilot.org/copter/docs/parameters.html#batt-amp-pervlt-ap-battmonitor-analog-amps-per-volt) = 17.2
+- [BATT_MONITOR](https://abyssal.org/copter/docs/parameters.html#batt-monitor-battery-monitoring) = 4
+- [BATT_VOLT_PIN](https://abyssal.org/copter/docs/parameters.html#batt-volt-pin-ap-battmonitor-analog-battery-voltage-sensing-pin) = 13
+- [BATT_CURR_PIN](https://abyssal.org/copter/docs/parameters.html#batt-curr-pin-ap-battmonitor-analog-battery-current-sensing-pin) = 12 (CURR pin)
+- [BATT_VOLT_MULT](https://abyssal.org/copter/docs/parameters.html#batt-volt-mult-ap-battmonitor-analog-voltage-multiplier) = 11.0
+- [BATT_AMP_PERVLT](https://abyssal.org/copter/docs/parameters.html#batt-amp-pervlt-ap-battmonitor-analog-amps-per-volt) = 17.2
 
 ## Compass
 
@@ -93,12 +94,12 @@ The SequreH743 does not have a builtin compass, but you can attach an external c
 
 ## Loading Firmware
 
-Firmware for these boards can be found [here](https://firmware.ardupilot.org) in sub-folders labeled "SequreH743".
+Firmware for these boards can be found [here](https://firmware.abyssal.org) in sub-folders labeled "SequreH743".
 
 Initial firmware load can be done with DFU by plugging in USB with the
 bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

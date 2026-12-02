@@ -3,7 +3,7 @@ AntennaTracker
 Mike McCauley
 2014-03-05
 
-This is the ardupilot AntennaTracker
+This is the abyssal AntennaTracker
 
 This software, combined with appropriate hardware, can be used to cause a
 high-gain antenna to track a mavlink equipped air or ground vehicle in real
@@ -23,7 +23,7 @@ The software works with:
 called elevation, or pitch) -90 degrees (straight down) to 90 degrees
 (straight up). I used an Eagle Tree Antenna Pan-Tilt.
 
-- Ardupilot compatible processor such as 
+- Abyssal compatible processor such as 
 -- Flymaple
 -- others tested?
 and with a radio or wired link to a source of mavlink messages with the
@@ -106,7 +106,7 @@ mounting, servos and other hardware in your tracker. Unless you do this IT
 WILL PROBABLY NOT WORK AS EXPECTED. CAUTION: It might even oscillate or flap
 around. It might even damage itself.
 
-AntennaTracker (like other ardupilot software such as ArduPlane, ArduRover
+AntennaTracker (like other abyssal software such as ArduPlane, ArduRover
 etc) has configuration values that control and tailor its operation, and which
 are stored in EEPROM on the processor. The configuration is restored from
 EEPROM every time the processor starts.
@@ -141,7 +141,7 @@ Compass Calibration
 
 AntennaTracker uses its internal magnetic compass to determine where North is
 and therefore where to point for each bearing to the target vehicle. (On other
-ardupilot vehicles, the yaw is also calibrated by the current GPS track. This
+abyssal vehicles, the yaw is also calibrated by the current GPS track. This
 is not possible for AntennaTracker, so the compass is the only possible source
 for absolute bearing)
 

@@ -1,9 +1,10 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Tracker.h"
 
 // mission storage
 static const StorageAccess wp_storage(StorageManager::StorageMission);
 
-void Tracker::init_ardupilot()
+void Tracker::init_abyssal()
 {
     // initialise notify
     notify.init();

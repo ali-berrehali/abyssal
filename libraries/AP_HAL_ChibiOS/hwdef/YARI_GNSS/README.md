@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # YARI GNSS
 
 ## Introduction
@@ -23,7 +24,7 @@ YARI GNSS module is a Dronecan module developed by [YARI Robotics](https://yarir
 
 ## Config
 
-See instructions on enabling the [CANBUS](https://ardupilot.org/copter/docs/common-canbus-setup-advanced.html#common-canbus-setup-advanced) and [DroneCAN](https://ardupilot.org/copter/docs/common-uavcan-setup-advanced.html#common-uavcan-setup-advanced).
+See instructions on enabling the [CANBUS](https://abyssal.org/copter/docs/common-canbus-setup-advanced.html#common-canbus-setup-advanced) and [DroneCAN](https://abyssal.org/copter/docs/common-uavcan-setup-advanced.html#common-uavcan-setup-advanced).
 
 The following parameters should be set on the autopilot (and then reboot the autopilot):
 
@@ -32,7 +33,7 @@ The following parameters should be set on the autopilot (and then reboot the aut
 
 ## Firmware Update
 
-The board comes pre-installed with an ArduPilot compatible bootloader and the Ardupilot peripheral firmware. Firmware for YARI_GNSS can be found [here](https://firmware.ardupilot.org) in sub-folders labeled “YARI_GNSS". Subsequently, you can update firmware with Mission Planner or [DroneCAN GUI](https://github.com/dronecan/gui_tool).
+The board comes pre-installed with an Abyssal compatible bootloader and the Abyssal peripheral firmware. Firmware for YARI_GNSS can be found [here](https://firmware.abyssal.org) in sub-folders labeled “YARI_GNSS". Subsequently, you can update firmware with Mission Planner or [DroneCAN GUI](https://github.com/dronecan/gui_tool).
 
 ## More Information
 

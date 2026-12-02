@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 # useful script to test all the different build types that we support.
 # This helps when doing large merges
 # Andrew Tridgell, November 2011
@@ -77,7 +78,7 @@ function install_mavproxy() {
     if [ $mavproxy_installed -eq 0 ]; then
         echo "Installing MAVProxy"
         pushd /tmp
-          git clone https://github.com/ardupilot/MAVProxy --depth 1
+          git clone https://github.com/abyssal/MAVProxy --depth 1
           pushd MAVProxy
             python3 -m pip install --progress-bar off --cache-dir /tmp/pip-cache --user --force --no-deps .
           popd
@@ -218,8 +219,8 @@ for t in $CI_BUILD_TARGET; do
                 echo "LAST_LETTER_SITL_BIN=${LAST_LETTER_SITL_BIN} is not an executable file"
                 exit 1
             fi
-        elif ! command -v last_letter_ardupilot >/dev/null; then
-            echo "last_letter_ardupilot not found; set LAST_LETTER_SITL_BIN or put it on PATH"
+        elif ! command -v last_letter_abyssal >/dev/null; then
+            echo "last_letter_abyssal not found; set LAST_LETTER_SITL_BIN or put it on PATH"
             exit 1
         fi
         run_autotest "Plane" "build.Plane" "test.LastLetterPlane"

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 Fly Helicopter in SITL
 
@@ -1393,7 +1394,7 @@ class AutoTestHelicopter(AutoTestCopter):
         '''check that stick (rudder) arming requires the collective at zero'''
 
         '''
-        Reproduces https://github.com/ArduPilot/ardupilot/issues/33386 :
+        Reproduces https://github.com/Abyssal/abyssal/issues/33386 :
         a heli could be stick-armed with the collective/throttle stick
         raised off the bottom stop, a change in behaviour from 4.6 and
         prior.  Stick arming must require zero throttle.

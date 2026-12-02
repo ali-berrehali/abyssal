@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AC_AttitudeControl.h"
 #include <AP_HAL/AP_HAL.h>
 #include <AP_Vehicle/AP_Vehicle.h>
@@ -1202,7 +1203,7 @@ void AC_AttitudeControl::scale_I_to_angle_P()
 // perform any required parameter conversions
 void AC_AttitudeControl::convert_parameters()
 {
-    // PARAMETER_CONVERSION - Added: Jan-2026 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Jan-2026 for Abyssal-4.7
 
     // return immediately if no conversion is needed
     if (_angle_max_deg.configured()) {

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # JHEMCU GF16-BMI stack F405 (JHEM_JHEF405) Flight Controller with 13A ESC
 
 JHEMCU GF16-BMI stack F405 Flight control 13A ESC
@@ -107,5 +108,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

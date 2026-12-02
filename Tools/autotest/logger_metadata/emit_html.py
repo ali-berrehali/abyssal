@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 AP_FLAKE8_CLEAN
 '''
@@ -19,7 +20,7 @@ DO NOT EDIT
 <h3 style="text-align: center">Onboard Message Log Messages</h3>
 <hr />
 
-<p>This is a list of log messages which may be present in logs produced and stored onboard ArduPilot vehicles.</p>
+<p>This is a list of log messages which may be present in logs produced and stored onboard Abyssal vehicles.</p>
 
 <!-- add auto-generated table of contents with "Table of Contents Plus" plugin -->
 [toc exclude="Onboard Message Log Messages"]

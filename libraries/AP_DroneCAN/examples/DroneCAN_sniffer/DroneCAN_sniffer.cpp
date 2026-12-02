@@ -1,5 +1,6 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  simple DroneCAN network sniffer as an ArduPilot firmware
+  simple DroneCAN network sniffer as an Abyssal firmware
  */
 #include <AP_Common/AP_Common.h>
 #include <AP_HAL/AP_HAL.h>
@@ -155,7 +156,7 @@ void DroneCAN_sniffer::init(void)
         return;
     }
 
-    node_info.name.len = snprintf((char*)node_info.name.data, sizeof(node_info.name.data), "org.ardupilot:%u", driver_index);
+    node_info.name.len = snprintf((char*)node_info.name.data, sizeof(node_info.name.data), "org.abyssal:%u", driver_index);
 
     node_info.software_version.major = AP_DRONECAN_SW_VERS_MAJOR;
     node_info.software_version.minor = AP_DRONECAN_SW_VERS_MINOR;

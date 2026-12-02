@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
@@ -38,7 +39,7 @@ def entry(channel='stable', board='CubeBlack', vehicle='Copter'):
         'platform': board,
         'vehicletype': vehicle,
         'git-sha': 'a' * 40,
-        'url': ('https://firmware.ardupilot.org/%s/%s/%s/firmware.elf' %
+        'url': ('https://firmware.abyssal.org/%s/%s/%s/firmware.elf' %
                 (vehicle, channel, board)),
         'format': 'elf',
         'latest': latest,

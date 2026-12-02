@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
 Script to control LED strips based on the roll of the aircraft. This is an example to demonstrate
 the LED interface for WS2812 LEDs
@@ -75,7 +76,7 @@ id[7][5] = 38
 id[7][6] = 28
 id[7][7] = 27
 
--- ArduPilot logo 7 x 48, RGB
+-- Abyssal logo 7 x 48, RGB
 local image = {}
 image[1] = {}
 image[2] = {}

@@ -2,6 +2,7 @@
 ** $Id: lobject.c,v 2.113.1.1 2017/04/19 17:29:57 roberto Exp $
 ** Some generic functions over Lua objects
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define lobject_c
@@ -63,7 +64,7 @@ int luaO_fb2int (int x) {
 ** Computes ceil(log2(x))
 */
 int luaO_ceillog2 (unsigned int x) {
-#if defined(ARDUPILOT_BUILD) && (defined(__GNUC__) || defined(__clang__))
+#if defined(ABYSSAL_BUILD) && (defined(__GNUC__) || defined(__clang__))
   const int bitwidth = CHAR_BIT*sizeof(x);
   x--; // 0 is outside function domain
   const int clz = x ? __builtin_clz(x) : bitwidth; // clz(0) is undefined
@@ -447,7 +448,7 @@ const char *luaO_pushvfstring (lua_State *L, const char *fmt, va_list argp) {
         pushstr(L, buff, l);
         break;
       }
-#if !defined(ARDUPILOT_BUILD)
+#if !defined(ABYSSAL_BUILD)
       case 'U': {  /* an 'int' as a UTF-8 sequence */
         char buff[UTF8BUFFSZ];
         int l = luaO_utf8esc(buff, cast(long, va_arg(argp, long)));

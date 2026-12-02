@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include <AP_Common/AP_Common.h>
@@ -748,7 +749,7 @@ struct PACKED log_VER {
 
 // @LoggerMessage: FMT
 // @Description: Message defining the format of messages in this file
-// @URL: https://ardupilot.org/dev/docs/code-overview-adding-a-new-log-message.html
+// @URL: https://abyssal.org/dev/docs/code-overview-adding-a-new-log-message.html
 // @Field: Type: unique-to-this-log identifier for message being defined
 // @Field: Length: the number of bytes taken up by this message (including all headers)
 // @Field: Name: name of the message being defined
@@ -1117,7 +1118,7 @@ struct PACKED log_VER {
 // @Field: Run_mem: run memory usage
 
 // @LoggerMessage: VER
-// @Description: Ardupilot version
+// @Description: Abyssal version
 // @Field: TimeUS: Time since system startup
 // @Field: BT: Board type
 // @FieldValueEnum: BT: HAL_BOARD

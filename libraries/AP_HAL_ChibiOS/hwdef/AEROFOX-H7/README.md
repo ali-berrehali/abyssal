@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AEROFOX-H7 Flight Controller
 
 The AEROFOX-H7 is a flight controller produced by [AEROFOX](http://aerofox.cn)
@@ -52,7 +53,7 @@ All UARTs, except UART1, are DMA enabled. UART corresponding to each SERIAL port
 
 ## RC Input
 
-SERIAL 6 is configured for RC input by default and is compatible with all ArduPilot supported protocols except PPM. For protocols requiring half-duplex serial to transmit telemetry (such as FPort) you should set SERAIL6_OPTIONS = 4 (Half-Duplex)
+SERIAL 6 is configured for RC input by default and is compatible with all Abyssal supported protocols except PPM. For protocols requiring half-duplex serial to transmit telemetry (such as FPort) you should set SERAIL6_OPTIONS = 4 (Half-Duplex)
 
 ## PWM Output
 
@@ -103,6 +104,6 @@ A 5883L compass is installed inside the H7 flight control. When high current dev
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the
-loading of *.apj firmware files with any ArduPilot compatible ground station. The
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the
+loading of *.apj firmware files with any Abyssal compatible ground station. The
 hardware also supports the PX4 Betaflight INAV firmware, which needs to be changed with STlink.

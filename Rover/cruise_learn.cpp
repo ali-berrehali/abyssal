@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Rover.h"
 
 // start cruise throttle and speed learning
@@ -72,7 +73,7 @@ void Rover::log_write_cruise_learn() const
 {
 // @LoggerMessage: CRSE
 // @Description: Cruise Learn messages
-// @URL: https://ardupilot.org/rover/docs/rover-tuning-throttle-and-speed.html
+// @URL: https://abyssal.org/rover/docs/rover-tuning-throttle-and-speed.html
 // @Field: TimeUS: Time since system startup
 // @Field: State: True if Cruise Learn has started
 // @Field: Speed: Determined target Cruise speed in auto missions

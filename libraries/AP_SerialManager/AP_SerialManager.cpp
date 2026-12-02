@@ -1,5 +1,6 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-   Please contribute your ideas! See https://ardupilot.org/dev for details
+   Please contribute your ideas! See https://abyssal.org/dev for details
 
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -591,7 +592,7 @@ void AP_SerialManager::init()
 
 void AP_SerialManager::convert_parameters()
 {
-    // PARAMETER_CONVERSION - Added: Jun-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Jun-2025 for Abyssal-4.7
     for (auto &_state : state) {
         _state.options.convert_parameter_width(AP_PARAM_INT16);
     }
@@ -844,11 +845,11 @@ void AP_SerialManager::set_protocol_and_baud(uint8_t sernum, enum SerialProtocol
 }
 bool AP_SerialManager::pre_arm_checks(char *failure_msg, const uint8_t failure_msg_len)
 {
-    // PARAMETER_CONVERSION - Added: Jun-2025 for ArduPilot-4.7
-    // ArduPilot 4.7 pre-arm fails if either bit is set when conversion should have nuked them
-    // ArduPilot 4.8 pre-arm fails if either bit is set when conversion should have nuked them
-    // ArduPilot 4.9 pre-arm fails if either bit is set when conversion should have nuked them
-    // ArduPilot 4.9++ removes the pre-arm failure
+    // PARAMETER_CONVERSION - Added: Jun-2025 for Abyssal-4.7
+    // Abyssal 4.7 pre-arm fails if either bit is set when conversion should have nuked them
+    // Abyssal 4.8 pre-arm fails if either bit is set when conversion should have nuked them
+    // Abyssal 4.9 pre-arm fails if either bit is set when conversion should have nuked them
+    // Abyssal 4.9++ removes the pre-arm failure
     for (uint8_t i=0; i<ARRAY_SIZE(state); i++) {
         const auto &_state = state[i];
         if (_state.options & AP_HAL::UARTDriver::Option::OPTION_MAVLINK_NO_FORWARD_old) {

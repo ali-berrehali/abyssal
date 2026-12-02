@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 # AP_FLAKE8_CLEAN
 '''
-Launch an ArduPilot board under Renode, in the style of the AM32
+Launch an Abyssal board under Renode, in the style of the AM32
 harness's gen_target.py --run:
 
     Tools/renode/run.py <board>
@@ -360,7 +361,7 @@ def make_runtime_elf(source, destination):
     '''Copy an ELF without DWARF for Renode while GDB keeps the original.
 
        Reverse execution serializes Renode's ELF metadata into snapshots. A
-       debug ArduPilot ELF carries tens of MiB of DWARF, so loading that copy
+       debug Abyssal ELF carries tens of MiB of DWARF, so loading that copy
        into Renode makes the first snapshot unnecessarily large and slow.
        --strip-debug retains the normal symbol table used by Renode hooks.
     '''
@@ -655,7 +656,7 @@ def process_tree(root_pid):
 
 
 def renode_cpu_threads(root_pid):
-    '''Find Renode's emulated ArduPilot CPU threads below its launcher.'''
+    '''Find Renode's emulated Abyssal CPU threads below its launcher.'''
     threads = set()
     for pid in process_tree(root_pid):
         task_dir = Path('/proc') / str(pid) / 'task'
@@ -669,8 +670,8 @@ def renode_cpu_threads(root_pid):
             except FileNotFoundError:
                 continue
             # Linux truncates comm to 15 characters. The complete Renode name
-            # is ardupilot.cpu[0], so match the stable part of that name.
-            if name.startswith('ardupilot.cpu['):
+            # is abyssal.cpu[0], so match the stable part of that name.
+            if name.startswith('abyssal.cpu['):
                 threads.add(int(task.name))
     return threads
 
@@ -829,7 +830,7 @@ def main():
     parser.add_argument('--renode', help='renode executable to use')
     parser.add_argument('--data-cache',
                         help='downloaded model data cache '
-                             '(default: ~/.cache/ardupilot/renode/data)')
+                             '(default: ~/.cache/abyssal/renode/data)')
     parser.add_argument('--cpusel', type=int, metavar='N',
                         help='pin only Renode\'s emulated MCU CPU thread to '
                              'host CPU N')
@@ -1323,7 +1324,7 @@ def main():
             'connector Connect sysbus.iomcuSbus iomcuRcinHub',
             'emulation SetGlobalSerialExecution true',
             'emulation SetGlobalQuantum "%s"' % IOMCU_GLOBAL_QUANTUM,
-            'mach set "ardupilot"',
+            'mach set "abyssal"',
         ]
     if args.rc_channels is not None and not generated['is_periph']:
         commands += [

@@ -46,7 +46,7 @@ BlueBoat {
   hidden angularVelocity_0 -0.012779926080582746 0.0012120880314299375 0.6415018072934
   translation -1.3403038805630583 -0.048175125799345894 0.37594258427657495
   rotation -0.008236358707495133 0.0014828636523057368 -0.9999649811421549 -2.891061896201311
-  controller "ardupilot_vehicle_controller"
+  controller "abyssal_vehicle_controller"
   controllerArgs [
     "--motors"
     "left_motor, right_motor"

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "GCS_config.h"
 
 #if HAL_GCS_ENABLED
@@ -263,7 +264,7 @@ MissionItemProtocol *GCS::missionitemprotocols[3];
 
 void GCS::convert_parameters()
 {
-    // PARAMETER_CONVERSION - Added: Jul-2026 for ArduPilot-4.8 - 32 bit sysids
+    // PARAMETER_CONVERSION - Added: Jul-2026 for Abyssal-4.8 - 32 bit sysids
     sysid.convert_parameter_width(AP_PARAM_INT16);
     mav_gcs_sysid.convert_parameter_width(AP_PARAM_INT16);
     mav_gcs_sysid_high.convert_parameter_width(AP_PARAM_INT16);

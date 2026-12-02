@@ -1,6 +1,7 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[----------------------------------------------------------------------------
 
-MinFixType ArduPilot Lua script
+MinFixType Abyssal Lua script
 
 Checks for mission running and commands a hold/pause if the GPS fix type is less
 than a threshold value.

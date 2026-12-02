@@ -49,7 +49,7 @@ PC1 BAT_CURR_SENS ADC1 SCALE(1)
 PC2 BAT_VOLT_SENS ADC1 SCALE(1)
 PA0 RSSI_IN ADC1
 
-#pwm output # PWM out pins. Channel order (GPIOs) follows the ArduPilot motor
+#pwm output # PWM out pins. Channel order (GPIOs) follows the Abyssal motor
 # order conventions
 PB0 TIM1_CH2N TIM1 PWM(1) GPIO(50)
 PB1 TIM1_CH3N TIM1 PWM(2) GPIO(51)

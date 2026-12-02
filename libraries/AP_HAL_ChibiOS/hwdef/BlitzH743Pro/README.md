@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # iFlight BLITZ H7 Pro Flight Controller
 
 The Blitz H7 Pro is a flight controller produced by [iFlight](https://shop.iflight-rc.com/).
@@ -68,8 +69,8 @@ The PWM are in in five groups:
 
 > **Note:** for users migrating from BetaflightX quads, the first four outputs M1-M4 have been configured for use with existing motor wiring using these default parameters:
 
-- [FRAME_CLASS](https://ardupilot.org/copter/docs/parameters.html#frame-class-frame-class) = 1 (Quad)
-- [FRAME_TYPE](https://ardupilot.org/copter/docs/parameters.html#frame-type-frame-type-x-v-etc) = 12 (BetaFlightX)
+- [FRAME_CLASS](https://abyssal.org/copter/docs/parameters.html#frame-class-frame-class) = 1 (Quad)
+- [FRAME_TYPE](https://abyssal.org/copter/docs/parameters.html#frame-type-frame-type-x-v-etc) = 12 (BetaFlightX)
 
 Channels within the same group need to use the same output rate. If
 any channel in a group uses DShot then all channels in the group need
@@ -77,11 +78,11 @@ to use DShot.
 
 ## Video Power Control
 
-The 12V video power can be turned off/on  using GPIO 81 which is already assigned by default to RELAY2.  This relay can be controlled either from the GCS or using a transmitter channel (See [auxiliary functions](https://ardupilot.org/copter/docs/common-auxiliary-functions.html))
+The 12V video power can be turned off/on  using GPIO 81 which is already assigned by default to RELAY2.  This relay can be controlled either from the GCS or using a transmitter channel (See [auxiliary functions](https://abyssal.org/copter/docs/common-auxiliary-functions.html))
 
 ## Camera Switch
 
-The camera output can be switched using GPIO 82 which is already assigned by default to RELAY3.  This relay can be controlled either from the GCS or using a transmitter channel (See [auxiliary functions](https://ardupilot.org/copter/docs/common-auxiliary-functions.html))
+The camera output can be switched using GPIO 82 which is already assigned by default to RELAY3.  This relay can be controlled either from the GCS or using a transmitter channel (See [auxiliary functions](https://abyssal.org/copter/docs/common-auxiliary-functions.html))
 
 ## RSSI
 
@@ -113,5 +114,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

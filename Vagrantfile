@@ -1,7 +1,8 @@
+# Copyright (C) 2026 Ali Berrehail
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
-# Testing an ArduPilot VM:
+# Testing an Abyssal VM:
 # rm -rf /vagrant/build
 # dpkg -l | grep modemmanager
 # sim_vehicle.py --map --console # in the starting directory should start a Copter simulation
@@ -9,12 +10,12 @@
 # sim_vehicle.py --debug --valgrind
 #
 # Make testing rather faster:
-# time rsync -aPH /vagrant/ $HOME/ardupilot --exclude=/build/ --delete-excluded # real	50s
-# time (cd $HOME/ardupilot && ./waf configure --board=fmuv2 && ./waf build --target=bin/ardusub) # ~4 minutes
-# time (cd $HOME/ardupilot && ./waf configure --board=fmuv3 && ./waf build --target=bin/ardusub) # ~4 minutes (after building fmuv2)
-# time (cd $HOME/ardupilot && ./waf configure --board=navio2 && ./waf build --target=bin/arduplane)  # ~6 minutes
-# time (cd $HOME/ardupilot && ./Tools/autotest/sim_vehicle.py --map --console -v ArduPlane -f jsbsim) # should test JSBSim
-# time (cd $HOME/ardupilot && ./Tools/autotest/autotest.py build.Rover test.Rover)
+# time rsync -aPH /vagrant/ $HOME/abyssal --exclude=/build/ --delete-excluded # real	50s
+# time (cd $HOME/abyssal && ./waf configure --board=fmuv2 && ./waf build --target=bin/ardusub) # ~4 minutes
+# time (cd $HOME/abyssal && ./waf configure --board=fmuv3 && ./waf build --target=bin/ardusub) # ~4 minutes (after building fmuv2)
+# time (cd $HOME/abyssal && ./waf configure --board=navio2 && ./waf build --target=bin/arduplane)  # ~6 minutes
+# time (cd $HOME/abyssal && ./Tools/autotest/sim_vehicle.py --map --console -v ArduPlane -f jsbsim) # should test JSBSim
+# time (cd $HOME/abyssal && ./Tools/autotest/autotest.py build.Rover test.Rover)
 
 # Vagrantfile API/syntax version. Don't touch unless you know what you're doing!
 VAGRANTFILE_API_VERSION = "2"
@@ -57,7 +58,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     autotest.vm.box = "ubuntu/jammy64"
     autotest.vm.provision :shell, path: "Tools/vagrant/initvagrant-autotest-server.sh"
     autotest.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (autotest-server)"
+      vb.name = "Abyssal (autotest-server)"
     end
     autotest.vm.boot_timeout = 1200
   end
@@ -67,7 +68,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     jammy.vm.box = "ubuntu/jammy64"
     jammy.vm.provision :shell, path: "Tools/vagrant/initvagrant.sh"
     jammy.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (jammy)"
+      vb.name = "Abyssal (jammy)"
     end
     jammy.vm.boot_timeout = 1200
   end
@@ -75,7 +76,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     jammy.vm.box = "ubuntu/jammy64"
     jammy.vm.provision :shell, path: "Tools/vagrant/initvagrant-desktop.sh"
     jammy.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (jammy-desktop)"
+      vb.name = "Abyssal (jammy-desktop)"
       vb.gui = true
     end
     jammy.vm.boot_timeout = 1200
@@ -88,7 +89,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     noble.vm.box = "bento/ubuntu-24.04"
     noble.vm.provision :shell, path: "Tools/vagrant/initvagrant.sh"
     noble.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (noble)"
+      vb.name = "Abyssal (noble)"
     end
     noble.vm.boot_timeout = 1200
   end
@@ -96,7 +97,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     noble.vm.box = "bento/ubuntu-24.04"
     noble.vm.provision :shell, path: "Tools/vagrant/initvagrant-desktop.sh"
     noble.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (noble-desktop)"
+      vb.name = "Abyssal (noble-desktop)"
       vb.gui = true
     end
     noble.vm.boot_timeout = 1200
@@ -109,7 +110,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     plucky.vm.box = "alvistack/ubuntu-25.04"
     plucky.vm.provision :shell, path: "Tools/vagrant/initvagrant.sh"
     plucky.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (plucky)"
+      vb.name = "Abyssal (plucky)"
     end
     plucky.vm.boot_timeout = 1200
   end
@@ -117,7 +118,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     plucky.vm.box = "alvistack/ubuntu-25.04"
     plucky.vm.provision :shell, path: "Tools/vagrant/initvagrant-desktop.sh"
     plucky.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (plucky-desktop)"
+      vb.name = "Abyssal (plucky-desktop)"
       vb.gui = true
     end
     plucky.vm.boot_timeout = 1200
@@ -130,7 +131,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     questing.vm.box = "alvistack/ubuntu-25.10"
     questing.vm.provision :shell, path: "Tools/vagrant/initvagrant.sh"
     questing.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (questing)"
+      vb.name = "Abyssal (questing)"
     end
     questing.vm.boot_timeout = 1200
   end
@@ -138,7 +139,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     questing.vm.box = "alvistack/ubuntu-25.10"
     questing.vm.provision :shell, path: "Tools/vagrant/initvagrant-desktop.sh"
     questing.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (questing-desktop)"
+      vb.name = "Abyssal (questing-desktop)"
       vb.gui = true
     end
     questing.vm.boot_timeout = 1200
@@ -151,7 +152,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     resolute.vm.box = "bento/ubuntu-26.04"
     resolute.vm.provision :shell, path: "Tools/vagrant/initvagrant.sh"
     resolute.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (resolute)"
+      vb.name = "Abyssal (resolute)"
     end
     resolute.vm.boot_timeout = 1200
   end
@@ -159,7 +160,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     resolute.vm.box = "bento/ubuntu-26.04"
     resolute.vm.provision :shell, path: "Tools/vagrant/initvagrant-desktop.sh"
     resolute.vm.provider "virtualbox" do |vb|
-      vb.name = "ArduPilot (resolute-desktop)"
+      vb.name = "Abyssal (resolute-desktop)"
       vb.gui = true
     end
     resolute.vm.boot_timeout = 1200

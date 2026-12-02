@@ -1,4 +1,5 @@
-﻿# Morakot Flight Controller Overview
+﻿<!-- Copyright (C) 2026 Ali Berrehail -->
+# Morakot Flight Controller Overview
 
 The Morakot is a flight controller designed and produced by [Taiphoon](https://taiphoon.com.tw/)
 
@@ -184,10 +185,10 @@ RC input is via SERIAL7(UART8) on the RC connector. Unidirectional protocols can
 
 - PPM is not supported.
 - SBUS/DSM/SRXL connects to the RX8 pin.
-- FPort requires connection to TX8. Set [SERIAL7_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial7-options-serial7-options) = 7
+- FPort requires connection to TX8. Set [SERIAL7_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial7-options-serial7-options) = 7
 - CRSF/ELRS also requires both TX8 and RX8 connections and provides telemetry automatically.
 
-In order to use the SBUS pin on the HD VTX connector, you must change SERIAL7_PROTOCOL to something other than "23" and set [SERIAL3_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial3-protocol-serial-3-gps-protocol-selection) to "23".
+In order to use the SBUS pin on the HD VTX connector, you must change SERIAL7_PROTOCOL to something other than "23" and set [SERIAL3_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial3-protocol-serial-3-gps-protocol-selection) to "23".
 
 ## PWM Output
 
@@ -216,4 +217,4 @@ Firmware for this board can be found here in sub-folders labeled “Morakot”
 ## Loading Firmware
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the “Morakotxx_bl.bin” firmware, using your favorite DFU loading tool.
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the “*.apj” firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the “*.apj” firmware files.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
-Legacy/backfill publisher for apm.pdef.xml files from historical ArduPilot releases.
+Legacy/backfill publisher for apm.pdef.xml files from historical Abyssal releases.
 
 Normal firmware builds generate parameter metadata through build_binaries.py.
 This script rebuilds metadata for historical Git tags. Uploading the generated
@@ -138,7 +139,7 @@ def sync_to_remote(vehicle_dir: Path, password_file: Path, username: str):
         '--progress',
         f'--password-file={password_file}',
         f'{vehicle_dir}/',
-        f'{username}@firmware.ardupilot.org::param_versioned/{vehicle_dir.name}/',
+        f'{username}@firmware.abyssal.org::param_versioned/{vehicle_dir.name}/',
     ]
     print(f'Synchronizing {vehicle_dir}...')
     subprocess.run(rsync_command, check=True)
@@ -147,7 +148,7 @@ def sync_to_remote(vehicle_dir: Path, password_file: Path, username: str):
 def main():
     parser = argparse.ArgumentParser(description='Generate historical apm.pdef.xml metadata.')
     parser.add_argument('--repository', type=Path, default=DEFAULT_REPOSITORY,
-                        help='ArduPilot repository to read (default: this script\'s repository)')
+                        help='Abyssal repository to read (default: this script\'s repository)')
     parser.add_argument('--output-dir', type=Path, default=Path.cwd(),
                         help='Directory in which vehicle release directories are generated')
     parser.add_argument('--vehicle', choices=VEHICLE_TYPES, action='append',
@@ -164,7 +165,7 @@ def main():
 
     repository = args.repository.resolve()
     if not (repository / '.git').exists():
-        parser.error(f'Not an ArduPilot repository: {repository}')
+        parser.error(f'Not an Abyssal repository: {repository}')
     output_dir = args.output_dir.resolve()
     vehicle_types = args.vehicle if args.vehicle is not None else VEHICLE_TYPES
     if args.upload and not args.rsync_password_file.is_file():

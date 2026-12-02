@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <AP_HAL/AP_HAL.h>
 #include "AC_PosControl.h"
 #include <AP_Math/AP_Math.h>
@@ -1826,7 +1827,7 @@ void AC_PosControl::convert_parameters()
         return;
     }
 
-    // PARAMETER_CONVERSION - Added: Nov-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Nov-2025 for Abyssal-4.7
     // parameters that are simply moved
 #if APM_BUILD_TYPE(APM_BUILD_ArduPlane)
     static const AP_Param::ConversionInfoNoKey conversion_info[] = {

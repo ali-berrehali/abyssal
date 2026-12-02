@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
-""" ArduPilot IMU Filter Test Tool
+""" Abyssal IMU Filter Test Tool
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
@@ -35,7 +36,7 @@ from pymavlink import mavutil
 read command line parameters
 """
 
-parser = argparse.ArgumentParser(description='ArduPilot IMU Filter Tester Tool. Input one log file from ')
+parser = argparse.ArgumentParser(description='Abyssal IMU Filter Tester Tool. Input one log file from ')
 parser.add_argument('file', nargs='?', default=None, help='bin log file containing raw IMU logs')
 parser.add_argument('--begin-time', '-b', type=int, default=0, help='start from second')
 parser.add_argument('--end-time', '-e', type=int, default=-1, help='end to second')

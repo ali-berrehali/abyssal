@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -90,7 +91,7 @@ static uint8_t nchan = 0;
 void setup()
 {
     // introduction
-    hal.console->printf("ArduPilot RC protocol decoder\n");
+    hal.console->printf("Abyssal RC protocol decoder\n");
     hal.scheduler->delay(100);
 
     fd = open(devicename, O_RDONLY|O_CLOEXEC);

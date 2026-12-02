@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include "GCS_MAVLink.h"
@@ -7,7 +8,7 @@
 #include <stdint.h>
 
 // MissionItemProtocol objects are used for transfering missions from
-// a GCS to ArduPilot and vice-versa.
+// a GCS to Abyssal and vice-versa.
 //
 // There exists one MissionItemProtocol instance for each of the types
 // of item that might be transfered - e.g. MissionItemProtocol_Rally

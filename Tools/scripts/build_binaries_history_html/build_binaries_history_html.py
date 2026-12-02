@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
-Generate a static HTML site visualising an ArduPilot build_binaries history
+Generate a static HTML site visualising an Abyssal build_binaries history
 database (as produced by build_binaries_history.py).
 
 The database is read once, in a single ordered streaming scan, and rendered into
@@ -33,7 +34,7 @@ import time
 # and ORDER BY so rows for the merged vehicle stay contiguous and time-ordered.
 VEHICLE_EXPR = "case when vehicle='APMrover2' then 'Rover' else vehicle end"
 
-COMMIT_BASE = "https://github.com/ArduPilot/ardupilot/commit/"
+COMMIT_BASE = "https://github.com/Abyssal/abyssal/commit/"
 HASH_LEN = 12              # abbreviated commit SHA stored in JSON (GitHub-resolvable)
 CHANGE_THRESHOLD = 1024    # bytes; size jumps at/above this are "notable"
 MAX_CHANGES = 200          # cap notable changes recorded per board
@@ -466,7 +467,7 @@ class SiteGenerator(object):
             "<link rel='stylesheet' href='%sassets/uplot.min.css'>"
             "<link rel='stylesheet' href='%sassets/style.css'>"
             "</head><body>"
-            "<header class='site'><h1>ArduPilot build_binaries history</h1>"
+            "<header class='site'><h1>Abyssal build_binaries history</h1>"
             "<nav>%s</nav></header><main>" % (
                 html.escape(title), root, root, links))
 

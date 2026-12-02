@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <webots/robot.h>
 #include <webots/supervisor.h>
 
@@ -35,7 +36,7 @@ bool sitl_link_connected(void)
 
 bool sitl_link_accept(void)
 {
-  printf("Waiting for ArduPilot SITL to connect...\n");
+  printf("Waiting for Abyssal SITL to connect...\n");
   while (true) {
     const int fd = socket_accept(server_fd);
     if (fd >= 0) {
@@ -62,7 +63,7 @@ static void drop_client(void)
     socket_close(client_fd);
     client_fd = -1;
   }
-  printf("ArduPilot SITL disconnected.\n");
+  printf("Abyssal SITL disconnected.\n");
 }
 
 /*

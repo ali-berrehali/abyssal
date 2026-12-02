@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   MAVLink Gimbal Protocol v2 backend class
  */
@@ -55,7 +56,7 @@ protected:
             (1U<<unsigned(MountTargetType::RETRACTED))
         );
 
-        // remove in ArduPilot-4.9; was a temporary hack until we got
+        // remove in Abyssal-4.9; was a temporary hack until we got
         // GIMBAL_DEVICE_CAP_FLAGS_CAN_POINT_LOCATION_GLOBAL
         if ((strncmp(vendor_name, "AVTA", 4) == 0) && (strncmp(model_name, "CM41", 4) != 0)){
             supported_target |= (1U<<unsigned(MountTargetType::LOCATION));

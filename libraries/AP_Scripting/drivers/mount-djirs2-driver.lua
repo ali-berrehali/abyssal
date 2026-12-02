@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- mount-djirs2-driver.lua: DJIRS2 mount/gimbal driver
 
 --[[
@@ -13,7 +14,7 @@
     set DJIR_DEBUG to 1 to display parsing and errors stats at 5sec.  Set to 2 to display gimbal angles
 
   Advanced usage
-    The gimbal can be connected to an existing DroneCAN bus (on ArduPilot 4.6 or later) by setting CAN_Dx_PROTOCOL2=10 on that bus's driver
+    The gimbal can be connected to an existing DroneCAN bus (on Abyssal 4.6 or later) by setting CAN_Dx_PROTOCOL2=10 on that bus's driver
     The gimbal can be used as the Nth mount (instead of the first) by setting MNTn_TYPE = 9 and modifying the script's user definitions
     The gimbal can be used with the Scripting2 protocol by modifying the script's user definitions
     Multiple gimbals can be used at once by duplicating the script and connecting them to different buses

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CORVON 743V2 Flight Controller
 
 The CORVON 743V2 is a flight controller with 10 motor outputs and 2 servo
@@ -51,7 +52,7 @@ configured as MAVLink2 at 115200 baud by default.
 
 RC input is on the RCIN connector (USART6) and supports SBUS, CRSF, ELRS,
 and other UART-based protocols. See
-[RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for
+[RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for
 the full list.
 
 ## OSD Support
@@ -77,7 +78,7 @@ same timer group must share the same output rate and DShot mode.
 
 ## LEDs
 
-The board has a GPIO-driven RGB status LED used by the ArduPilot notify system.
+The board has a GPIO-driven RGB status LED used by the Abyssal notify system.
 
 A WS2812 serial LED (NeoPixel) output is broken out on the
 `LED+ / LED_STRIP / LED-` header: `LED+` is 5V, `LED_STRIP` is the data signal
@@ -88,7 +89,7 @@ strip (default 1).
 
 ## GPIOs
 
-The motor/servo outputs and the four `SW` pads are available as ArduPilot GPIOs
+The motor/servo outputs and the four `SW` pads are available as Abyssal GPIOs
 (for relays, PINIO, etc.). `SW1`-`SW4` are general-purpose user pads, not a
 dedicated safety switch.
 
@@ -140,7 +141,7 @@ In addition to the two battery monitors, the board exposes:
 The board has a built-in IST8310 magnetometer on the internal I2C2 bus. Users
 normally disable this compass and use an external compass to avoid electrical
 interference from the power system. External compasses on the GPS
-connector (I2C1) are auto-detected via ArduPilot's normal compass probing.
+connector (I2C1) are auto-detected via Abyssal's normal compass probing.
 
 ## CAN
 
@@ -158,10 +159,10 @@ peripherals.
 ## Loading Firmware
 
 Firmware images for this board are published under the `CORVON743V2`
-sub-folder of [firmware.ardupilot.org](https://firmware.ardupilot.org).
+sub-folder of [firmware.abyssal.org](https://firmware.abyssal.org).
 
-The board ships with an ArduPilot bootloader, so `*.apj` firmware can be
-flashed from any ArduPilot ground station. To update the bootloader itself,
+The board ships with an Abyssal bootloader, so `*.apj` firmware can be
+flashed from any Abyssal ground station. To update the bootloader itself,
 flash `arducopter_with_bl.hex` (or the equivalent for your vehicle type) over
 DFU using STM32CubeProgrammer.
 

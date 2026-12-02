@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- This script is a useful tool when using gimbal and camera. You can use it to switch between manual
 -- and auto control for mission mode. It is meant for use with a transmitter that has a free switch
 -- available.
@@ -9,7 +10,7 @@
 -- for "pass-through" RCINn channels - a scaled and bounded variant must be introduced and used here)
 
 -- Tested and working as of 25th Aug 2020 (Copter Dev)
--- Derived from Heli_IM_COL_Tune.lua in https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/applets
+-- Derived from Heli_IM_COL_Tune.lua in https://github.com/Abyssal/abyssal/tree/master/libraries/AP_Scripting/applets
 -- Tested and working as of 9th and 24th of Oct 2021 (drtrigon)
 
 

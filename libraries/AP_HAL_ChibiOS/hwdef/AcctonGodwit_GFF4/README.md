@@ -1,6 +1,7 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Accton FPV G-FF4
 
-The FPV G-FF4 is a compact flight controller for FPV, fixed-wing, UAV, and VTOL applications. It features an STM32F405RGT6 flight-control MCU, ICM-42688-P IMU, integrated barometer and compass, AT7456E analog OSD, and on-board SPI NAND flight-log storage. It supports ArduPilot, Betaflight, and iNAV.
+The FPV G-FF4 is a compact flight controller for FPV, fixed-wing, UAV, and VTOL applications. It features an STM32F405RGT6 flight-control MCU, ICM-42688-P IMU, integrated barometer and compass, AT7456E analog OSD, and on-board SPI NAND flight-log storage. It supports Abyssal, Betaflight, and iNAV.
 
 For more information, visit [Accton-IoT FPV G-FF4](https://www.accton-iot.com/godwit/g-ff4-b.html).
 
@@ -92,7 +93,7 @@ This board provides nine PWM outputs. PWM1 to PWM8 are intended for motors / ESC
 
 All outputs in the same timer group must use the same output protocol. If any output in a group uses DShot, all other outputs in that group must also use DShot. All nine outputs are DShot capable. Bidirectional DShot is available on PWM1-PWM4. PWM5-PWM9 do not support bidirectional DShot.
 
-`FRAME_TYPE` defaults to 12 (BetaflightX), so the default motor order is Betaflight X, not the standard ArduPilot X order. Check the motor order before the first flight, or change `FRAME_TYPE` if you wire the motors in ArduPilot order.
+`FRAME_TYPE` defaults to 12 (BetaflightX), so the default motor order is Betaflight X, not the standard Abyssal X order. Check the motor order before the first flight, or change `FRAME_TYPE` if you wire the motors in Abyssal order.
 
 ## RC Input
 
@@ -104,7 +105,7 @@ To switch back to SBUS, set `SERIAL5_PROTOCOL` to `23` and `SERIAL4_PROTOCOL` ba
 
 The ELRS connector (SERIAL4) has no DMA, so ELRS/CRSF receivers connected to it may have reliability issues under some setup and flight conditions, and CRSFv3 receivers cannot negotiate a higher baud rate. SBUS on SERIAL5 remains the default RC input.
 
-See [ArduPilot Radio Control Systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for receiver setup guidance.
+See [Abyssal Radio Control Systems](https://abyssal.org/plane/docs/common-rc-systems.html) for receiver setup guidance.
 
 ## OSD Support
 
@@ -174,7 +175,7 @@ Flight logs are stored in the on-board 2 Gbit MX35LF2GE4AD SPI NAND flash device
 
 ## Loading Firmware
 
-The G-FF4 ships with an ArduPilot-compatible bootloader. To load ArduPilot firmware, connect the board to a ground control station (Mission Planner or QGroundControl or MAVProxy, plus others can be used) and use it to load the "\<vehicle\>.apj" file from the `AcctonGodwit_GFF4` folder on the [ArduPilot firmware server](https://firmware.ardupilot.org).
+The G-FF4 ships with an Abyssal-compatible bootloader. To load Abyssal firmware, connect the board to a ground control station (Mission Planner or QGroundControl or MAVProxy, plus others can be used) and use it to load the "\<vehicle\>.apj" file from the `AcctonGodwit_GFF4` folder on the [Abyssal firmware server](https://firmware.abyssal.org).
 
 For recovery, hold the BOOT button (front face, next to the USB-C connector) while connecting USB, then use STM32CubeProgrammer to load the "\*\*\*_with_bl.hex" file.
 

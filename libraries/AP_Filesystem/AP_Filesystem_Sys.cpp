@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // 2 or 3 structures, select one that is before target point, closest to target
 
 /*
@@ -15,7 +16,7 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  ArduPilot filesystem interface for system information
+  Abyssal filesystem interface for system information
  */
 #include "AP_Filesystem.h"
 #include "AP_Filesystem_Sys.h"

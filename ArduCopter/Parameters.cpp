@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Copter.h"
 
 #include <AP_Beacon/AP_Beacon.h>
@@ -998,7 +999,7 @@ const AP_Param::GroupInfo ParametersG2::var_info[] = {
     AP_SUBGROUPEXTENSION("", 61, ParametersG2, var_info2),
 
     // ID 62 is reserved for the SHOW_... parameters from the Skybrush fork at
-    // https://github.com/skybrush-io/ardupilot
+    // https://github.com/skybrush-io/abyssal
 
     AP_GROUPEND
 };
@@ -1272,7 +1273,7 @@ void Copter::load_parameters(void)
 {
     AP_Vehicle::load_parameters(g.format_version, Parameters::k_format_version);
 
-    // PARAMETER_CONVERSION - Added: Jul-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Jul-2025 for Abyssal-4.7
 #if AP_RPM_ENABLED
     AP_Param::convert_class(g.k_param_rpm_sensor_old, &rpm_sensor, rpm_sensor.var_info, 0, true, true);
 #endif
@@ -1314,7 +1315,7 @@ void Copter::load_parameters(void)
 
 #if HAL_GCS_ENABLED
     // Move parameters into new MAV_ parameter namespace
-    // PARAMETER_CONVERSION - Added: Mar-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Mar-2025 for Abyssal-4.7
     {
         const AP_Param::ConversionInfo gcs_conversion_info[] {
             { Parameters::k_param_sysid_this_mav_old, 0, AP_PARAM_INT16,  "MAV_SYSID" },
@@ -1350,7 +1351,7 @@ void Copter::load_parameters(void)
 #endif
 
     // convert PILOT vertical speed and acceleration parameters
-    // PARAMETER_CONVERSION - Added: Feb-2026 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Feb-2026 for Abyssal-4.7
     {
         static const AP_Param::ConversionInfo pilot_conversion_info[] = {
             { Parameters::k_param_pilot_speed_up_cms, 0, AP_PARAM_INT16, "PILOT_SPD_UP" },      // PILOT_SPEED_UP moved to PILOT_SPD_UP

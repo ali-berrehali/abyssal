@@ -1,7 +1,8 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 /*
- * this header contains data common to ArduPilot CAN, rather than to a
+ * this header contains data common to Abyssal CAN, rather than to a
  * specific implementation of the protocols.  So we try to share
  * enumeration values where possible to make parameters similar across
  * Periph and main firmwares, for example.

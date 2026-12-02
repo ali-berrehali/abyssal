@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -88,7 +89,7 @@ static_assert(SOC_MCPWM_GENERATORS_PER_OPERATOR >= SOC_MCPWM_COMPARATORS_PER_OPE
 #define SERVO_TIMEBASE_RESOLUTION_HZ 1000000  // 1MHz, 1000ns per tick, 2x80 prescaler
 #define BRUSH_TIMEBASE_RESOLUTION_HZ 40000000 // 40MHz, 25ns per tick, 2x2 prescaler
 
-#define SERVO_DEFAULT_FREQ_HZ 50 // the rest of ArduPilot assumes this!
+#define SERVO_DEFAULT_FREQ_HZ 50 // the rest of Abyssal assumes this!
 
 #define MAX_CHANNELS ARRAY_SIZE(outputs_pins)
 static_assert(MAX_CHANNELS < 12, "overrunning _pending and safe_pwm"); // max for current chips

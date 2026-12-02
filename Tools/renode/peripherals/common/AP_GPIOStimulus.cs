@@ -1,4 +1,4 @@
-// External GPIO stimulus for ArduPilot RPM and wheel-encoder inputs. Signals
+// External GPIO stimulus for Abyssal RPM and wheel-encoder inputs. Signals
 // are scheduled only while a generator is active, so unused GPIOs add no work
 // to Renode's clock hot path.
 using System;
@@ -106,7 +106,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
                 }
                 Connections[gpio].Toggle();
                 SchedulePulse(gpio, version, interval);
-            }, "ArduPilot GPIO pulse");
+            }, "Abyssal GPIO pulse");
         }
 
         private void ScheduleQuadrature(int gpioA, int gpioB, uint version,
@@ -126,7 +126,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
                 Connections[gpioB].Set(nextPhase >= 2);
                 ScheduleQuadrature(gpioA, gpioB, version, interval,
                     reverse, nextPhase);
-            }, "ArduPilot GPIO quadrature");
+            }, "Abyssal GPIO quadrature");
         }
 
         private static TimeInterval Interval(uint frequency, uint edges)

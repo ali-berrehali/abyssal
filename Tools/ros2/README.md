@@ -1,16 +1,17 @@
-# ArduPilot ROS 2 packages
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# Abyssal ROS 2 packages
 
 This directory contains ROS 2 packages and configuration files for running
-ROS 2 processes and nodes that communicate with the ArduPilot DDS client
+ROS 2 processes and nodes that communicate with the Abyssal DDS client
 library using the microROS agent. It contains the following packages:
 
-## `ardupilot_sitl`
+## `abyssal_sitl`
 
-This is a `colcon` package for building and running ArduPilot SITL using the ROS 2 CLI.
+This is a `colcon` package for building and running Abyssal SITL using the ROS 2 CLI.
 For example `ardurover` SITL may be launched with:
 
 ```bash
-ros2 launch ardupilot_sitl sitl.launch.py command:=ardurover model:=rover
+ros2 launch abyssal_sitl sitl.launch.py command:=ardurover model:=rover
 ```
 
 Other launch files are included with many arguments.
@@ -19,22 +20,22 @@ Some common arguments are exposed and forwarded to the underlying process.
 For example, MAVProxy can be launched, and you can enable the `console` and `map`.
 
 ```bash
-ros2 launch ardupilot_sitl sitl_mavproxy.launch.py map:=True console:=True
+ros2 launch abyssal_sitl sitl_mavproxy.launch.py map:=True console:=True
 ```
 
-ArduPilot SITL does not yet expose all arguments from the underlying binary.
-See [#27714](https://github.com/ArduPilot/ardupilot/issues/27714) for context.
+Abyssal SITL does not yet expose all arguments from the underlying binary.
+See [#27714](https://github.com/Abyssal/abyssal/issues/27714) for context.
 
 To see all current options, use the `-s` argument:
 
 ```bash
-ros2 launch ardupilot_sitl sitl.launch.py -s
+ros2 launch abyssal_sitl sitl.launch.py -s
 ```
 
-## `ardupilot_dds_tests`
+## `abyssal_dds_tests`
 
 A `colcon` package for testing communication between `micro_ros_agent` and the
-ArduPilot `AP_DDS` client library.
+Abyssal `AP_DDS` client library.
 
 ## Prerequisites
 
@@ -59,7 +60,7 @@ The ROS 2 tutorials contain more details regarding [ROS 2 workspaces](https://do
 
 ```bash
 cd ~/ros2_ws/src
-wget https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/ros2/ros2.repos
+wget https://raw.githubusercontent.com/Abyssal/abyssal/master/Tools/ros2/ros2.repos
 vcs import --recursive < ros2.repos
 ```
 
@@ -67,7 +68,7 @@ vcs import --recursive < ros2.repos
 
 ```bash
 cd ~/ros2_ws/src
-wget https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/ros2/ros2.jazzy.repos
+wget https://raw.githubusercontent.com/Abyssal/abyssal/master/Tools/ros2/ros2.jazzy.repos
 vcs import --recursive < ros2.jazzy.repos
 ```
 
@@ -107,14 +108,14 @@ colcon build --cmake-args -DBUILD_TESTING=ON
 
 ```bash
 source ./install/setup.bash
-colcon test --packages-select ardupilot_dds_tests
+colcon test --packages-select abyssal_dds_tests
 colcon test-result --all --verbose
 ```
 
 To debug a specific test, you can do the following:
 
 ```bash
-colcon --log-level DEBUG test --packages-select ardupilot_dds_tests --event-handlers=console_direct+ --pytest-args -k test_dds_udp_geopose_msg_recv -s
+colcon --log-level DEBUG test --packages-select abyssal_dds_tests --event-handlers=console_direct+ --pytest-args -k test_dds_udp_geopose_msg_recv -s
 ```
 
 ## Install macOS
@@ -134,7 +135,7 @@ The `ros2_macos.repos` includes additional dependencies to build:
 
 ```bash
 cd ~/ros2_ws/src
-wget https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/ros2/ros2_macos.repos
+wget https://raw.githubusercontent.com/Abyssal/abyssal/master/Tools/ros2/ros2_macos.repos
 vcs import --recursive < ros2_macos.repos
 ```
 
@@ -174,36 +175,36 @@ colcon build --symlink-install --cmake-args \
 colcon test \
 --pytest-args -s -v \
 --event-handlers console_cohesion+ desktop_notification- \
---packages-select ardupilot_dds_tests
+--packages-select abyssal_dds_tests
 ```
 
 ## Install Docker
 
 ### 0. Build the image and run the container
 
-Clone the ArduPilot docker project:
+Clone the Abyssal docker project:
 
 ```bash
-git clone https://github.com/ArduPilot/ardupilot_dev_docker.git
+git clone https://github.com/Abyssal/abyssal_dev_docker.git
 ```
 
 Build the container:
 
 ```bash
-cd ~/ardupilot_dev_docker/docker
-docker build -t ardupilot/ardupilot-dev-ros -f Dockerfile_dev-ros .
+cd ~/abyssal_dev_docker/docker
+docker build -t abyssal/abyssal-dev-ros -f Dockerfile_dev-ros .
 ```
 
 Start the container in interactive mode:
 
 ```bash
-docker run -it --name ardupilot-dds ardupilot/ardupilot-dev-ros
+docker run -it --name abyssal-dds abyssal/abyssal-dev-ros
 ```
 
 Connect another bash process to the running container:
 
 ```bash
-docker container exec -it ardupilot-dds /bin/bash
+docker container exec -it abyssal-dds /bin/bash
 ```
 
 The remaining steps 1 - 5 are the same as for Ubuntu. You may need to
@@ -226,7 +227,7 @@ ros2 run micro_ros_agent micro_ros_agent serial --baudrate 115200 --dev ./dev/tt
 ```
 
 ```bash
-arducopter --wipe --model quad --speedup 1 --slave 0 --instance 0 --serial1 uart:./dev/ttyROS1 --defaults $(ros2 pkg prefix ardupilot_sitl)/share/ardupilot_sitl/config/default_params/copter.parm,$(ros2 pkg prefix ardupilot_sitl)/share/ardupilot_sitl/config/default_params/dds_serial.parm --sim-address 127.0.0.1
+arducopter --wipe --model quad --speedup 1 --slave 0 --instance 0 --serial1 uart:./dev/ttyROS1 --defaults $(ros2 pkg prefix abyssal_sitl)/share/abyssal_sitl/config/default_params/copter.parm,$(ros2 pkg prefix abyssal_sitl)/share/abyssal_sitl/config/default_params/dds_serial.parm --sim-address 127.0.0.1
 ```
 
 ```bash
@@ -236,25 +237,25 @@ mavproxy.py --out 127.0.0.1:14550 --out 127.0.0.1:14551 --master tcp:127.0.0.1:5
 Using individual launch files
 
 ```bash
-ros2 launch ardupilot_sitl virtual_ports.launch.py tty0:=./dev/ttyROS0 tty1:=./dev/ttyROS1
+ros2 launch abyssal_sitl virtual_ports.launch.py tty0:=./dev/ttyROS0 tty1:=./dev/ttyROS1
 ```
 
 ```bash
-ros2 launch ardupilot_sitl micro_ros_agent.launch.py transport:=serial baudrate:=115200 device:=./dev/ttyROS0
+ros2 launch abyssal_sitl micro_ros_agent.launch.py transport:=serial baudrate:=115200 device:=./dev/ttyROS0
 ```
 
 ```bash
-ros2 launch ardupilot_sitl sitl.launch.py synthetic_clock:=True wipe:=True model:=quad speedup:=1 slave:=0 instance:=0 serial1:=uart:./dev/ttyROS1 defaults:=$(ros2 pkg prefix ardupilot_sitl)/share/ardupilot_sitl/config/default_params/copter.parm,$(ros2 pkg prefix ardupilot_sitl)/share/ardupilot_sitl/config/default_params/dds_serial.parm sim_address:=127.0.0.1
+ros2 launch abyssal_sitl sitl.launch.py synthetic_clock:=True wipe:=True model:=quad speedup:=1 slave:=0 instance:=0 serial1:=uart:./dev/ttyROS1 defaults:=$(ros2 pkg prefix abyssal_sitl)/share/abyssal_sitl/config/default_params/copter.parm,$(ros2 pkg prefix abyssal_sitl)/share/abyssal_sitl/config/default_params/dds_serial.parm sim_address:=127.0.0.1
 ```
 
 ```bash
-ros2 launch ardupilot_sitl mavproxy.launch.py master:=tcp:127.0.0.1:5760 sitl:=127.0.0.1:5501
+ros2 launch abyssal_sitl mavproxy.launch.py master:=tcp:127.0.0.1:5760 sitl:=127.0.0.1:5501
 ```
 
 Using combined launch file
 
 ```bash
-ros2 launch ardupilot_sitl sitl_dds_serial.launch.py \
+ros2 launch abyssal_sitl sitl_dds_serial.launch.py \
 \
 tty0:=./dev/ttyROS0 \
 tty1:=./dev/ttyROS1 \
@@ -270,7 +271,7 @@ speedup:=1 \
 slave:=0 \
 instance:=0 \
 serial1:=uart:./dev/ttyROS1 \
-defaults:=$(ros2 pkg prefix ardupilot_sitl)/share/ardupilot_sitl/config/default_params/copter.parm,$(ros2 pkg prefix ardupilot_sitl)/share/ardupilot_sitl/config/default_params/dds_serial.parm \
+defaults:=$(ros2 pkg prefix abyssal_sitl)/share/abyssal_sitl/config/default_params/copter.parm,$(ros2 pkg prefix abyssal_sitl)/share/abyssal_sitl/config/default_params/dds_serial.parm \
 sim_address:=127.0.0.1 \
 \
 master:=tcp:127.0.0.1:5760 \
@@ -280,5 +281,5 @@ sitl:=127.0.0.1:5501
 UDP version
 
 ```bash
-ros2 launch ardupilot_sitl sitl_dds_udp.launch.py transport:=udp4 synthetic_clock:=True wipe:=False model:=quad speedup:=1 slave:=0 instance:=0 defaults:=$(ros2 pkg prefix ardupilot_sitl)/share/ardupilot_sitl/config/default_params/copter.parm,$(ros2 pkg prefix ardupilot_sitl)/share/ardupilot_sitl/config/default_params/dds_udp.parm sim_address:=127.0.0.1 master:=tcp:127.0.0.1:5760 sitl:=127.0.0.1:5501
+ros2 launch abyssal_sitl sitl_dds_udp.launch.py transport:=udp4 synthetic_clock:=True wipe:=False model:=quad speedup:=1 slave:=0 instance:=0 defaults:=$(ros2 pkg prefix abyssal_sitl)/share/abyssal_sitl/config/default_params/copter.parm,$(ros2 pkg prefix abyssal_sitl)/share/abyssal_sitl/config/default_params/dds_udp.parm sim_address:=127.0.0.1 master:=tcp:127.0.0.1:5760 sitl:=127.0.0.1:5501
 ```

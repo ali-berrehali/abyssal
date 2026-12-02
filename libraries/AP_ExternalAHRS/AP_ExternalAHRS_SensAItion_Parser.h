@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -16,7 +17,7 @@
 /*
   SensAItion Protocol Parser
   Handles binary protocol parsing (state machine, packet validation, checksums)
-  Separated from ArduPilot state management for testability
+  Separated from Abyssal state management for testability
 */
 
 #pragma once
@@ -66,7 +67,7 @@ public:
         Vector3f velocity_ned;      // North/East/Down (m/s)
 
         // Accuracy Metrics (Vectors as requested)
-        // ArduPilot often uses float for horiz/vert, but Vector3f is more flexible
+        // Abyssal often uses float for horiz/vert, but Vector3f is more flexible
         // if the sensor provides 3-axis accuracy.
         // Based on your config (AccLat, AccLon, AccPosD), we have 3 components.
         Vector3f pos_accuracy;      // North/East/Down (m)

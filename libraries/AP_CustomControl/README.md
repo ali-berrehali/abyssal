@@ -1,7 +1,8 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Custom Controller
 
 `AP_CustomControl` offers a framework to support custom controllers in ArduPlane.
-Original-primary-main refers to the standard ArduPilot controller and custom-secondary refers to new controllers.
+Original-primary-main refers to the standard Abyssal controller and custom-secondary refers to new controllers.
 
 ## Features
 
@@ -15,7 +16,7 @@ Original-primary-main refers to the standard ArduPilot controller and custom-sec
 - Single parameter to switch between different custom controllers, reboot required.
 - Multiple checks to avoid accidentally running mis-un/configured custom controller with RC switch.
 - Custom controller parameters start with `CP_` in the GCS.
-- Flag to add custom controller features in the ArduPilot binary, --enable-PLANE_CUSTOM_CONTROL.
+- Flag to add custom controller features in the Abyssal binary, --enable-PLANE_CUSTOM_CONTROL.
 
 The frontend library has the following parameters:
 
@@ -138,7 +139,7 @@ void set_output_pwm_chan(uint8_t chan, uint16_t value);
 void set_output_pwm_chan_override(uint8_t chan, uint16_t value);
 ```
 
-To access RC input channels, use the ArduPilot-native `rc()` singleton.
+To access RC input channels, use the Abyssal-native `rc()` singleton.
 Make sure you check against `nullptr`!
 
 ### Real Flight Testing

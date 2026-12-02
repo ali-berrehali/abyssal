@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -13,7 +14,7 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  simulator connector for ardupilot version of CRRCSim
+  simulator connector for abyssal version of CRRCSim
 */
 
 #include "SIM_config.h"
@@ -35,7 +36,7 @@ CRRCSim::CRRCSim(const char *frame_str) :
     last_timestamp(0),
     sock(true)
 {
-    // try to bind to a specific port so that if we restart ArduPilot
+    // try to bind to a specific port so that if we restart Abyssal
     // CRRCSim keeps sending us packets. Not strictly necessary but
     // useful for debugging
     sock.bind("127.0.0.1", 9003);

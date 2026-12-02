@@ -1,21 +1,21 @@
 [submodule "modules/waf"]
 	path = modules/waf
-	url = https://github.com/ArduPilot/waf.git
+	url = https://github.com/ali-berrehali/waf.git
 [submodule "modules/gbenchmark"]
 	path = modules/gbenchmark
 	url = https://github.com/google/benchmark.git
 [submodule "modules/mavlink"]
 	path = modules/mavlink
-	url = https://github.com/ArduPilot/mavlink
+	url = https://github.com/ali-berrehali/mavlink
 [submodule "gtest"]
 	path = modules/gtest
-	url = https://github.com/ArduPilot/googletest
+	url = https://github.com/ali-berrehali/googletest
 [submodule "modules/ChibiOS"]
 	path = modules/ChibiOS
-	url = https://github.com/ArduPilot/ChibiOS.git
+	url = https://github.com/ali-berrehali/ChibiOS.git
 [submodule "modules/gsoap"]
 	path = modules/gsoap
-	url = https://github.com/ArduPilot/gsoap
+	url = https://github.com/ali-berrehali/gSOAP
 [submodule "modules/DroneCAN/DSDL"]
 	path = modules/DroneCAN/DSDL
 	url = https://github.com/DroneCAN/DSDL.git
@@ -30,18 +30,18 @@
 	url = https://github.com/DroneCAN/libcanard
 [submodule "modules/Micro-XRCE-DDS-Client"]
 	path = modules/Micro-XRCE-DDS-Client
-	url = https://github.com/ardupilot/Micro-XRCE-DDS-Client.git
+	url = https://github.com/ali-berrehali/Micro-XRCE-DDS-Client.git
 	branch = master
 [submodule "modules/Micro-CDR"]
 	path = modules/Micro-CDR
-	url = https://github.com/ardupilot/Micro-CDR.git
+	url = https://github.com/ali-berrehali/Micro-CDR.git
 	branch = master
 [submodule "modules/lwip"]
 	path = modules/lwip
-	url = https://github.com/ArduPilot/lwip.git
+	url = https://github.com/ali-berrehali/lwip.git
 [submodule "modules/littlefs"]
 	path = modules/littlefs
-	url = https://github.com/ArduPilot/littlefs.git
+	url = https://github.com/ali-berrehali/littlefs.git
 [submodule "modules/picolibc"]
 	path = modules/picolibc
-	url = https://github.com/ArduPilot/picolibc
+	url = https://github.com/ali-berrehali/picolibc

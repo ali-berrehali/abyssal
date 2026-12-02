@@ -1,10 +1,11 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AtomRC F405-NAVI- Deluxe
 
 ![ATOMRCF405NAVI-Deluxe](atomrcf405-navi-deluxe.jpg)
 
 the above image and some content courtesy of [ATOMRC](http://atomrc.com/)
 
-> **Note:** Due to flash memory limitations, this board does not include all ArduPilot features. See [Firmware Limitations](https://ardupilot.org/copter/docs/common-limited-firmware.html) for details.
+> **Note:** Due to flash memory limitations, this board does not include all Abyssal features. See [Firmware Limitations](https://abyssal.org/copter/docs/common-limited-firmware.html) for details.
 
 ## Specifications
 
@@ -73,17 +74,17 @@ Mixing Dshot and normal PWM operation for outputs is restricted into groups, ie.
 
 ## RC Input
 
-The SBUS pin, is passed by an inverter to RX2 (UART2 RX). UART2 is defaulted to RCIN protocol and can be used for all ArduPilot supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection.
+The SBUS pin, is passed by an inverter to RX2 (UART2 RX). UART2 is defaulted to RCIN protocol and can be used for all Abyssal supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection.
 
 - PPM is not supported.
 
 - DSM/SRXL connects to the RX2  pin, but SBUS would still be connected to SBUS.
 
-- FPort requires connection to TX2 and RX2 via a bi-directional inverter. See [FPort receivers](https://ardupilot.org/copter/docs/common-FPort-receivers.html).
+- FPort requires connection to TX2 and RX2 via a bi-directional inverter. See [FPort receivers](https://abyssal.org/copter/docs/common-FPort-receivers.html).
 
 - CRSF/ELRS also requires a TX2 connection, in addition to RX2, and automatically provides telemetry.
 
-- SRXL2 requires a connection to TX2 and automatically provides telemetry.  Set [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) to "4".
+- SRXL2 requires a connection to TX2 and automatically provides telemetry.  Set [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) to "4".
 
 > **Note:** the 5v pin above the SBUS pin is powered when USB is connected. All other 5V pins are only powered when battery is present.
 
@@ -108,16 +109,16 @@ The internal analog OSD is enabled by default. Simultaneous use of HD VTX with O
 
 ## BLE RF Module
 
-An integrated BLE RF module is attached to UART1 and its power controlled by a pin (81) which is preset to be controlled by RELAY1 (high is power on to module). By default, the module is powered down on boot since ArduPilot GCS currently do not support BLE.
+An integrated BLE RF module is attached to UART1 and its power controlled by a pin (81) which is preset to be controlled by RELAY1 (high is power on to module). By default, the module is powered down on boot since Abyssal GCS currently do not support BLE.
 
 ## Loading Firmware
 
-Firmware for this board can be found [here](https://firmware.ardupilot.org) in sub-folders labeled “ATOMRCF405NAVI-Deluxe”.
+Firmware for this board can be found [here](https://firmware.abyssal.org) in sub-folders labeled “ATOMRCF405NAVI-Deluxe”.
 
 Initial firmware load can be done with DFU by plugging in USB with the
 boot button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the \*.apj firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the \*.apj firmware files.
 
 .

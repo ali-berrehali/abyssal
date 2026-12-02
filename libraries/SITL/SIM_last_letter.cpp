@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -40,7 +41,7 @@ extern const AP_HAL::HAL& hal;
 namespace SITL {
 
 // The default aircraft when --model is given without a ":<aircraft>" suffix.
-static const char *default_model_name = "ardupilot_plane";
+static const char *default_model_name = "abyssal_plane";
 
 // The simulator process, so it can be reaped when SITL exits. SITL::Aircraft has
 // no destructor to hook into, hence the file-static plus atexit().
@@ -106,7 +107,7 @@ last_letter::last_letter(const char *_frame_str) :
 
 /*
   Create the socket and record the port the child must bind. port_out is the
-  port ArduPilot sends servo packets to.
+  port Abyssal sends servo packets to.
  */
 void last_letter::set_interface_ports(const char* address, const int port_in, const int port_out)
 {
@@ -153,7 +154,7 @@ void last_letter::launch_external_sim(void)
 
     const char *bin = getenv("LAST_LETTER_SITL_BIN");
     if (bin == nullptr) {
-        bin = "last_letter_ardupilot";
+        bin = "last_letter_abyssal";
     }
 
     const char *args[8];
@@ -188,7 +189,7 @@ void last_letter::launch_external_sim(void)
             perror("/dev/null");
         }
         // Close all the other descriptors from the child side, so the child
-        // cannot keep ArduPilot's sockets or log files alive.
+        // cannot keep Abyssal's sockets or log files alive.
         // Closing up to 100 descriptors.
         for (uint8_t i=3; i<100; i++) {
             close(i);

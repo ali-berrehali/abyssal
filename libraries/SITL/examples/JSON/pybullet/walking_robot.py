@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
@@ -10,7 +11,7 @@ import json
 import math
 import pybullet_data
 import pybullet as p
-# use pymavlink for ArduPilot convention transformations
+# use pymavlink for Abyssal convention transformations
 from pymavlink.rotmat import Vector3, Matrix3
 from pymavlink.quaternion import Quaternion
 
@@ -70,15 +71,15 @@ time_now = 0
 last_velocity = None
 
 def quaternion_to_AP(quaternion):
-    '''convert pybullet quaternion to ArduPilot quaternion'''
+    '''convert pybullet quaternion to Abyssal quaternion'''
     return Quaternion([quaternion[3], quaternion[0], -quaternion[1], -quaternion[2]])
 
 def vector_to_AP(vec):
-    '''convert pybullet vector tuple to ArduPilot Vector3'''
+    '''convert pybullet vector tuple to Abyssal Vector3'''
     return Vector3(vec[0], -vec[1], -vec[2])
 
 def quaternion_from_AP(q):
-    '''convert ArduPilot quaternion to pybullet quaternion'''
+    '''convert Abyssal quaternion to pybullet quaternion'''
     return [q.q[1], -q.q[2], -q.q[3], q.q[0]]
 
 def to_tuple(vec3):
@@ -133,7 +134,7 @@ def physics_step(pwm_in):
   velocity = vector_to_AP(linear)
   position = vector_to_AP(pos)
 
-  # get ArduPilot DCM matrix (rotation matrix)
+  # get Abyssal DCM matrix (rotation matrix)
   dcm = quaternion.dcm
 
   # get gyro vector in body frame

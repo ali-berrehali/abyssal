@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -523,7 +524,7 @@ void RCOutput::set_default_rate(uint16_t freq_hz)
 
 /*
   Set the dshot rate as a multiple of the loop rate.
-  This is called late after init_ardupilot() so groups will have been setup
+  This is called late after init_abyssal() so groups will have been setup
  */
 void RCOutput::set_dshot_rate(uint8_t dshot_rate, uint16_t loop_rate_hz)
 {

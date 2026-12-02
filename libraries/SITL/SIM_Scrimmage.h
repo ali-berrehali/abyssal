@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -54,7 +55,7 @@ private:
     const char* fdm_address;
 
     /*
-      packet sent to Scrimmage from ArduPilot
+      packet sent to Scrimmage from Abyssal
      */
     static const int MAX_NUM_SERVOS = 16;
     struct servo_packet {
@@ -62,7 +63,7 @@ private:
     };
 
     /*
-      state packet sent from Scrimmage to ArduPilot
+      state packet sent from Scrimmage to Abyssal
      */
     struct fdm_packet {
         uint64_t timestamp_us; // simulation time in microseconds

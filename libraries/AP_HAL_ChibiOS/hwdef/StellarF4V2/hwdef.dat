@@ -87,7 +87,7 @@ PC12 UART5_TX UART5 NODMA
 PD2  UART5_RX UART5 NODMA
 define DEFAULT_SERIAL4_PROTOCOL SerialProtocol_ESCTelemetry
 
-# PWM out pins. Note that channel order follows the ArduPilot motor
+# PWM out pins. Note that channel order follows the Abyssal motor
 # order conventions
 PC9  TIM8_CH4 TIM8 PWM(1)  GPIO(50) BIDIR # M1
 PC8  TIM8_CH3 TIM8 PWM(2)  GPIO(51)       # M2

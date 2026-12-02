@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 
 -- https://luacheck.readthedocs.io/en/stable/warnings.html
 ignore = {"111", -- Setting an undefined global variable.
@@ -12,8 +13,8 @@ ignore = {"111", -- Setting an undefined global variable.
 exclude_files = {"Tools/CHDK-Scripts/*", "modules/*", "libraries/AP_Scripting/tests/luacheck.lua", "lua-language-server/*"}
 
 -- Grab AP globals from docs file
-stds.ArduPilot = {}
-stds.ArduPilot.read_globals = {}
+stds.Abyssal = {}
+stds.Abyssal.read_globals = {}
 
 local env = setmetatable({}, {__index = _G})
 local docs_loader
@@ -36,13 +37,13 @@ for key, value in pairs(env) do
         end
     end
 
-    stds.ArduPilot.read_globals[key] = singleton
+    stds.Abyssal.read_globals[key] = singleton
 end
 
 -- We cannot add enums to the docs without giving a value, we don't know the value until compile time
 -- There are only a few, so I have added them manually here.
 local function add_enum(singleton, enum)
-    stds.ArduPilot.read_globals[singleton].fields[enum] = { other_fields = false }
+    stds.Abyssal.read_globals[singleton].fields[enum] = { other_fields = false }
 end
 
 add_enum('mission', 'MISSION_COMPLETE')
@@ -61,5 +62,5 @@ add_enum('gps', 'GPS_OK_FIX_2D')
 add_enum('gps', 'NO_FIX')
 add_enum('gps', 'NO_GPS')
 
-std = "lua53+ArduPilot"
+std = "lua53+Abyssal"
 

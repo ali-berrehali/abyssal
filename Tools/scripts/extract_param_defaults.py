@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
-Extracts parameter default values from an ArduPilot .bin log file.
+Extracts parameter default values from an Abyssal .bin log file.
 
 Supports Mission Planner, MAVProxy and QGCS file format output
 
@@ -20,7 +21,7 @@ from typing import Tuple
 
 from pymavlink import mavutil
 
-NO_DEFAULT_VALUES_MESSAGE = "The .bin file contained no parameter default values. Update to a newer ArduPilot firmware version"
+NO_DEFAULT_VALUES_MESSAGE = "The .bin file contained no parameter default values. Update to a newer Abyssal firmware version"
 PARAM_NAME_REGEX = r'^[A-Z][A-Z_0-9]*$'
 PARAM_NAME_MAX_LEN = 16
 MAVLINK_SYSID_MAX = 2**24
@@ -37,7 +38,7 @@ def parse_arguments(args=None):
     Returns:
         Namespace object containing the parsed arguments.
     """
-    parser = argparse.ArgumentParser(description='Extracts parameter default values from an ArduPilot .bin log file.')
+    parser = argparse.ArgumentParser(description='Extracts parameter default values from an Abyssal .bin log file.')
     parser.add_argument('-f', '--format',
                         choices=['missionplanner', 'mavproxy', 'qgcs'],
                         default='missionplanner', help='Output file format. Defaults to %(default)s.',
@@ -55,7 +56,7 @@ def parse_arguments(args=None):
     parser.add_argument('-c', '--compid', type=int, default=-1,
                         help='Component ID for qgcs output format. Defaults to 1.',
                         )
-    parser.add_argument('bin_file', help='The ArduPilot .bin log file to read')
+    parser.add_argument('bin_file', help='The Abyssal .bin log file to read')
     args, _ = parser.parse_known_args(args)
 
     if args.sort == '':
@@ -72,10 +73,10 @@ def parse_arguments(args=None):
 
 def extract_parameter_default_values(logfile: str) -> Dict[str, float]:
     """
-    Extracts the parameter default values from an ArduPilot .bin log file.
+    Extracts the parameter default values from an Abyssal .bin log file.
 
     Args:
-        logfile: The path to the ArduPilot .bin log file.
+        logfile: The path to the Abyssal .bin log file.
 
     Returns:
         A dictionary with parameter names as keys and their default values as float.

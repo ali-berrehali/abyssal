@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /// @file    AP_Mission.cpp
 /// @brief   Handles the MAVLINK command mission stack.  Reads and writes mission to storage.
 
@@ -3439,7 +3440,7 @@ void AP_Mission::format_conversion(uint8_t tag_byte, const Mission_Command &cmd,
     }
 #if AP_EXTERNAL_BINDING_ENABLED
     if (tag_byte == 0 && cmd.id == MAV_CMD_NAV_SCRIPT_TIME) {
-        // PARAMETER_CONVERSION - Added: Oct-2022 for ArduPilot-4.4
+        // PARAMETER_CONVERSION - Added: Oct-2022 for Abyssal-4.4
         struct nav_script_time_Command_tag0 old_fmt;
         struct nav_script_time_Command new_fmt;
         memcpy((void*)&old_fmt, packed_content.bytes, sizeof(old_fmt));

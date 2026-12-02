@@ -1,6 +1,7 @@
-# ArduPilot under Renode
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# Abyssal under Renode
 
-Runs unmodified ArduPilot STM32 firmware in the [Renode](https://renode.io)
+Runs unmodified Abyssal STM32 firmware in the [Renode](https://renode.io)
 emulator. Supported STM32 F1, F3, F4, F7, G4, H7, and L4 boards are assembled
 from their normal `hwdef.dat` and `hwdef-bl.dat`, following the
 target-generation pattern used by the AM32 Renode harness. This is a decision
@@ -8,12 +9,12 @@ log as much as a README.
 
 ## Status
 
-`run.py` invokes ArduPilot's production ChibiOS hwdef compiler on every run and
+`run.py` invokes Abyssal's production ChibiOS hwdef compiler on every run and
 generates the board REPL and RESC below `build/<board>/renode/generated/` in
 under a second. There are no checked-in KakuteF4 or BlitzWingH743 Renode board
 descriptions. The application and bootloader hwdefs remain authoritative for
 the MCU, flash offset, serial order, buses, sensors, chip selects, DMA, system
-timer, and SDMMC presence. `run.py --bootloader` loads an ArduPilot bootloader
+timer, and SDMMC presence. `run.py --bootloader` loads an Abyssal bootloader
 before the application and starts from its vector table.
 
 `Tools/renode/run.py --list` shows the hwdef targets accepted by the generator.
@@ -108,7 +109,7 @@ ArduPlane image with networking enabled responds to host-side ARP and ICMP over
 a TAP and exchanges MAVLink through an emulated UDP server.
 
 CAN1 and CAN2 can be connected to the same UDP multicast transport used
-by ArduPilot SITL, DroneCAN tools, and the AM32 Renode harness. The bridge
+by Abyssal SITL, DroneCAN tools, and the AM32 Renode harness. The bridge
 supports classic CAN and CAN FD and maps the two interfaces independently to
 `mcast:0` and `mcast:1`. Each bridge also multicasts the physics airspeed,
 static pressure and temperature to its bus group on port 57733, which the
@@ -134,7 +135,7 @@ On the way up, with **stock** Renode 1.16.1 models: ChibiOS clock init
 switching, `Shared_DMA::init`, `AnalogIn::init` (ADC absent, fails
 soft), `Scheduler::init`, `AP_Vehicle::setup()`, parameter storage
 genuinely erasing and programming flash sectors 2/3 through the stock
-`STM32F4_FlashController`, and `Copter::init_ardupilot()`.
+`STM32F4_FlashController`, and `Copter::init_abyssal()`.
 
 Two small custom pieces made that possible; both compile at Renode runtime
 (`include @foo.cs` in the resc), no Renode fork:
@@ -170,11 +171,11 @@ every pause-at-a-breakpoint into a reboot).
   `./waf configure`, then translates its expanded configuration and generated
   `hwdef.h` DMA assignments into a board overlay and launch script.
 - `platforms/stm32f405_base.repl` — vendored from Renode 1.16.1
-  `stm32f4.repl`, edited for the F405 as ArduPilot uses it (real 128K SRAM +
+  `stm32f4.repl`, edited for the F405 as Abyssal uses it (real 128K SRAM +
   64K CCM, usart6, bus-correct timer frequencies, IWDG stub, RETTOBASE fix,
   DWT, narrow OTG tags, no implicit Renode SVD fetch). Edit rationale in the
   file.
-- `scripts/ardupilot_f405.resc` — common boot script: loads the custom .cs,
+- `scripts/abyssal_f405.resc` — common boot script: loads the custom .cs,
   `VectorTableOffset 0x08010000` **plus a `macro reset` re-asserting it**
   (Renode restores VTOR=0 on NVIC_SystemReset; nothing is mapped there),
   loads persistent internal flash (fresh STM32 flash must read 0xFF),
@@ -183,7 +184,7 @@ every pause-at-a-breakpoint into a reboot).
   compiled `hwdef.dat`, verifies its fixed size and SHA-256, and atomically
   caches it outside the git tree. Assets have named roles so future categories
   such as bootloaders do not depend on list ordering.
-- `renode_firmware.py` — selects an exact board/vehicle ELF from ArduPilot's
+- `renode_firmware.py` — selects an exact board/vehicle ELF from Abyssal's
   official firmware manifest, validates its host, size, and ARM ELF identity,
   then atomically installs it in a content-checked cache.
 - `fat_image.py` — creates sparse FAT16/FAT32 images and extracts files using
@@ -201,12 +202,12 @@ every pause-at-a-breakpoint into a reboot).
   files.
 - `platforms/stm32f427_base.repl` — extends the F405 platform with the second
   flash MiB, the upper SRAM bank, UART7/8, SPI4/5/6, and timer12.
-- `platforms/stm32f767_base.repl` and `scripts/ardupilot_f767.resc` — F767
+- `platforms/stm32f767_base.repl` and `scripts/abyssal_f767.resc` — F767
   memory, serial/SPI/I2C, bxCAN, SDMMC1/2, DMA, UART-IDLE, IOMCU, and OTG reset
   support. `run.py` supplies the cached F732 or F767 SVD selected by the
   board's exact MCU type.
 - `peripherals/common/AP_CANMcast.cs` — bidirectional classic CAN/CAN FD
-  bridge using the ArduPilot `mcast:N` UDP framing.
+  bridge using the Abyssal `mcast:N` UDP framing.
 - `peripherals/common/AP_Hotplug.cs` — monitor command used by the launcher to
   safely unregister a peripheral and its external UART connection while the
   emulated machine is running.
@@ -220,7 +221,7 @@ every pause-at-a-breakpoint into a reboot).
   Renode's byte-level peripheral transactions and samples chip selects from
   their generated GPIO routes.
 - `peripherals/common/AP_GPIOStimulus.cs` — on-demand pulse and quadrature
-  sources addressed by ArduPilot's logical `GPIO(n)` numbers. They feed the
+  sources addressed by Abyssal's logical `GPIO(n)` numbers. They feed the
   physical pads selected by the hwdef and therefore traverse the normal STM32
   SYSCFG/EXTI path used by AP_RPM and AP_WheelEncoder.
 - `peripherals/stm32/AP_STM32H7_Ethernet.cs` — preserves the receive-buffer
@@ -237,13 +238,13 @@ every pause-at-a-breakpoint into a reboot).
   FDCAN1/2 and both SDMMC controller locations. H757 uses the same peripheral
   map while retaining its different application RAM layout from `hwdef.dat`.
   Generated overlays select SDMMC1 or SDMMC2 from the board hwdef.
-- `platforms/stm32g474_base.repl` and `scripts/ardupilot_g474.resc` — G474
+- `platforms/stm32g474_base.repl` and `scripts/abyssal_g474.resc` — G474
   memory, DMA/DMAMUX, UART, flash storage, and fixed-message-RAM FDCAN support
   used by HolybroG4_GPS. `peripherals/sensors/AP_UBlox.cs` supplies its
   deterministic serial GNSS input.
 - `platforms/stm32l4_base.repl`, `platforms/stm32f303_base.repl`, and their
   scripts — L431/L476/L496 and F303 AP_Periph memory and peripheral platforms.
-- `platforms/stm32f103_base.repl` and `scripts/ardupilot_f103.resc` — shared
+- `platforms/stm32f103_base.repl` and `scripts/abyssal_f103.resc` — shared
   F103/F105 platform with channel DMA, I2Cv1, and internal-flash storage.
 - `peripherals/sensors/AP_Airspeed.cs` — deterministic MS4525, ASP5033, and
   AUAV differential-pressure models plus the AUAV barometer variant.
@@ -281,7 +282,7 @@ see Running below.
   fixed and an RxDmaRequest pump keyed off the CR2.LAST write, which
   ChibiOS conveniently performs right after enabling the RX stream.
 - Stock `STM32DMA` keeps a stream's internal memory offset until NDTR
-  reaches zero, corrupting ArduPilot's partial-harvest UART RX pattern
+  reaches zero, corrupting Abyssal's partial-harvest UART RX pattern
   (IDLE interrupt, disable, rewrite NDTR, re-enable). `AP_STM32DMA_Fixup.cs`
   resets the offset on NDTR writes, which is what real hardware does.
 - The host terminal can inject a complete TCP write at one virtual-time point,
@@ -337,7 +338,7 @@ emulation (tlib) is ~1% - identical to the AM32 finding that the
 expensive part is Renode's managed machinery, not the ARM emulation.
 The emulation thread's top cost was Misc.IndexOf + MulticastDelegate/
 Delegate.Equals at ~49%: BaseClockSource.GetClockEntry looks up clock
-entries *by delegate* with a linear scan, and ArduPilot reads TIM4's
+entries *by delegate* with a linear scan, and Abyssal reads TIM4's
 counter (micros()) ~213k times per simulated second, paying the scan
 every read. Each STM32_Timer contributes five LimitTimer entries to
 that list whether used or not, so trimming unused timers from the
@@ -353,7 +354,7 @@ process samples, but not on the emulation thread's critical path).
 
 Those levers grew into a patch stack against renode v1.16.1,
 maintained on the renode `pr-arudpilot-am32-perf` performance branch
-shared by the ArduPilot and AM32 harnesses - install renode from that
+shared by the Abyssal and AM32 harnesses - install renode from that
 branch (its `perf_patches/apply.sh` applies the stack idempotently,
 and `perf_lessons.md` carries the combined findings and measurement
 discipline). The stack:
@@ -421,12 +422,12 @@ the firmware (`--firmware` is an alias), and renode itself is found from
 `--renode`, `$RENODE` or PATH. Custom application firmware may be APJ, raw BIN,
 Intel HEX, or ELF. HEX support uses the Python `intelhex` package; GDB requires
 ELF firmware.
-The selected firmware UART must still have the desired ArduPilot serial
+The selected firmware UART must still have the desired Abyssal serial
 protocol configured; exposing a UART does not alter firmware parameters.
 
 Pass `--uds` (or select **UDS** in the graphical launcher) to avoid allocating
 a TCP port for the selected UART. The endpoint follows the SITL convention from
-[ArduPilot PR #34253](https://github.com/ArduPilot/ardupilot/pull/34253) and is
+[Abyssal PR #34253](https://github.com/Abyssal/abyssal/pull/34253) and is
 named `APM-UDS-serialN` below the board state directory, where `N` is the
 selected `SERIAL_ORDER` index. `run.py` prints the exact MAVProxy endpoint, for
 example:
@@ -458,7 +459,7 @@ selects a matching bootloader when one is available, and exposes CPU pinning,
 real IOMCU, UDS, USB/DFU, CAN bus and Ethernet TAP options. The **Config** tab
 expands the selected board's production `hwdef.dat` and lists its
 `SERIAL_ORDER`, `I2C_ORDER`, and `CAN_ORDER` ports. Devices can be attached
-directly to those logical ArduPilot ports; the physical MCU peripheral is shown
+directly to those logical Abyssal ports; the physical MCU peripheral is shown
 alongside each one. Firmware parameters must still enable the corresponding
 driver and port.
 
@@ -472,7 +473,7 @@ state are shown for every attachment. The same attachment list is retained for
 the next launch. Each attachment has a gear button for changing its simulated
 configuration. Every device can be switched off without deleting it; this
 hot-unplugs the peripheral while Renode is running and permits it to be
-re-enabled later. Rangefinders expose their ArduPilot orientation and physics
+re-enabled later. Rangefinders expose their Abyssal orientation and physics
 input, compasses expose their simulated sensor orientation, and DroneCAN nodes
 can use either an automatic or fixed node ID.
 
@@ -506,7 +507,7 @@ host is not keeping up with the selected model and workload.
 
 ### Standalone physics sidecar
 
-The first reusable ArduPilot physics backend is built as a separate SITL tool:
+The first reusable Abyssal physics backend is built as a separate SITL tool:
 
 ```sh
 ./waf configure --board sitl
@@ -517,7 +518,7 @@ build/sitl/tool/renode-physics --model quad --physics-port 9002
 It uses the existing `libraries/SITL` model factory and dynamics directly,
 then exchanges timestamped actuator and sensor state with Renode over the
 localhost lockstep protocol. The executable embeds the model and location data
-it needs, so an installed copy does not need an ArduPilot source checkout at
+it needs, so an installed copy does not need an Abyssal source checkout at
 runtime. A Windows installer can package the corresponding Cygwin executable
 and runtime alongside Renode. The launcher integration and model/location
 controls are available in the launcher's **Physics** tab. It initially offers
@@ -571,7 +572,7 @@ Tools/renode/build_bundle.py build/renode-runtime \
 The output preserves the small portion of the repository layout used by the
 launcher (`Tools/renode`, `libraries/.../hwdef`, and their runtime data), so
 the normal hwdef compiler remains authoritative without requiring an
-ArduPilot checkout. `bundle.json` records every installed file's size and
+Abyssal checkout. `bundle.json` records every installed file's size and
 SHA-256 for release tooling. The builder refuses to replace an existing
 output directory and writes through a temporary sibling, preventing a failed
 build from leaving a partial installer tree.
@@ -595,7 +596,7 @@ Tools/renode/renode_firmware.py CubeBlack --vehicle Copter --channel latest
 The catalog distinguishes the moving `stable` and `latest` aliases from
 versioned archives and requires the URL's board directory to match exactly,
 so variants such as `CubeBlack-heli` cannot be selected accidentally. The
-download is restricted to `firmware.ardupilot.org`, bounded in size, and must
+download is restricted to `firmware.abyssal.org`, bounded in size, and must
 be a 32-bit little-endian ARM ELF. The server manifest's Git SHA selects the
 cache directory; locally recorded size and SHA-256 values detect corruption
 before reuse. The manifest does not currently publish a content hash for the
@@ -606,21 +607,21 @@ background, and the verified cached ELF becomes the selected firmware when it
 finishes.
 
 The **Download Renode** button checks
-`https://firmware.ardupilot.org/Tools/Renode/latest.json` on every use and
+`https://firmware.abyssal.org/Tools/Renode/latest.json` on every use and
 selects the portable package matching the host architecture. Downloads are
 size and SHA-256 checked, extracted atomically, and cached under
-`~/.cache/ardupilot/renode/`. A cached executable is reused only when its
+`~/.cache/abyssal/renode/`. A cached executable is reused only when its
 recorded source revision and package hash still match the current server
 manifest. Use `--renode-cache DIR` to select another cache directory. The
 launcher also checks for an update in the background when it opens and changes
 the button to **Update Renode** when the managed cache is stale.
 
 `run.py` also downloads the matching SVD for every supported MCU type from
-`https://firmware.ardupilot.org/Tools/Renode/data/SVD/`. Selection uses the
+`https://firmware.abyssal.org/Tools/Renode/data/SVD/`. Selection uses the
 exact `MCU` value from the compiled `hwdef.dat`, independently of which Renode
 platform model the MCU shares. The files are validated against sizes and
 SHA-256 hashes recorded in `renode_data.py`, installed atomically, and reused from
-`~/.cache/ardupilot/renode/data/SVD/`. The launcher's `--renode-cache DIR`
+`~/.cache/abyssal/renode/data/SVD/`. The launcher's `--renode-cache DIR`
 places them in `DIR/data/SVD`; direct `run.py` users can select another data
 root with `--data-cache DIR` or `RENODE_DATA_CACHE`. Set
 `RENODE_DATA_BASE_URL` to use another download mirror. The typed layout allows
@@ -690,7 +691,7 @@ section as zeroes makes an SD crashdump's runtime flash CRC differ from the
 matching ELF.
 
 `test_crashdump.py` exercises an H7 microSD crashdump end to end using a fresh
-card image. It waits for MAVLink, sends ArduPilot's failure-creation HardFault
+card image. It waits for MAVLink, sends Abyssal's failure-creation HardFault
 command, requires the rebooted firmware to report the retained dump, extracts
 `APM/CrashDump.DAT`, and runs the `crashdump_info.py` found beside the selected
 ELF:
@@ -1023,7 +1024,7 @@ Renode then takes periodic snapshots, so GDB can use `reverse-step`,
 `reverse-stepi`, and `reverse-continue` (or `rs`, `rsi`, and `rc`).
 `--reverse-gdb-limit` limits retained history by guest instruction count and
 defaults to 1000; zero selects Renode's unlimited history. The bounded mode
-requires the ArduPilot Renode branch described in the performance section.
+requires the Abyssal Renode branch described in the performance section.
 It retains the snapshots inside the requested window plus one older checkpoint
 needed to replay its oldest instruction, so the effective range can exceed the
 limit by one snapshot interval.
@@ -1041,7 +1042,7 @@ per-peripheral log overrides.
 ### CAN
 
 Pass `--can` to connect generated CAN1 and CAN2 peripherals to separate
-ArduPilot multicast buses:
+Abyssal multicast buses:
 
 ```sh
 ./waf configure --board CubeOrange
@@ -1049,7 +1050,7 @@ ArduPilot multicast buses:
 Tools/renode/run.py CubeOrange --can
 ```
 
-Configure two ArduPilot CAN drivers through MAVProxy, then reboot:
+Configure two Abyssal CAN drivers through MAVProxy, then reboot:
 
 ```text
 param set CAN_P1_DRIVER 1
@@ -1061,7 +1062,7 @@ reboot
 
 CAN1 is then available to DroneCAN tooling as `mcast:0`, and CAN2 as
 `mcast:1`. The bus numbers follow the multicast convention rather than the
-one-based ArduPilot peripheral names. The bridge is closed unless `--can` is
+one-based Abyssal peripheral names. The bridge is closed unless `--can` is
 passed. AP_Periph targets are the exception: their CAN buses open by default
 because CAN is their primary transport. `--can-base N` moves CAN1 to
 `mcast:N` and following interfaces to successive buses; the default remains
@@ -1081,7 +1082,7 @@ Tools/renode/test_all.py 'CubeBlack/arducopter'
 
 `test_boards.py` tests every supported target, resumably, without needing
 local builds: flight controllers boot the latest ArduPlane ELF from
-firmware.ardupilot.org and must deliver their full parameter table over
+firmware.abyssal.org and must deliver their full parameter table over
 MAVLink, and AP_Periph targets must answer DroneCAN parameter requests.
 Firmware and Renode model data are cached in the results directory, so after
 `--fetch` testing works offline; boards without a published ELF are built from
@@ -1131,7 +1132,7 @@ reboot
 
 The second reboot is required because the remaining `NET_P1_*` parameters
 are hidden until the port type is enabled. Other network port types and
-protocols work normally; Renode does not override ArduPilot parameters.
+protocols work normally; Renode does not override Abyssal parameters.
 
 `--ethernet-tap` attaches the emulated MAC to a named host TAP. For access
 to the physical LAN, create a persistent TAP owned by the current user and

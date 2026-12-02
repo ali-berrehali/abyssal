@@ -1,6 +1,7 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   AP_InternalError holds information about "should not happen" errors
-  that have occured within ArduPilot.  This covers things like code
+  that have occured within Abyssal.  This covers things like code
   paths that should not be crossed or pointers being null when they
   really, really shouldn't be.  It does NOT cover things like losing
   GPS lock at inopportune times - that's just bad luck, not bad
@@ -37,7 +38,7 @@ public:
     // filling up, bad input received from GCS, GPS unit was working
     // and now is not.
 
-    // note that this map is an internal ArduPilot fixture and is
+    // note that this map is an internal Abyssal fixture and is
     // prone to change at regular intervals.  The meanings of these
     // bits can change day-to-day.
     enum class error_t : uint32_t {                           // Hex      Decimal

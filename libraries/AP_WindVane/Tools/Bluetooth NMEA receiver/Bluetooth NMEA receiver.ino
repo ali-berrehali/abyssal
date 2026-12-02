@@ -45,10 +45,10 @@ void setup()
   Serial.begin(115200);
   Serial1.begin(NMEA_BAUD);
 
-  Serial.println("ArduPilot Bluetooth windvane to NMEA translator");
+  Serial.println("Abyssal Bluetooth windvane to NMEA translator");
 
   Bluefruit.begin(0, 1);
-  Bluefruit.setName("ArduPilot Bluetooth");
+  Bluefruit.setName("Abyssal Bluetooth");
 
   // Initialize services client
   env_sense.begin();

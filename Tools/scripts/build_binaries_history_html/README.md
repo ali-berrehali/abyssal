@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # build_binaries_history_html
 
 Generate a **static, fully-offline HTML site** from a `build_binaries` history
@@ -36,7 +37,7 @@ Edit `app.js`/`style.css` here, not in the generated output — the output is
 disposable and overwritten.
 
 This script reads the **hwdef tree of the repo it lives in** (for flash sizes),
-so keep it inside an ArduPilot checkout. `REPO_ROOT`/`HWDEF_DIR` are derived from
+so keep it inside an Abyssal checkout. `REPO_ROOT`/`HWDEF_DIR` are derived from
 `__file__`.
 
 ---

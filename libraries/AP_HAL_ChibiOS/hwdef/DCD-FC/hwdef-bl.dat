@@ -8,7 +8,7 @@ MCU STM32H7xx STM32H743xx
 OSCILLATOR_HZ 16000000
 
 # USB setup
-# Use ArduPilot shared USB defaults; not a Corp.DCLASS VID/PID allocation.
+# Use Abyssal shared USB defaults; not a Corp.DCLASS VID/PID allocation.
 USB_STRING_MANUFACTURER "Corp.DCLASS"
 USB_STRING_PRODUCT "DCD FC-BL"
 

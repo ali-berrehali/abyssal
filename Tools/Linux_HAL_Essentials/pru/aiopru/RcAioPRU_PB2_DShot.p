@@ -333,7 +333,7 @@ dshotf_end:
 .endm
 
 // -------------- FAILSAFE MACRO 
-// Ensure if ardupilot die the pru will stop
+// Ensure if abyssal die the pru will stop
 .macro FAILSAFE_HANDLING
    sub register.temp, register.next_failsafe, register.time
    mov register.temp1, 0xF0000000

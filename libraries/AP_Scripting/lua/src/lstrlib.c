@@ -2,6 +2,7 @@
 ** $Id: lstrlib.c,v 1.254.1.1 2017/04/19 17:29:57 roberto Exp $
 ** Standard library for string operations and pattern-matching
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define lstrlib_c
@@ -24,7 +25,7 @@
 #include "lauxlib.h"
 #include "lualib.h"
 
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
 #pragma GCC diagnostic ignored "-Wunused-function"
 #if defined(__GNUC__) &&  __GNUC__ >= 7 || defined(__clang_major__) && __clang_major__ >= 10
 #pragma GCC diagnostic ignored "-Wimplicit-fallthrough"
@@ -1585,8 +1586,8 @@ static void createmetatable (lua_State *L) {
 */
 LUAMOD_API int luaopen_string (lua_State *L) {
   luaL_newlib(L, strlib);
-#if defined(ARDUPILOT_BUILD)
-  // metatable setup handled by Ardupilot scripting system
+#if defined(ABYSSAL_BUILD)
+  // metatable setup handled by Abyssal scripting system
 #else
   createmetatable(L);
 #endif

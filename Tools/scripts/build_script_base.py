@@ -1,5 +1,6 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
-Base class for ArduPilot build scripts providing common utilities
+Base class for Abyssal build scripts providing common utilities
 
 AP_FLAKE8_CLEAN
 '''

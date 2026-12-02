@@ -1,4 +1,4 @@
-#Note: Holybro S500 param for ArduPilot Copter
+#Note: Holybro S500 param for Abyssal Copter
 ATC_ACC_P_MAX,700
 ATC_ACC_R_MAX,700
 ATC_ACC_Y_MAX,120

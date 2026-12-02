@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /// @file	RC_Channel.h
 /// @brief	RC_Channel manager, with EEPROM-backed storage of constants.
 #pragma once
@@ -402,12 +403,12 @@ public:
 #endif  // AP_RC_TRANSMITTER_TUNING_ENABLED
 
         // inputs 248-249 are reserved for the Skybrush fork at
-        // https://github.com/skybrush-io/ardupilot
+        // https://github.com/skybrush-io/abyssal
 
         // inputs 250-254 are reserved for the custom integrations.
         // No code which uses these auxiliary channel options will be
-        // merged into ArduPilot master, so external code can use this
-        // an not conflict when rebased on newer ArduPilot codebases.
+        // merged into Abyssal master, so external code can use this
+        // an not conflict when rebased on newer Abyssal codebases.
         // No guarantees are made in terms of conflicting with other
         // external projects.  See the SCRIPTING_1 range instead if
         // you are writing a Lua script.

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # H743 port progress notes
 
 Primary target: run BlitzWingH743 ArduPlane under Renode and deterministically
@@ -116,7 +117,7 @@ stock H7 flash controller's job.
 ## Stage 1 status (complete)
 
 Boot of the stock `build/BlitzWingH743/bin/arduplane` ELF reaches
-`Plane::init_ardupilot()`, after `AP_Vehicle::setup()` and a successful
+`Plane::init_abyssal()`, after `AP_Vehicle::setup()` and a successful
 FAT32 mount. Passing on the way, all with the models in this tree:
 
 - `stm32_clock_init` returns: `AP_STM32H7_PWR` + `AP_STM32H7_RCC`
@@ -132,7 +133,7 @@ FAT32 mount. Passing on the way, all with the models in this tree:
   the block must read 0 or the OTG ISR storms (F405 lesson).
 - `AP_Vehicle::setup()`, then `sdcard_retry()`.
 - SDMMC card identification, FAT sector reads, and mount; execution
-  leaves `sdcard_retry()` and enters `Plane::init_ardupilot()`.
+  leaves `sdcard_retry()` and enters `Plane::init_abyssal()`.
 
 ### SDMMC IDMA resolution
 
@@ -270,7 +271,7 @@ for transfer completion and will matter only when an ESC line model is added.
 
 ## CubeOrange boot and MAVLink
 
-CubeOrange originally stopped before `Copter::init_ardupilot()` with
+CubeOrange originally stopped before `Copter::init_abyssal()` with
 `Config Error: Failed to update IO firmware`. The application hwdef declares
 `IOMCU_UART USART6`, but the generated platform had no USART6 peer. After 32
 register-read timeouts the FMU entered the IO bootloader uploader, failed to
@@ -375,7 +376,7 @@ parameter downloads each returned 11488 bytes.
   complete internal flash so linker layout changes do not invalidate state.
 - 2026-08-06: stage 1 complete. SDMMC IDMA pumps at the deferred data
   boundary, CMD17 returns the image-backed card to TRAN, FAT32 mounts,
-  and the stock ELF reaches `Plane::init_ardupilot()`. run.py now
+  and the stock ELF reaches `Plane::init_abyssal()`. run.py now
   supplies the required blank FAT32 card image automatically.
 - 2026-08-06: stage 2 complete. An embedded SERIAL3 MAVLink default and
   DPS310 model take Plane through GCS UART setup. USART IDLE and DMA

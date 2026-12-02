@@ -1,9 +1,10 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ArduPilot PPP Gateway</title>
+  <title>Abyssal PPP Gateway</title>
   <style>
 :root {
   color-scheme: light dark;
@@ -219,7 +220,7 @@ async function reboot_gateway(holdInBootloader) {
   try {
     const response = await fetch(holdInBootloader ? '/?FWUPDATE' : '/?REBOOT', {
       cache: 'no-store',
-      headers: { 'X-ArduPilot-WebUI': 'action' }
+      headers: { 'X-Abyssal-WebUI': 'action' }
     });
     if (!response.ok) {
       throw new Error('HTTP ' + response.status);
@@ -429,7 +430,7 @@ async function save_parameter(parameter, input, button, result, row) {
     });
     const response = await fetch('/@DYNAMIC/param_set.shtml?' + query.toString(), {
       cache: 'no-store',
-      headers: { 'X-ArduPilot-WebUI': 'parameter-set' }
+      headers: { 'X-Abyssal-WebUI': 'parameter-set' }
     });
     const reply = await response.json();
     if (!response.ok || !reply.ok) {
@@ -450,7 +451,7 @@ async function save_parameter(parameter, input, button, result, row) {
 </head>
 <body>
   <header>
-    <h1>ArduPilot PPP Gateway</h1>
+    <h1>Abyssal PPP Gateway</h1>
     <p>Gateway status and configuration</p>
   </header>
   <main>

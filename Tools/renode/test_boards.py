@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 # AP_FLAKE8_CLEAN
 '''
 Boot every supported Renode target and record the results, resumably.
@@ -6,7 +7,7 @@ Boot every supported Renode target and record the results, resumably.
 Flight controllers run ArduPlane and pass once the full parameter table has
 been downloaded over MAVLink. AP_Periph targets pass once their parameters
 have been fetched over DroneCAN. Firmware is the latest ELF published on
-firmware.ardupilot.org, downloaded once into the results directory, or a local
+firmware.abyssal.org, downloaded once into the results directory, or a local
 build of this tree when no ELF can be downloaded. Boards whose hwdef sets
 AUTOBUILD_TARGETS None are not meant for general use and are skipped unless
 named exactly.
@@ -432,7 +433,7 @@ def find_renode(explicit):
     if explicit:
         return explicit
     # the launcher's managed download
-    cache = Path.home() / '.cache' / 'ardupilot' / 'renode'
+    cache = Path.home() / '.cache' / 'abyssal' / 'renode'
     selected = read_json(cache / 'selected.json')
     if selected:
         path = cache / selected['install'] / selected['executable']
@@ -1028,7 +1029,7 @@ def main():
 
     ports = PortAllocator()
     # shared with other invocations so no two runs use one CAN bus
-    can_buses = CanBuses(Path.home() / '.cache' / 'ardupilot' / 'renode' / 'locks')
+    can_buses = CanBuses(Path.home() / '.cache' / 'abyssal' / 'renode' / 'locks')
     print_lock = threading.Lock()
     counters = {}
     executor = ThreadPoolExecutor(max_workers=args.parallel)

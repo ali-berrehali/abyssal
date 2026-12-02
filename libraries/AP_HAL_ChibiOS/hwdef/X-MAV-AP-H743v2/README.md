@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AP-H743v2 Flight Controller
 
 The AP-H743v2 is a flight controller designed and produced by X-MAV
@@ -88,4 +89,4 @@ The AP-H743v2 has a built-in compass sensor (IST8310), and you can also attach a
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "with_bl.hex" firmware, using your favorite DFU loading tool.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the "\*.apj" firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the "\*.apj" firmware files.

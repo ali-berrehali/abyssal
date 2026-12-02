@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # MFE_PDB_CAN
 
 The MFE_PDB_CAN is sold by a range of resellers listed at [MakeFlyEasy](http://www.makeflyeasy.com)
@@ -52,7 +53,7 @@ The MFE_PDB_CAN is sold by a range of resellers listed at [MakeFlyEasy](http://w
 | 1 | VCC | +12V |
 | 2 | GND | +GND |
 
-## ArduPilot Parameters
+## Abyssal Parameters
 
 - BATT_VOLT_MULT  17.93387
 - BATT_AMP_PERVLT 22.0

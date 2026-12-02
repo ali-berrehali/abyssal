@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Droneer F405 Flight Controller
 
 The Droneer F405 is a flight controller produced by [Droneer](http://www.droneer.com/).
@@ -33,15 +34,15 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 ## RC Input
 
-The SBUS pin (SBU), is passed by an inverter to RX2 (UART2 RX), which can be used for all ArduPilot supported receiver protocols, except CRSF/ELRS and SRXL2. CRSF/ELRS and SRXL2 require the RX2 and TX2 pin be connected instead of the SBUS pin.
+The SBUS pin (SBU), is passed by an inverter to RX2 (UART2 RX), which can be used for all Abyssal supported receiver protocols, except CRSF/ELRS and SRXL2. CRSF/ELRS and SRXL2 require the RX2 and TX2 pin be connected instead of the SBUS pin.
 
 - SRXL2 requires SERIAL2_OPTIONS be set to "4".
 - Fport should be connected to TX2 via a bi-directional inverter and SERIAL2_OPTIONS be set to "4".
 
-Any UART can also be used for RC system connections in ArduPilot and is compatible with all protocols except PPM (SBUS requires external inversion on other UARTs). See Radio Control Systems for details.
+Any UART can also be used for RC system connections in Abyssal and is compatible with all protocols except PPM (SBUS requires external inversion on other UARTs). See Radio Control Systems for details.
 
 RC input is configured on the R2 (UART2_RX) pin for most RC unidirectional protocols except SBUS which should be applied at the SBUS pin. PPM is not supported.
-For Fport, a bi-directional inverter will be required. See the [ArduPilot FPort documentation](https://ardupilot.org/plane/docs/common-connecting-sport-fport.html)
+For Fport, a bi-directional inverter will be required. See the [Abyssal FPort documentation](https://abyssal.org/plane/docs/common-connecting-sport-fport.html)
 For CRSF/ELRS/SRXL2 connection of the receiver to T2 will also be required.
 
 ## FrSky Telemetry
@@ -103,5 +104,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 # AP_FLAKE8_CLEAN
 '''
 Boot built Renode targets and verify their parameter transport.
@@ -467,7 +468,7 @@ def main():
 
     print('Testing %u build(s) with %u worker(s)' %
           (len(builds), min(args.parallel, len(builds))), flush=True)
-    with tempfile.TemporaryDirectory(prefix='ardupilot-renode-tests-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='abyssal-renode-tests-') as temporary:
         state_root = Path(temporary)
         with ThreadPoolExecutor(max_workers=args.parallel) as executor:
             futures = [

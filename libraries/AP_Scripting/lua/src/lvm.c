@@ -2,12 +2,13 @@
 ** $Id: lvm.c,v 2.268.1.1 2017/04/19 17:39:34 roberto Exp $
 ** Lua virtual machine
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define lvm_c
 #define LUA_CORE
 
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
 #pragma GCC diagnostic ignored "-Wfloat-equal"
 #endif
 

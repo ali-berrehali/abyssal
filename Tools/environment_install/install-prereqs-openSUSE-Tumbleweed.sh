@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 echo "---------- $0 start ----------"
 set -e
 set -x
@@ -11,8 +12,8 @@ fi
 
 
 OPT="/opt"
-# Ardupilot Tools
-ARDUPILOT_TOOLS="Tools/autotest"
+# Abyssal Tools
+ABYSSAL_TOOLS="Tools/autotest"
 
 ASSUME_YES=false
 QUIET=false
@@ -65,7 +66,7 @@ PYTHON_PKGS+=" flake8 junitparser pygame intelhex psutil pyyaml"
 # (see https://launchpad.net/gcc-arm-embedded/)
 ARM_ROOT="gcc-arm-none-eabi-10-2020-q4-major"
 ARM_TARBALL="$ARM_ROOT-x86_64-linux.tar.bz2"
-ARM_TARBALL_URL="https://firmware.ardupilot.org/Tools/STM32-tools/$ARM_TARBALL"
+ARM_TARBALL_URL="https://firmware.abyssal.org/Tools/STM32-tools/$ARM_TARBALL"
 
 ARM_LINUX_ROOT=gcc-linaro-7.5.0-2019.12-x86_64_arm-linux-gnueabihf
 ARM_LINUX_GCC_URL="https://releases.linaro.org/components/toolchain/binaries/7.5-2019.12/arm-linux-gnueabihf/gcc-linaro-7.5.0-2019.12-x86_64_arm-linux-gnueabihf.tar.xz"
@@ -88,22 +89,22 @@ sudo usermod -a -G dialout "$USER"
 
 $ZYPPER $BASE_PKGS $SITL_PKGS || echo "Check zypper output for errors"
 
-python3 -m venv "$HOME"/venv-ardupilot
+python3 -m venv "$HOME"/venv-abyssal
 
 SHELL_LOGIN=".profile"
 # activate it:
-SOURCE_LINE="source $HOME/venv-ardupilot/bin/activate"
+SOURCE_LINE="source $HOME/venv-abyssal/bin/activate"
 $SOURCE_LINE
 
 if ! grep -Fxq "$SOURCE_LINE" ~/.bashrc; then 
-    if [[ -z "${DO_PYTHON_VENV_ENV}" ]] && maybe_prompt_user "Make ArduPilot venv default for python [N/y]?" ; then
+    if [[ -z "${DO_PYTHON_VENV_ENV}" ]] && maybe_prompt_user "Make Abyssal venv default for python [N/y]?" ; then
         DO_PYTHON_VENV_ENV=1
     fi
 
     if [[ $DO_PYTHON_VENV_ENV -eq 1 ]]; then
         echo $SOURCE_LINE >> ~/.bashrc
     else
-        echo "Please use \`$SOURCE_LINE\` to activate the ArduPilot venv"
+        echo "Please use \`$SOURCE_LINE\` to activate the Abyssal venv"
     fi
 fi
 
@@ -150,10 +151,10 @@ if package_is_installed "brltty"; then
 fi
 echo "Done!"
 
-heading "Adding ArduPilot Tools to environment"
+heading "Adding Abyssal Tools to environment"
 
 SCRIPT_DIR=$(dirname $(realpath ${BASH_SOURCE[0]}))
-ARDUPILOT_ROOT=$(realpath "$SCRIPT_DIR/../../")
+ABYSSAL_ROOT=$(realpath "$SCRIPT_DIR/../../")
 
 
 exportline="export PATH=$OPT/$ARM_ROOT/bin:\$PATH";
@@ -174,21 +175,21 @@ if ! grep -Fxq "$exportline1" ~/$SHELL_LOGIN ; then
     fi
 fi
 
-exportline2="export PATH=$ARDUPILOT_ROOT/$ARDUPILOT_TOOLS:\$PATH";
+exportline2="export PATH=$ABYSSAL_ROOT/$ABYSSAL_TOOLS:\$PATH";
 if  ! grep -Fxq "$exportline2" ~/$SHELL_LOGIN ; then
-    if maybe_prompt_user "Add $ARDUPILOT_ROOT/$ARDUPILOT_TOOLS to your PATH [N/y]?" ; then
+    if maybe_prompt_user "Add $ABYSSAL_ROOT/$ABYSSAL_TOOLS to your PATH [N/y]?" ; then
         echo $exportline2 >> ~/$SHELL_LOGIN
     else
-        echo "Skipping adding $ARDUPILOT_ROOT/$ARDUPILOT_TOOLS to PATH."
+        echo "Skipping adding $ABYSSAL_ROOT/$ABYSSAL_TOOLS to PATH."
     fi
 fi
 
-exportline3="source $ARDUPILOT_ROOT/Tools/completion/completion.bash";
+exportline3="source $ABYSSAL_ROOT/Tools/completion/completion.bash";
 if  ! grep -Fxq "$exportline3" ~/.bashrc ; then
-    if maybe_prompt_user "Add ArduPilot Bash Completion to your bash shell [N/y]?" ; then
+    if maybe_prompt_user "Add Abyssal Bash Completion to your bash shell [N/y]?" ; then
         echo $exportline3 >> ~/.bashrc
     else
-        echo "Skipping adding ArduPilot Bash Completion."
+        echo "Skipping adding Abyssal Bash Completion."
     fi
 fi
 
@@ -203,10 +204,10 @@ fi
 echo "Done!"
 
 if [[ $SKIP_AP_GIT_CHECK -ne 1 ]]; then
-  cd "$ARDUPILOT_ROOT"
+  cd "$ABYSSAL_ROOT"
   if [ -d ".git" ]; then
     heading "Update git submodules"
-    cd $ARDUPILOT_ROOT
+    cd $ABYSSAL_ROOT
     git submodule update --init --recursive
     echo "Done!"
   fi

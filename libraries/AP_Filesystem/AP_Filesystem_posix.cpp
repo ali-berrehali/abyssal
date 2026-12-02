@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -13,7 +14,7 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  ArduPilot filesystem interface for posix systems
+  Abyssal filesystem interface for posix systems
  */
 
 #include "AP_Filesystem_config.h"
@@ -90,7 +91,7 @@ int AP_Filesystem_Posix::open(const char *fname, int flags, bool allow_absolute_
         return -1;
     }
 
-    // we automatically add O_CLOEXEC as we always want it for ArduPilot FS usage
+    // we automatically add O_CLOEXEC as we always want it for Abyssal FS usage
     auto ret = ::open(fname, flags | O_CLOEXEC, 0644);
     if (!allow_absolute_paths) {
         map_filename_free(fname);

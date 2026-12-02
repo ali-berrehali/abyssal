@@ -5,7 +5,7 @@
 # reference for developers adding new boards.
 
 # The hwdef.dat file defines all the hardware peripherals and pins for
-# a port of ArduPilot to a board using the ChibiOS HAL. You should be
+# a port of Abyssal to a board using the ChibiOS HAL. You should be
 # able to write the hwdef.dat file for a new board with just the
 # schematic for the board.
 
@@ -47,11 +47,11 @@ MCU STM32F4xx STM32F427xx
 # Now we need to specify the APJ_BOARD_ID. This is the ID that the
 # bootloader presents to GCS software so it knows if this firmware is
 # suitable for the board. Please see
-# https://github.com/ArduPilot/Bootloader/blob/master/hw_config.h for
+# https://github.com/Abyssal/Bootloader/blob/master/hw_config.h for
 # a list of current board IDs. If you add a new board type then please
 # get it added to that repository so we don't get conflicts.
 
-# Note that APJ is "ArduPilot JSON Firmware Format".
+# Note that APJ is "Abyssal JSON Firmware Format".
 
 # board ID. See Tools/AP_Bootloader/board_types.txt
 APJ_BOARD_ID TARGET_HW_CUBE_F4
@@ -86,7 +86,7 @@ FLASH_SIZE_KB 2048
 # in drivers.
 
 # Serial port for stdout. This is optional. If you leave it out then
-# output from printf() lines will go to the ArduPilot console, which is the
+# output from printf() lines will go to the Abyssal console, which is the
 # first UART in the SERIAL_ORDER list.  But note that some startup code
 # runs before USB is set up. 
 # The value for STDOUT_SERIAL is a serial device name, and must be for a 
@@ -98,14 +98,14 @@ FLASH_SIZE_KB 2048
 # Now the USB setup, if you have USB. All of these settings are
 # option, and the ones below are the defaults. It ends up creating a
 # USB ID on Linux like this:
-# /dev/serial/by-id/usb-ArduPilot_fmuv3_3E0031000B51353233343932-if00
+# /dev/serial/by-id/usb-Abyssal_fmuv3_3E0031000B51353233343932-if00
 # If creating a board for a RTF vehicle you may wish to customise these.
 
 # USB setup
-USB_STRING_MANUFACTURER "ArduPilot"
+USB_STRING_MANUFACTURER "Abyssal"
 
 # Now define the order that I2C buses are presented in the hal.i2c API
-# in ArduPilot. For historical reasons inherited from HAL_PX4 the
+# in Abyssal. For historical reasons inherited from HAL_PX4 the
 # 'external' I2C bus should be bus 1 in hal.i2c, and internal I2C bus
 # should be bus 0. On fmuv3 the STM32 I2C1 is our external bus and
 # I2C2 is our internal bus, so we need to setup the order as I2C2
@@ -137,7 +137,7 @@ SERIAL_ORDER OTG1 USART2 USART3 UART4 UART8 UART7
 # UART for IOMCU
 IOMCU_UART USART6
 
-# Now we start on the pin definitions. Every pin used by ArduPilot
+# Now we start on the pin definitions. Every pin used by Abyssal
 # needs to be in this file. The pins in this file can be defined in any order.
 
 # The format is P+port+pin. So PC4 is portC pin4.
@@ -375,7 +375,7 @@ PE15 VDD_5V_PERIPH_nOC INPUT PULLUP
 # which are responding.
 
 # The DEVID values and device names are chosen to match the PX4 port
-# of ArduPilot so users don't need to re-do their accel and compass
+# of Abyssal so users don't need to re-do their accel and compass
 # calibrations when moving to ChibiOS.
 
 SPIDEV ms5611         SPI1 DEVID3  BARO_CS      MODE3 20*MHZ 20*MHZ
@@ -411,7 +411,7 @@ SPIDEV pixartPC15     SPI4 DEVID13 ACCEL_EXT_CS MODE3  2*MHZ  2*MHZ
 #SPIDEV clock8   SPI4 DEVID5  MPU_EXT_CS   MODE0  8*MHZ 8*MHZ     # gives 5.5MHz
 #SPIDEV clock16  SPI4 DEVID5  MPU_EXT_CS   MODE0  16*MHZ 16*MHZ   # gives 10.6MHz
 
-# This adds a C define which sets up the ArduPilot architecture
+# This adds a C define which sets up the Abyssal architecture
 # define. Any line starting with 'define' is copied literally as
 # a #define in the hwdef.h header.
 define HAL_CHIBIOS_ARCH_FMUV3 1
@@ -449,7 +449,7 @@ DMA_PRIORITY USART6* SPI*
 # List of files to put in ROMFS. For fmuv3 we need an IO firmware so
 # we can automatically update the IOMCU firmware on boot. The format
 # is "ROMFS ROMFS-filename source-filename". Paths are relative to the
-# ardupilot root.
+# abyssal root.
 ROMFS io_firmware.bin Tools/IO_Firmware/iofirmware_lowpolh.bin
 
 # for users running fmuv3 on their Solo:

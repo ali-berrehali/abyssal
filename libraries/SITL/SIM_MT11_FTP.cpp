@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    Read-only MAVFTP camera definition for the simulated MT11.
 */
@@ -21,7 +22,7 @@ static const char camera_xml[] =
     "<mavlinkcamera>\n"
     "  <definition version=\"1\">\n"
     "    <model>MT11</model>\n"
-    "    <vendor>ArduPilot</vendor>\n"
+    "    <vendor>Abyssal</vendor>\n"
     "  </definition>\n"
     "  <!-- Controls use the standard MAVLink camera commands. -->\n"
     "  <parameters/>\n"

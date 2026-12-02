@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Rover.h"
 
 #include <AP_RangeFinder/AP_RangeFinder_Backend.h>
@@ -274,7 +275,7 @@ const LogStructure Rover::log_structure[] = {
 
 // @LoggerMessage: NTUN
 // @Description: Navigation Tuning information - e.g. vehicle destination
-// @URL: http://ardupilot.org/rover/docs/navigation.html
+// @URL: http://abyssal.org/rover/docs/navigation.html
 // @Field: TimeUS: Time since system startup
 // @Field: WpDist: distance to the current navigation waypoint
 // @Field: WpBrg: bearing to the current navigation waypoint

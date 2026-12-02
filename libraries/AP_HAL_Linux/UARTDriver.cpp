@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "UARTDriver.h"
 
 #include <arpa/inet.h>
@@ -303,7 +304,7 @@ size_t UARTDriver::_write(const uint8_t *buffer, size_t size)
 int UARTDriver::_write_fd(const uint8_t *buf, uint16_t n)
 {
     /*
-      allow for delayed connection. This allows ArduPilot to start
+      allow for delayed connection. This allows Abyssal to start
       before a network interface is available.
      */
     if (!_connected) {

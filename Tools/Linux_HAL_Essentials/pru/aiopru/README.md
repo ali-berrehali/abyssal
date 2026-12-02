@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # PRU firmware for 12 x PWM output and RC input
 
 RC AllInOnePRU can be used with BeagleBone Black
@@ -15,5 +16,5 @@ RC AllInOnePRU can be used with BeagleBone Black
 
 ## Rebuild RCAioPRU.p
 
-1. `cd ardupilot/Tools/Linux_HAL_Essentials/pru/aiopru`
+1. `cd abyssal/Tools/Linux_HAL_Essentials/pru/aiopru`
 2. `make`

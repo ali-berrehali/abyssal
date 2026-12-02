@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # NxtPX4v2 Flight Controller
 
 The NxtPX4v2 is an open-source hardware designed and maintened by [HKUST UAV-Group](https://github.com/HKUST-Aerial-Robotics/Nxt-FC). And it is produced by [MicoAir Tech.](http://micoair.com/).
@@ -67,7 +68,7 @@ The NxtPX4v2 does not have a built-in compass, but you can attach an external co
 
 The remaining 3 outputs (labelled AUX1 to AUX3) are the "auxiliary" outputs. These are directly attached to the STM32H743.
 
-The numbering of the GPIOs for PIN variables in ardupilot is:
+The numbering of the GPIOs for PIN variables in abyssal is:
 
 - AUX1 - PA4 - 81
 - AUX2 - PC1 - 82
@@ -89,4 +90,4 @@ The numbering of the GPIOs for PIN variables in ardupilot is:
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "with_bl.hex" firmware, using your favorite DFU loading tool.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the "*.apj" firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the "*.apj" firmware files.

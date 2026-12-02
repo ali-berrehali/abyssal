@@ -2,9 +2,10 @@
 ** $Id: lundump.c,v 2.44.1.1 2017/04/19 17:20:42 roberto Exp $
 ** load precompiled Lua chunks
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
 #pragma GCC diagnostic ignored "-Wfloat-equal"
 #if (defined(__GNUC__) &&  __GNUC__ >= 7 && __GNUC__ < 9) || (defined(__clang_major__) && __clang_major__ >= 11)
 #pragma GCC diagnostic ignored "-Wstring-plus-int"

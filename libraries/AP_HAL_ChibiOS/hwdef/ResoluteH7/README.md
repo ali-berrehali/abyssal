@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Resolute H7 Flight Controller
 
 The Resolute H7 is a flight controller produced by [Standard Systems](https://standardsystems.tech/).
@@ -40,11 +41,11 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 RC input is configured by default via the USART2 RX input. It supports all serial RC protocols except PPM.
 
-- FPort requires an external bi-directional inverter attached to T5 and [SERIAL2_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial2-options-telem2-options) set to 4 (half-duplex).  See [FPort receivers](https://ardupilot.org/copter/docs/common-FPort-receivers.html).
+- FPort requires an external bi-directional inverter attached to T5 and [SERIAL2_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial2-options-telem2-options) set to 4 (half-duplex).  See [FPort receivers](https://abyssal.org/copter/docs/common-FPort-receivers.html).
 - CRSF/ELRS uses RX2/TX2.
-- SRXL2 requires a connection to TX2 and automatically provides telemetry.  Set [SERIAL2_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial2-options-telem2-options) to "4".
+- SRXL2 requires a connection to TX2 and automatically provides telemetry.  Set [SERIAL2_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial2-options-telem2-options) to "4".
 
-If the user wishes to use the SBUS from a DJI air unit for RC control, it is suggested that the RX8 pad be used as shown in the wiring diagram and [SERIAL8_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial8-protocol-serial8-protocol-selection) be set to "23" and [SERIAL5_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial5-protocol-serial5-protocol-selection) be changed from "23" to something else.
+If the user wishes to use the SBUS from a DJI air unit for RC control, it is suggested that the RX8 pad be used as shown in the wiring diagram and [SERIAL8_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial8-protocol-serial8-protocol-selection) be set to "23" and [SERIAL5_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial5-protocol-serial5-protocol-selection) be changed from "23" to something else.
 
 ## PWM Output
 
@@ -96,11 +97,11 @@ The Resolute H7 has an onboard OSD using a MAX7456 chip and is enabled by defaul
 
 ## Loading Firmware
 
-Firmware for these boards can be found [here](https://firmware.ardupilot.org) in sub-folders labeled "ResoluteH7".
+Firmware for these boards can be found [here](https://firmware.abyssal.org) in sub-folders labeled "ResoluteH7".
 Initial firmware load can be done with DFU by plugging in USB with the
 bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

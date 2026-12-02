@@ -1,5 +1,6 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
--- A script to perform ArduPilot calibrations using a custom CRSF menu.
+-- A script to perform Abyssal calibrations using a custom CRSF menu.
 -- This script uses the enhanced crsf_helper.lua library (v6.1+)
 --]]
 

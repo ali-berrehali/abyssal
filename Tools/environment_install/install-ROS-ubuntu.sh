@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 echo "---------- $0 start ----------"
 set -e
 # set -x
 
-ROS_WS_ROOT=$HOME/ardupilot-ws
-AP_GZ_ROOT=$HOME/ardupilot_gz_ws
+ROS_WS_ROOT=$HOME/abyssal-ws
+AP_GZ_ROOT=$HOME/abyssal_gz_ws
 
 red=`tput setaf 1`
 green=`tput setaf 2`
@@ -215,27 +216,27 @@ heading "${green}Installing rosinstall tools${reset}"
 
 sudo apt install ${PYTHON_V}-rosinstall ${PYTHON_V}-rosinstall-generator ${PYTHON_V}-wstool ${PYTHON_V}-catkin-tools -y
 
-heading "${green}Installing Ardupilot-ROS workspace${reset}"
+heading "${green}Installing Abyssal-ROS workspace${reset}"
 
-if maybe_prompt_user "Add ardupilot-ws to your home folder [N/y]?" ; then
+if maybe_prompt_user "Add abyssal-ws to your home folder [N/y]?" ; then
     if [ ! -d $ROS_WS_ROOT ]; then
         mkdir -p $ROS_WS_ROOT/src
         pushd $ROS_WS_ROOT
         source /opt/ros/${ROS_VERSION}/setup.bash
         catkin init
         pushd src
-        git clone https://github.com/ArduPilot/ardupilot_ros.git
+        git clone https://github.com/Abyssal/abyssal_ros.git
         popd
         sudo apt update
         rosdep install --from-paths src --ignore-src --rosdistro=${ROS_DISTRO} -y
         catkin build
         popd
     else
-        heading "${red}ardupilot-ws already exists, skipping...${reset}"
+        heading "${red}abyssal-ws already exists, skipping...${reset}"
     fi
     
 else
-    echo "Skipping adding ardupilot_ws to your home folder."
+    echo "Skipping adding abyssal_ws to your home folder."
 fi
 
 

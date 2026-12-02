@@ -168,10 +168,10 @@ SPIDEV osd        SPI2 DEVID5 AT7456E_CS        MODE0 10*MHZ 10*MHZ
 DMA_NOSHARE SPI1* SPI3*
 
 # 2 IMUs. PX4's rc.board_sensors used "-R 0" for both instances, but on
-# real hardware ArduPilot read the board upside down at ROTATION_NONE -
+# real hardware Abyssal read the board upside down at ROTATION_NONE -
 # PX4's BMI088 driver evidently normalises the accel/gyro dies to its
 # own native frame before applying the board rotation, which doesn't
-# match ArduPilot's BMI088 backend. ROTATION_ROLL_180 corrects this.
+# match Abyssal's BMI088 backend. ROTATION_ROLL_180 corrects this.
 IMU BMI088 SPI:bmi088_1_a SPI:bmi088_1_g ROTATION_ROLL_180
 IMU BMI088 SPI:bmi088_2_a SPI:bmi088_2_g ROTATION_ROLL_180
 

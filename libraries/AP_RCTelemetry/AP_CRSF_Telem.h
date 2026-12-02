@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -169,7 +170,7 @@ public:
 
 #if AP_CRSF_SCRIPTING_ENABLED
     // scripted CRSF menus
-    // menus follow the predefined ardupilot parameter menu
+    // menus follow the predefined abyssal parameter menu
     // a transmitter reads the fields from 1 up to the count in the device info, so menus and
     // parameters take consecutive ids from SCRIPTED_MENU_START_ID in the order they are added
     const static uint8_t MAX_SCRIPTED_MENUS = 10U;
@@ -297,7 +298,7 @@ public:
         char text[PASSTHROUGH_STATUS_TEXT_FRAME_MAX_SIZE];  // ( Null-terminated string )
     };
 
-    // ardupilot frametype container
+    // abyssal frametype container
     union PACKED APCustomTelemFrame {
         PassthroughSinglePacketFrame single_packet_passthrough;
         PassthroughMultiPacketFrame multi_packet_passthrough;

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AP-H743v3 Flight Controller
 
 The AP-H743v3 is a flight controller designed and produced by [X-MAV](http://www.x-mav.cn/).
@@ -122,6 +123,6 @@ The AP-H743v3 has a built‑in compass sensor (QMC5883P). Due to possible interf
 
 Initial firmware load must be done via DFU: hold the boot button while connecting USB, then use **STM32CubeProgrammer** or any other DFU tool to flash the **`X-MAV-AP-H743v3_bl.bin`** file (do **not** use `.hex` files, as `dfu-util` cannot parse them).  
 
-The firmware can be obtained from the [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the `X-MAV-AP-H743v3` target.  
+The firmware can be obtained from the [Abyssal Firmware Server](https://firmware.abyssal.org) under the `X-MAV-AP-H743v3` target.  
 
-After the initial bootloader/firmware is flashed, you can update the firmware using any ArduPilot ground station software with the `*.apj` firmware files.
+After the initial bootloader/firmware is flashed, you can update the firmware using any Abyssal ground station software with the `*.apj` firmware files.

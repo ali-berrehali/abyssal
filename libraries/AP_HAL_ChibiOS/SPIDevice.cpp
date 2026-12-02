@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -225,7 +226,7 @@ bool SPIDevice::do_transfer(const uint8_t *send, uint8_t *recv, uint32_t len)
         spiStartExchangeI(spi_devices[device_desc.bus].driver, len, send, recv);
     }
     // we allow SPI transfers to take a maximum of 20ms plus 32us per
-    // byte. This covers all use cases in ArduPilot. We don't ever
+    // byte. This covers all use cases in Abyssal. We don't ever
     // expect this timeout to trigger unless there is a severe MCU
     // error
     const uint32_t timeout_us = 20000U + len * 32U;

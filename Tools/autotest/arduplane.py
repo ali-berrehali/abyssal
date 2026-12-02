@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 Fly ArduPlane in SITL
 
@@ -4110,7 +4111,7 @@ return update()
         self.fly_external_AHRS("ILabs", 5)
 
     def KebniSensAItionExternalINS(self):
-        '''Test Kebni SensAItion External INS mode. Or in Ardupilot terminology, ExternalAHRS mode.'''
+        '''Test Kebni SensAItion External INS mode. Or in Abyssal terminology, ExternalAHRS mode.'''
         self.set_parameters({
             "EAHRS_OPTIONS": 4  # INS mode -> Bit 2 set
         })
@@ -6284,7 +6285,7 @@ return update()
         if self.gdb:
             # we end up signalling the wrong process.  I think.
             # Probably need to have a "sitl_pid()" method to get the
-            # ardupilot process's PID.
+            # abyssal process's PID.
             self.progress("######## Skipping WatchdogHome test under GDB")
             return
 
@@ -7422,14 +7423,14 @@ return update()
         for (loc, radius, turn) in tests:
             downloaded = downloaded_items[ofs]
             if radius > 255:
-                # ArduPilot only stores % 10
+                # Abyssal only stores % 10
                 radius = radius - radius % 10
             if downloaded.param3 != radius:
                 raise NotAchievedException(
                     "Did not get expected radius for item %u; want=%f got=%f" %
                     (ofs, radius, downloaded.param3))
             if turn > 0 and turn < 1:
-                # ArduPilot stores fractions in 8 bits (*256) and unpacks it (/256)
+                # Abyssal stores fractions in 8 bits (*256) and unpacks it (/256)
                 turn = int(turn*256) / 256.0
             if downloaded.param1 != turn:
                 raise NotAchievedException(
@@ -15163,7 +15164,7 @@ return update, 200
         self.install_applet_script_context("arming-checks.lua")
         self.reboot_sitl()
         self.wait_ekf_happy()
-        self.wait_text("ArduPilot Ready", check_context=True)
+        self.wait_text("Abyssal Ready", check_context=True)
         self.wait_text("Arming Checks .* loaded", timeout=30, check_context=True, regex=True)
 
         self.start_subsubtest("ArmCk: MAV_SYSID not set")
@@ -15260,7 +15261,7 @@ return update, 200
         self.progress("rebooting to enable MNT1")
         self.reboot_sitl() # to handle MNT_TYPE changing
         self.wait_ekf_happy()
-        self.wait_text("ArduPilot Ready", check_context=True)
+        self.wait_text("Abyssal Ready", check_context=True)
         self.wait_text("Arming Checks .* loaded", timeout=30, check_context=True, regex=True)
         self.progress("Currently FOLL_SYSID is %f" % self.get_parameter('FOLL_SYSID'))
         self.progress("Currently MNT1_SYSID_DFLT is %f" % self.get_parameter('MNT1_SYSID_DFLT'))
@@ -15272,7 +15273,7 @@ return update, 200
         self.start_subsubtest("ArmCk: Fence must be enabled or autoenabled (warning)")
         self.reboot_sitl()
         self.wait_ekf_happy()
-        self.wait_text("ArduPilot Ready", check_context=True)
+        self.wait_text("Abyssal Ready", check_context=True)
         self.wait_text("Arming Checks .* loaded", timeout=30, check_context=True, regex=True)
         self.load_fence("CMAC-fence.txt")
         self.wait_statustext("warn: Fence not enabled", check_context=True)
@@ -15296,7 +15297,7 @@ return update, 200
         self.install_applet_script_context("arming-checks.lua")
         self.reboot_sitl()
         self.wait_ekf_happy()
-        self.wait_text("ArduPilot Ready", check_context=True)
+        self.wait_text("Abyssal Ready", check_context=True)
         self.wait_text("Arming Checks .* loaded", timeout=30, check_context=True, regex=True)
         self.set_parameters({
             "ARM_SYSID": -1,
@@ -15311,7 +15312,7 @@ return update, 200
         self.progress("rebooting to enable RC channel")
         self.reboot_sitl() # to handle RC option changing
         self.wait_ekf_happy()
-        self.wait_text("ArduPilot Ready", check_context=True)
+        self.wait_text("Abyssal Ready", check_context=True)
         self.wait_text("Arming Checks .* loaded", timeout=30, check_context=True, regex=True)
         self.set_parameters({
             "ARM_SYSID": -1,
@@ -15337,7 +15338,7 @@ return update, 200
         self.install_applet_script_context("arming-checks.lua")
         self.reboot_sitl()
         self.wait_ekf_happy()
-        self.wait_text("ArduPilot Ready", check_context=True)
+        self.wait_text("Abyssal Ready", check_context=True)
         self.wait_text("Arming Checks .* loaded", timeout=30, check_context=True, regex=True)
 
         self.start_subsubtest("ArmCk: MAV_SYSID not set")
@@ -16912,7 +16913,7 @@ return update, 200
         # paced by the simulation.  Budgeted in simulated time this
         # allowed 0.9s of real time for all of that before giving up:
         #     PPPPeriph ... Failed to receive text: ppp[0]: started
-        # with the plane having booted cleanly right up to "ArduPilot
+        # with the plane having booted cleanly right up to "Abyssal
         # Ready" in the meantime.
         self.wait_statustext("PPP[0]: started", check_context=True, timeout=30,
                              wallclock_timeout=True)
@@ -17032,7 +17033,7 @@ return update, 200
     def testsLastLetter(self):
         '''tests flown against the last_letter external simulator
 
-        Deliberately not part of tests(): these need last_letter_ardupilot
+        Deliberately not part of tests(): these need last_letter_abyssal
         installed, which only .github/workflows/test_sitl_last_letter.yml does,
         so they are reached through AutoTestLastLetterPlane below and run as
         test.LastLetterPlane rather than as part of test.Plane.
@@ -17045,16 +17046,16 @@ return update, 200
 
     def disabled_tests(self):
         ret = {
-            "LandingDrift": "Flapping test. See https://github.com/ArduPilot/ardupilot/issues/20054",
+            "LandingDrift": "Flapping test. See https://github.com/Abyssal/abyssal/issues/20054",
             "InteractTest": "requires user interaction",
-            "ClimbThrottleSaturation": "requires https://github.com/ArduPilot/ardupilot/pull/27106 to pass",
+            "ClimbThrottleSaturation": "requires https://github.com/Abyssal/abyssal/pull/27106 to pass",
             "SoaringClimbRate": "very bad sink rate",
         }
         if not self.mavproxy_ftp_module_has_command("crccmp"):
             # added to MAVProxy in 328d7de20 (2026-07-27) and not in any
             # release up to v1.8.74; skipped only where it is missing, so
             # CI - which installs MAVProxy from git master - still runs it
-            ret["MAVFTPCrcCompareMAVProxy"] = "needs a MAVProxy which has the ftp crclocal and crccmp commands; see https://github.com/ArduPilot/MAVProxy"  # noqa:E501
+            ret["MAVFTPCrcCompareMAVProxy"] = "needs a MAVProxy which has the ftp crclocal and crccmp commands; see https://github.com/Abyssal/MAVProxy"  # noqa:E501
         return ret
 
 

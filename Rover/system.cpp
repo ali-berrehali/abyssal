@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Rover.h"
 
 static void failsafe_check_static()
@@ -5,7 +6,7 @@ static void failsafe_check_static()
     rover.failsafe_check();
 }
 
-void Rover::init_ardupilot()
+void Rover::init_abyssal()
 {
     // initialise notify system
     notify.init();

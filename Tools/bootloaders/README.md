@@ -1,9 +1,10 @@
-# ArduPilot Bootloader
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# Abyssal Bootloader
 
-The main ArduPilot for STM32 boards is based on ChibiOS, and the
+The main Abyssal for STM32 boards is based on ChibiOS, and the
 source code is in Tools/AP_Bootloader
 
-The [old bootloader](https://github.com/ArduPilot/Bootloader) (now unused) was based on libopencm3.
+The [old bootloader](https://github.com/Abyssal/Bootloader) (now unused) was based on libopencm3.
 
 ## Bootloader images
 
@@ -28,7 +29,7 @@ iomcu_bl.bin:
 
 skyviper_v2450_bl.bin:
    for F427 based skyviper-v2450 boards (based on fmuv3)
-   reserves sectors 22 and 23 for ArduPilot storage
+   reserves sectors 22 and 23 for Abyssal storage
    board ID 9
 
 skyviperf412_bl.bin:
@@ -41,5 +42,5 @@ skyviperf412_bl.bin:
 When building a ChibiOS based build, if there is a corresponding
 bootloader in Tools/bootloaders for the board then that bootloader
 will be included as a compressed file in ROMFS. You can then ask
-ArduPilot to update the bootloader using the MAVLink command
+Abyssal to update the bootloader using the MAVLink command
 MAV_CMD_FLASH_BOOTLOADER command using a param5 magic value of 290876

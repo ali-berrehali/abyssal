@@ -1,6 +1,7 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   structures for telemetry packets
-  This header is common to ArduPilot AP_Radio and STM8 TX code
+  This header is common to Abyssal AP_Radio and STM8 TX code
  */
 
 #pragma once

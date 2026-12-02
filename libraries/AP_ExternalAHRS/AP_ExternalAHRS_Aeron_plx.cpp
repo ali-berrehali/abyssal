@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -417,7 +418,7 @@ void AP_ExternalAHRS_Aeron_plx::publish_sens_para(const SensParaPayload &data)
 
     // A sensor the PLX has declared non-functional (manual 7.1.2.9 Table 15:
     // "non-functional" or "communication failure") must not have its samples
-    // republished into ArduPilot's own INS, baro or compass, where they would
+    // republished into Abyssal's own INS, baro or compass, where they would
     // reach EKF3 with no health signal attached. BARO and COMPASS are
     // advertised by default, so this is the default path rather than an
     // EAHRS_SENSORS opt-in. Dropping the call lets the consuming library time
@@ -539,7 +540,7 @@ void AP_ExternalAHRS_Aeron_plx::publish_gps_para(const GpsParaPayload &data, Aer
         shared.gps_height_ellip_m   = data.gps_height_abv_ellip;
     }
 
-    // Push the gps data in ardupilot gps backend.
+    // Push the gps data in abyssal gps backend.
     format_and_push_gps(msgs);
 }
 
@@ -567,7 +568,7 @@ bool AP_ExternalAHRS_Aeron_plx::extd_fresh_locked() const
 }
 
 /*
-  Decode the PLX GPS status word into an ArduPilot fix type.
+  Decode the PLX GPS status word into an Abyssal fix type.
 
   Bit 10 is the PLX's authoritative "GNSS fix present" flag (manual
   7.1.2.10, Table 16); bits 0-9 are *visible* satellites, which is not by
@@ -599,7 +600,7 @@ AP_GPS_FixType AP_ExternalAHRS_Aeron_plx::fix_type_from_status(uint32_t status)
 }
 
 /*
-  Build the ArduPilot GPS message from GPS_PARA + EXTD_GNSS fields.
+  Build the Abyssal GPS message from GPS_PARA + EXTD_GNSS fields.
  */
 void AP_ExternalAHRS_Aeron_plx::format_and_push_gps(AeronDeferredMsgs &msgs)
 {
@@ -691,7 +692,7 @@ void AP_ExternalAHRS_Aeron_plx::format_and_push_gps(AeronDeferredMsgs &msgs)
     // and zeroed velocity - which raw-data consumers (DCM, vehicle code)
     // would read as real - we skip publication entirely and let AP_GPS
     // time out naturally, which every consumer handles. The
-    // fused INS solution still reaches ArduPilot via state.* (NAV_PARA1).
+    // fused INS solution still reaches Abyssal via state.* (NAV_PARA1).
     // This will happen in very rare conditions, where device itself is compromised,
     // as it's hard configured to send these data.
     if (extd_stale) {
@@ -952,7 +953,7 @@ AP_ExternalAHRS_Aeron_plx::hw_status_table[] = {
   informational/warning GCS messages for them. There are two exceptions:
   the flags in HW_STATUS_FATAL_MASK (RAM, firmware, config memory, accel,
   gyro), which healthy() rejects outright, and MAG/BARO, which do not fail
-  health but do stop their raw samples being forwarded to ArduPilot's own
+  health but do stop their raw samples being forwarded to Abyssal's own
   estimators (see publish_sens_para).
  */
 void AP_ExternalAHRS_Aeron_plx::report_hw_status()
@@ -1125,7 +1126,7 @@ void AP_ExternalAHRS_Aeron_plx::get_filter_status(nav_filter_status &status) con
     {
         WITH_SEMAPHORE(arn_sem);
         // EXTD_GNSS gone stale means format_and_push_gps() publishes nothing,
-        // so ArduPilot is not receiving GPS regardless of what the PLX's own
+        // so Abyssal is not receiving GPS regardless of what the PLX's own
         // status word says. The status word itself is decoded by the same
         // helper the AP_GPS path uses, so the two cannot disagree.
         fix = extd_fresh_locked() &&
@@ -1149,7 +1150,7 @@ void AP_ExternalAHRS_Aeron_plx::get_filter_status(nav_filter_status &status) con
 
 /*
   Variance estimates from EXTD_GNSS accuracy metrics. Returns false
-  until the first EXTD_GNSS packet arrives so ArduPilot does not
+  until the first EXTD_GNSS packet arrives so Abyssal does not
   over-trust the solution during initialisation when accuracy fields
   are still zero.
 

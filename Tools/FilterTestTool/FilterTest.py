@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
-""" ArduPilot IMU Filter Test Class
+""" Abyssal IMU Filter Test Class
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
@@ -361,7 +362,7 @@ class FilterTest:
     def init_plot(self, log_name):
 
         self.fig = plt.figure(figsize=(14, 9))
-        self.fig.canvas.set_window_title("ArduPilot Filter Test Tool - {}".format(log_name))
+        self.fig.canvas.set_window_title("Abyssal Filter Test Tool - {}".format(log_name))
         self.fig.canvas.draw()
 
         rows = 2

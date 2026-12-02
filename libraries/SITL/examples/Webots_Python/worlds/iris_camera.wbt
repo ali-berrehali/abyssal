@@ -16,7 +16,7 @@ EXTERNPROTO "../protos/Iris.proto"
 EXTERNPROTO "../protos/ArucoMarker.proto"
 
 WorldInfo {
-  title "Iris Ardupilot"
+  title "Iris Abyssal"
   basicTimeStep 2
   FPS 20
 }
@@ -85,7 +85,7 @@ Table {
 }
 Iris {
   translation 0.0702495 1.45039 0.8
-  controller "ardupilot_vehicle_controller"
+  controller "abyssal_vehicle_controller"
   controllerArgs [
     "--motors"
     "m1_motor, m2_motor, m3_motor, m4_motor"

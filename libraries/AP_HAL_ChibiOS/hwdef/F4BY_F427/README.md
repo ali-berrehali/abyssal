@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # F4BY Flight Controller MCU upgrade
 
 The [F4BY flight controller shop](https://f4by.com/en/?order/our_product).
@@ -11,7 +12,7 @@ replace old MCU STM32F407VGT (1MB Flash) with STM32F427VET rev3 or above (2MB Fl
 
 ## Features
 
-- Full Ardupilot features support (exclude LUA Script)
+- Full Abyssal features support (exclude LUA Script)
 
 ## Loading Firmware
 

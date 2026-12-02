@@ -1,11 +1,12 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- Inspect parameter sets received via MAVLink, determine action based
 -- on whitelist.
 
--- When this script runs and ENABLE is true ArduPilot will stop
+-- When this script runs and ENABLE is true Abyssal will stop
 --   processing parameter-sets via the GCS library.  Instead, this
 --   script becomes responsible for setting parameters, and it will
 --   only set parameters which are whitelisted.  Setting ENABLE to
---   false will allow ArduPilot to set parameters normally.
+--   false will allow Abyssal to set parameters normally.
 
 -- Setting SCR_ENABLE to false while this script is running in the
 --   ENABLE state is... not advised.
@@ -157,7 +158,7 @@ end
 -- from the MAV_ERROR enumeration, 0 on no error:
 local function handle_param_set(name, value)
     -- we will not receive packets in here for the wrong system ID /
-    --   component ID; this is handled by ArduPilot's MAVLink routing
+    --   component ID; this is handled by Abyssal's MAVLink routing
     --   code
 
     -- check for this specific ID:

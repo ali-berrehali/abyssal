@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Pixhawk4 Flight Controller
 
 The Pixhawk4 flight controller is sold by [Holybro](http://www.holybro.com/product/pixhawk-4)
@@ -35,7 +36,7 @@ The Telem1 and Telem2 ports have RTS/CTS pins, the other UARTs do not
 have RTS/CTS.
 
 The UART7 connector is labelled debug, but is available as a general
-purpose UART with ArduPilot.
+purpose UART with Abyssal.
 
 ### TELEM1, TELEM2 ports
 
@@ -75,7 +76,7 @@ the Spektrum satellite cable.
 The Pixhawk4 supports up to 16 PWM outputs. First first 8 outputs (labelled
 "MAIN") are controlled by a dedicated STM32F100 IO controller. These 8
 outputs support all PWM output formats. DShot can be enabled on them by
-setting [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to 1
+setting [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to 1
 and rebooting, which loads the DShot firmware onto the IO controller.
 Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
 
@@ -119,7 +120,7 @@ PWM by setting the BRD_PWM_COUNT to a number less than 6. For example
 if you set BRD_PWM_COUNT to 4 then PWM5 and PWM6 will be available for
 use as GPIOs.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - AUX1 50
 - AUX2 51
@@ -144,10 +145,10 @@ The Pixhawk4 has 7 analog inputs
 
 ## I2C Buses
 
-- the internal I2C port is bus 0 in ArduPilot (I2C3 in hardware)
-- the port labelled I2CA is bus 3 in ArduPilot (I2C4 in hardware)
-- the port labelled I2CB is bus 2 in ArduPilot (I2c2 in hardware)
-- the port labelled GPS is bus 1 in ArduPilot (I2c1 in hardware)
+- the internal I2C port is bus 0 in Abyssal (I2C3 in hardware)
+- the port labelled I2CA is bus 3 in Abyssal (I2C4 in hardware)
+- the port labelled I2CB is bus 2 in Abyssal (I2c2 in hardware)
+- the port labelled GPS is bus 1 in Abyssal (I2c1 in hardware)
 
 ### Pinout for I2CA
 
@@ -197,8 +198,8 @@ The Pixhawk4 supports SWD debugging on the debug port
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.
 
 ## Acknowledgements

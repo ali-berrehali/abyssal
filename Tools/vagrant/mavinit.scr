@@ -175,8 +175,8 @@ set moddebug 3
 #module load example
 module load msg
 
-alias add fence-dalby fence load /home/pbarker/rc/ardupilot/Tools/autotest/ArduPlane-Missions/Dalby-OBC2016-fence.txt
-# alias add wp-dalby wp load /home/pbarker/rc/ardupilot/Tools/autotest/ArduPlane-Missions/Dalby-OBC2016.txt
+alias add fence-dalby fence load /home/pbarker/rc/abyssal/Tools/autotest/ArduPlane-Missions/Dalby-OBC2016-fence.txt
+# alias add wp-dalby wp load /home/pbarker/rc/abyssal/Tools/autotest/ArduPlane-Missions/Dalby-OBC2016.txt
 alias add wp-dalby wp load /home/pbarker/rc/cuav/script/OBC2016/mission-plane.txt
 
 alias add wp-dalby-heli wp load /home/pbarker/rc/cuav/script/OBC2016/mission-heli.txt

@@ -3,7 +3,7 @@
 // guest watchpoint comparators when the CPU supports them. Renode leaves the DWT block
 // unimplemented, so CYCCNT reads 0 forever and every ChibiOS
 // chSysPolledDelayX() - the OTG PHY delays in usb_lld_start are the
-// first in the ArduPilot boot - spins for good. Granularity is the
+// first in the Abyssal boot - spins for good. Granularity is the
 // virtual-time resolution at the point of read, which is enough for
 // the wait-at-least semantics polled delays want.
 //

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 """
-ArduPilot automatic test suite.
+Abyssal automatic test suite.
 
 Andrew Tridgell, October 2011
 
@@ -1054,7 +1055,7 @@ if __name__ == "__main__":
     group_sim.add_option("--valgrind",
                          default=False,
                          action='store_true',
-                         help='run ArduPilot binaries under valgrind')
+                         help='run Abyssal binaries under valgrind')
     group_sim.add_option("--asan",
                          default=False,
                          action='store_true',
@@ -1066,7 +1067,7 @@ if __name__ == "__main__":
     group_sim.add_option("--gdb",
                          default=False,
                          action='store_true',
-                         help='run ArduPilot binaries under gdb')
+                         help='run Abyssal binaries under gdb')
     group_sim.add_option("--gdb-no-tui",
                          default=False,
                          action='store_true',
@@ -1074,15 +1075,15 @@ if __name__ == "__main__":
     group_sim.add_option("--gdbserver",
                          default=False,
                          action='store_true',
-                         help='run ArduPilot binaries under gdbserver')
+                         help='run Abyssal binaries under gdbserver')
     group_sim.add_option("--lldb",
                          default=False,
                          action='store_true',
-                         help='run ArduPilot binaries under lldb')
+                         help='run Abyssal binaries under lldb')
     group_sim.add_option("", "--strace",
                          action='store_true',
                          default=False,
-                         help="strace the ArduPilot binary")
+                         help="strace the Abyssal binary")
     group_sim.add_option("-B", "--breakpoint",
                          type='string',
                          action="append",

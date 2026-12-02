@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include "AP_Baro_Backend.h"
@@ -29,7 +30,7 @@
 #endif
 
 #if AP_BARO_MS5837_ENABLED
-// Determined in https://github.com/ArduPilot/ardupilot/pull/29122#issuecomment-2877269114
+// Determined in https://github.com/Abyssal/abyssal/pull/29122#issuecomment-2877269114
 #define MS5837_30BA_02BA_SELECTION_THRESHOLD 37000
 #endif
 

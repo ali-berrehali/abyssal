@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
-The definitive list of subsystem prefixes allowed in ArduPilot commit
+The definitive list of subsystem prefixes allowed in Abyssal commit
 messages, and the mapping from changed file paths to the subsystem(s) they
 may belong to.
 
@@ -91,7 +92,7 @@ class AllowedSubsystems(object):
     # under a different (or additional) subsystem name.
     SPECIAL_DIR_RULES = [
         ('Tools/autotest/', ['autotest', 'Tools']),
-        ('Tools/ardupilotwaf/', ['waf']),
+        ('Tools/abyssalwaf/', ['waf']),
         ('Tools/AP_Periph/', ['AP_Periph', 'Periph']),
         ('Tools/AP_Bootloader/', ['AP_Bootloader']),
         ('Tools/bootloaders/', ['bootloaders']),
@@ -151,7 +152,7 @@ class AllowedSubsystems(object):
     }
 
     def __init__(self, repo_root=None):
-        '''repo_root is the ardupilot checkout root; when omitted it is
+        '''repo_root is the abyssal checkout root; when omitted it is
         derived from this file's location (Tools/scripts/allowed_subsystems.py).
         '''
         if repo_root is None:

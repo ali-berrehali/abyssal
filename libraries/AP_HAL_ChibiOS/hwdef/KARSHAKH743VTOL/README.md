@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # KARSHAKH743VTOL Flight Controller
 
 The KARSHAKH743VTOL is a hardware product produced by [Karshak](https://www.karshakdrones.com/).
@@ -46,11 +47,11 @@ The KARSHAKH743VTOL is a hardware product produced by [Karshak](https://www.kars
 
 ## RC Input
 
-RC input is configured via the USART5 RX(Rx5 is hardware inverted) input by default, located at one end of the servo rail pin header named `RCIn`. All ArduPilot-supported serial RC protocols can be connected directly to this pin, excluding PPM.
+RC input is configured via the USART5 RX(Rx5 is hardware inverted) input by default, located at one end of the servo rail pin header named `RCIn`. All Abyssal-supported serial RC protocols can be connected directly to this pin, excluding PPM.
 SBUS in `DJI` named VTX-HD pin header is hardware inverted Rx5, so avoid using any signal on UART5 under normal RCIN operation.
 
-- For FPort the receiver must be tied to the USART5 TX5 pin , [RSSI_TYPE](https://ardupilot.org/copter/docs/parameters.html#rssi-type-rssi-type) set to 3, [SERIAL5_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial5-options-serial5-options) = "7" (invert TX/RX, half duplex).
-- For full duplex CRSF/ELRS use both TX5 and RX5, and [RSSI_TYPE](https://ardupilot.org/copter/docs/parameters.html#rssi-type-rssi-type) set to 3 and provides telemetry.
+- For FPort the receiver must be tied to the USART5 TX5 pin , [RSSI_TYPE](https://abyssal.org/copter/docs/parameters.html#rssi-type-rssi-type) set to 3, [SERIAL5_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial5-options-serial5-options) = "7" (invert TX/RX, half duplex).
+- For full duplex CRSF/ELRS use both TX5 and RX5, and [RSSI_TYPE](https://abyssal.org/copter/docs/parameters.html#rssi-type-rssi-type) set to 3 and provides telemetry.
 
 If the PPM protocol needs to be used, then contact [Karshak](https://www.karshakdrones.com/) with contact message as `Need Help with PPM`.
 
@@ -95,7 +96,7 @@ Analog RSSI can be input on the RSSI pin. Set `RSSI_TYPE = 1`, `RSSI_ANA_PIN = 1
 
 The 2 pins labelled AX1 and AX3 are GPIO outputs.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - `AX1 - 81`
 - `AX3 - 83`
@@ -121,6 +122,6 @@ The KARSHAKH743VTOL has ONE independent CAN bus, with the following pinouts.
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labelled `"KARSHAKH743VTOL"`.
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labelled `"KARSHAKH743VTOL"`.
 
-The board comes pre-installed with an ArduPilot-compatible bootloader, enabling the loading of `*.apj` firmware files through any ArduPilot-compatible ground station.
+The board comes pre-installed with an Abyssal-compatible bootloader, enabling the loading of `*.apj` firmware files through any Abyssal-compatible ground station.

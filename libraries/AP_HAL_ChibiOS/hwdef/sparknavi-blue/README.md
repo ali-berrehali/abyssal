@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SparkNavi Blue
 
 The SparkNavi Blue autopilot is manufactured by [SparkNavi](https://www.sparknavi.com)
@@ -70,12 +71,12 @@ RC input is configured on the RC IN/SBUS IN pin on the MAIN OUT connector. This 
 
 For CRSF/ELRS, SRXL2, and bidirectional FPort with telemetry, a full UART such as SERIAL2 (USART3/TELEM2) must be used. Below are setups using SERIAL2.
 
-- [SERIAL2_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial2-protocol-telemetry-2-protocol-selection) should be set to "23".
-- FPort would require [SERIAL2_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial2-options-telem2-options) be set to "15".
-- CRSF/ELRS would require [SERIAL2_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial2-options-telem2-options) be set to "0".
-- SRXL2 would require [SERIAL2_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial2-options-telem2-options) be set to "4" and connects only the TX pin.
+- [SERIAL2_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial2-protocol-telemetry-2-protocol-selection) should be set to "23".
+- FPort would require [SERIAL2_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial2-options-telem2-options) be set to "15".
+- CRSF/ELRS would require [SERIAL2_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial2-options-telem2-options) be set to "0".
+- SRXL2 would require [SERIAL2_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial2-options-telem2-options) be set to "4" and connects only the TX pin.
 
-Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM. See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details.
+Any UART can be used for RC system connections in Abyssal also, and is compatible with all protocols except PPM. See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details.
 
 ## PWM Output
 
@@ -83,7 +84,7 @@ The SparkNavi Blue supports up to 14 PWM outputs.
 
 PWM1 to PWM8 outputs (labelled MAIN OUT are controlled by a dedicated STM32F103 IO controller. The remaining 6 outputs (labelled AUX OUT 1 to AUX OUT 6) are the "auxiliary" outputs. These are directly attached to the STM32H743 FMU controller.
 
-All 14 outputs support normal PWM and DShot output formats. DShot on the MAIN OUT outputs (IO controller) requires [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work. PWM Outputs AUX 1 to AUX 6 support Bi-Directional DShot.
+All 14 outputs support normal PWM and DShot output formats. DShot on the MAIN OUT outputs (IO controller) requires [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work. PWM Outputs AUX 1 to AUX 6 support Bi-Directional DShot.
 
 The 8 MAIN OUT outputs are in 3 groups:
 
@@ -105,11 +106,11 @@ An on-board HMC5883L compass is provided. However, users often will disable this
 
 ## RSSI
 
-If the RSSI pin is used for analog RSSI input. Set [RSSI_ANA_PIN](https://ardupilot.org/copter/docs/parameters.html#rssi-ana-pin-receiver-rssi-sensing-pin) to 103. Set [RSSI_TYPE](https://ardupilot.org/copter/docs/parameters.html#rssi-type-rssi-type) to "1" if the RC protocol provides rssi data.
+If the RSSI pin is used for analog RSSI input. Set [RSSI_ANA_PIN](https://abyssal.org/copter/docs/parameters.html#rssi-ana-pin-receiver-rssi-sensing-pin) to 103. Set [RSSI_TYPE](https://abyssal.org/copter/docs/parameters.html#rssi-type-rssi-type) to "1" if the RC protocol provides rssi data.
 
 ## Analog Airspeed
 
-If the ARSPD pin is used for analog airspeed  input. Set [ARSPD_PIN](https://ardupilot.org/copter/docs/parameters.html#arspd-pin-airspeed-pin) to 18. Set [ARSPD_TYPE](https://ardupilot.org/copter/docs/parameters.html#arspd-type-airspeed-type) to "2".
+If the ARSPD pin is used for analog airspeed  input. Set [ARSPD_PIN](https://abyssal.org/copter/docs/parameters.html#arspd-pin-airspeed-pin) to 18. Set [ARSPD_TYPE](https://abyssal.org/copter/docs/parameters.html#arspd-type-airspeed-type) to "2".
 
 ## GPIOs
 
@@ -157,8 +158,8 @@ These scale values are calibrated for the SparkNavi Blue power module and may ne
 
 ## Firmware
 
-Firmware for the SparkNavi Blue is available from [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the `sparknavi-blue` target.
+Firmware for the SparkNavi Blue is available from [Abyssal Firmware Server](https://firmware.abyssal.org) under the `sparknavi-blue` target.
 
 ## Loading Firmware
 
-The SparkNavi Blue has a preloaded ArduPilot bootloader, which allows the user to use a compatible ground station software to upload the `.apj` file.
+The SparkNavi Blue has a preloaded Abyssal bootloader, which allows the user to use a compatible ground station software to upload the `.apj` file.

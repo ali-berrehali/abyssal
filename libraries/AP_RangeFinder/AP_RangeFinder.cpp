@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -196,7 +197,7 @@ RangeFinder::RangeFinder()
 
 void RangeFinder::convert_params(void)
 {
-    // PARAMETER_CONVERSION - Added: Dec-2024 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Dec-2024 for Abyssal-4.7
     for (auto &p : params) {
         p.convert_min_max_params();
     }

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -117,7 +118,7 @@ public:
     // AP_HAL_MAIN_CALLBACKS pragma creates a main(...) function
     // referencing an object containing setup() and loop() functions.
     // A vehicle is not expected to override setup(), but
-    // subclass-specific initialisation can be done in init_ardupilot
+    // subclass-specific initialisation can be done in init_abyssal
     // which is called from setup().
     void setup(void) override final;
 
@@ -345,7 +346,7 @@ public:
 
 protected:
 
-    virtual void init_ardupilot() = 0;
+    virtual void init_abyssal() = 0;
     virtual void load_parameters() = 0;
     void load_parameters(AP_Int16 &format_version, const uint16_t expected_format_version);
 

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include <AP_HAL/AP_HAL_Boards.h>
@@ -25,9 +26,9 @@
 
 // MAV_CMD_GET_HOME_POSITION is redundant with
 // MAV_CMD_REQUEST_MESSAGE, it is slated for removal:
-// ArduPilot 4.8 allows it to be compiled out
-// ArduPilot 4.9 stops compiling in by default
-// ArduPilot 4.10 removes the code entirely
+// Abyssal 4.8 allows it to be compiled out
+// Abyssal 4.9 stops compiling in by default
+// Abyssal 4.10 removes the code entirely
 #ifndef AP_MAVLINK_MAV_CMD_GET_HOME_POSITION_ENABLED
 #define AP_MAVLINK_MAV_CMD_GET_HOME_POSITION_ENABLED AP_AHRS_ENABLED
 #endif
@@ -35,7 +36,7 @@
 // handling of MISSION_SET_CURRENT (the message) is slated to be
 // removed.  It has signficant deficiencies vs MAV_CMD_DO_SET_CURRENT.
 // The command was added to the spec in January 2019 and to MAVLink in
-// ArduPilot in 4.1.x
+// Abyssal in 4.1.x
 #ifndef AP_MAVLINK_MISSION_SET_CURRENT_ENABLED
 #define AP_MAVLINK_MISSION_SET_CURRENT_ENABLED AP_MISSION_ENABLED
 #endif
@@ -43,9 +44,9 @@
 // AUTOPILOT_VERSION_REQUEST is slated to be removed; an instance of
 // AUTOPILOT_VERSION can be requested with MAV_CMD_REQUEST_MESSAGE,
 // which gets you an ACK/NACK
-// ArduPilot 4.5 allows to be compiled out
-// ArduPilot 4.8 stops compiling in by default
-// ArduPilot 4.9 removes the code entirely
+// Abyssal 4.5 allows to be compiled out
+// Abyssal 4.8 stops compiling in by default
+// Abyssal 4.9 removes the code entirely
 #ifndef AP_MAVLINK_AUTOPILOT_VERSION_REQUEST_ENABLED
 #define AP_MAVLINK_AUTOPILOT_VERSION_REQUEST_ENABLED (CONFIG_HAL_BOARD == HAL_BOARD_SITL)
 #endif
@@ -56,9 +57,9 @@
 
 // handling of MAV_CMD_REQUEST_AUTOPILOT_CAPABILITIES is slated to be
 // removed; the message can be requested with MAV_CMD_REQUEST_MESSAGE
-// ArduPilot 4.5 allows to be compiled out
-// ArduPilot 4.8 stops compiling in by default
-// ArduPilot 4.9 removes the code entirely
+// Abyssal 4.5 allows to be compiled out
+// Abyssal 4.8 stops compiling in by default
+// Abyssal 4.9 removes the code entirely
 #ifndef AP_MAVLINK_MAV_CMD_REQUEST_AUTOPILOT_CAPABILITIES_ENABLED
 #define AP_MAVLINK_MAV_CMD_REQUEST_AUTOPILOT_CAPABILITIES_ENABLED (CONFIG_HAL_BOARD == HAL_BOARD_SITL)
 #endif
@@ -73,10 +74,10 @@
 
 // handling of MAV_CMD_GET_MESSAGE_INTERVAL is slated to be removed; it
 // was deprecated in April 2022, and MESSAGE_INTERVAL can be requested
-// with MAV_CMD_REQUEST_MESSAGE (handled since ArduPilot 4.7).  SITL keeps
+// with MAV_CMD_REQUEST_MESSAGE (handled since Abyssal 4.7).  SITL keeps
 // it so the autotests check it still works until it is removed.
-// ArduPilot 4.8 stops compiling in by default
-// ArduPilot 4.9 removes the code entirely
+// Abyssal 4.8 stops compiling in by default
+// Abyssal 4.9 removes the code entirely
 #ifndef AP_MAVLINK_MAV_CMD_GET_MESSAGE_INTERVAL_ENABLED
 #define AP_MAVLINK_MAV_CMD_GET_MESSAGE_INTERVAL_ENABLED (CONFIG_HAL_BOARD == HAL_BOARD_SITL)
 #endif  // AP_MAVLINK_MAV_CMD_GET_MESSAGE_INTERVAL_ENABLED
@@ -124,10 +125,10 @@
 // sending warnings to the GCS in Sep 2022 if MISSION_REQUEST was used.
 // Copter 4.4.0 sends this warning.
 // CODE_REMOVAL
-// ArduPilot 4.4 sends warnings if MISSION_REQUEST used
-// ArduPilot 4.8 stops compiling in MISSION_REQUEST but still sends warnings
-// ArduPilot 4.9 removes the code but sends message about MISSION_REQUEST not supported
-// ArduPilot 4.10 stops sending the warning
+// Abyssal 4.4 sends warnings if MISSION_REQUEST used
+// Abyssal 4.8 stops compiling in MISSION_REQUEST but still sends warnings
+// Abyssal 4.9 removes the code but sends message about MISSION_REQUEST not supported
+// Abyssal 4.10 stops sending the warning
 #ifndef AP_MAVLINK_MSG_MISSION_REQUEST_ENABLED
 #define AP_MAVLINK_MSG_MISSION_REQUEST_ENABLED 0
 #endif
@@ -145,9 +146,9 @@
 // RANGEFINDER is a subset of the DISTANCE_SENSOR message which we
 // also send.  Rover's send-minimum can be done on the client-side.
 // CODE_REMOVAL
-// ArduPilot 4.7 stops sending the message by default
-// ArduPilot 4.8 compiles the code out by default
-// ArduPilot 4.9 removes the code entirely
+// Abyssal 4.7 stops sending the message by default
+// Abyssal 4.8 compiles the code out by default
+// Abyssal 4.9 removes the code entirely
 #ifndef AP_MAVLINK_MSG_RANGEFINDER_SENDING_ENABLED
 #define AP_MAVLINK_MSG_RANGEFINDER_SENDING_ENABLED AP_RANGEFINDER_ENABLED
 #endif
@@ -180,10 +181,10 @@
 #endif  // AP_MAVLINK_UTM_GLOBAL_POSITION_SENDING_ENABLED
 
 // deprecated 2025-02, replaced by MAV_CMD_DO_SET_GLOBAL_ORIGIN
-// ArduPilot 4.8 starts to warn if anyone uses this
-// ArduPilot 4.9 continues to warn if anyone uses this
-// ArduPilot 4.10 compiles support out
-// ArduPilot 4.11 removes the code
+// Abyssal 4.8 starts to warn if anyone uses this
+// Abyssal 4.9 continues to warn if anyone uses this
+// Abyssal 4.10 compiles support out
+// Abyssal 4.11 removes the code
 #ifndef AP_MAVLINK_SET_GPS_GLOBAL_ORIGIN_MESSAGE_ENABLED
 #define AP_MAVLINK_SET_GPS_GLOBAL_ORIGIN_MESSAGE_ENABLED (HAL_GCS_ENABLED && AP_AHRS_ENABLED)
 #endif  // AP_MAVLINK_SET_GPS_GLOBAL_ORIGIN_MESSAGE_ENABLED

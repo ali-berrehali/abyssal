@@ -24,7 +24,7 @@ define HAL_BARO_ALLOW_INIT_NO_BARO 1
 # but adc2 cant co-exist with wifi we choose to allow ADC on :
 # #define AP_HAL_ANALOGIN_ENABLED 0
 
-# the pin number, the gain/multiplier associated with it, the ardupilot name for the pin in parameter/s.
+# the pin number, the gain/multiplier associated with it, the abyssal name for the pin in parameter/s.
 #-----ADC-----
 #             PORT        RXPIN        TXPIN
 ESP32_ADC_PIN ADC1_GPIO35_CHANNEL 11   35
@@ -35,8 +35,8 @@ ESP32_ADC_PIN ADC1_GPIO36_CHANNEL 11   36
 # 2 use udp, 1 use tcp...  for udp,client needs to connect as UDP in missionplanner etc to 192.168.4.1 port 14550
 define HAL_ESP32_WIFI 1
 
-define WIFI_SSID "ardupilot123"
-define WIFI_PWD "ardupilot123"
+define WIFI_SSID "abyssal123"
+define WIFI_PWD "abyssal123"
 
 # RCOUT which pins are used?
 

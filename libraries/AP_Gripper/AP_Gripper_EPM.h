@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * AP_EPM.h
  *
@@ -5,7 +6,7 @@
  *      Author: Andreas Jochum
  *              Pavel Kirienko <pavel.kirienko@zubax.com> - UAVCAN support
  *
- *      Set-up Wiki: https://copter.ardupilot.org/wiki/common-electro-permanent-magnet-gripper/
+ *      Set-up Wiki: https://copter.abyssal.org/wiki/common-electro-permanent-magnet-gripper/
  *      EPM docs:    https://docs.zubax.com/opengrab_epm_v3
  */
 

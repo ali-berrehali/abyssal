@@ -1,9 +1,10 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <stdio.h>
 #include <sys/time.h>
 #include "sensors.h"
 
 /*
-https://discuss.ardupilot.org/t/copter-x-y-z-which-is-which/6823/2
+https://discuss.abyssal.org/t/copter-x-y-z-which-is-which/6823/2
 
 NED Coordinate System:
 

@@ -1,5 +1,5 @@
 // Register-driven STM32F1/F3 clock controller.  It covers the F103/F105 and
-// F303 layouts used by ArduPilot AP_Periph targets, including the F105 PLL2
+// F303 layouts used by Abyssal AP_Periph targets, including the F105 PLL2
 // predivider path and the F303 peripheral clock selections.
 using System;
 using System.Collections;

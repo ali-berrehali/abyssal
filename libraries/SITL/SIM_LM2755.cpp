@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "SIM_config.h"
 
 #if AP_SIM_LM2755_ENABLED
@@ -153,7 +154,7 @@ void LM2755::LEDChannel::update()
 {
     // calculate the brightness for this LED:
 
-    // this is an awful simulation, which assumes that ArduPilot only
+    // this is an awful simulation, which assumes that Abyssal only
     // step-changtes the input for this device.  AP could do better in
     // terms of passing through the "throbber" logic down to the
     // device itself - at which point a *lot* of these sanity checks

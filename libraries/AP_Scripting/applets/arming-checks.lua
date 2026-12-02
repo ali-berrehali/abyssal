@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- This script runs arming checks for validations that are important
 -- to some, but might need to behave differently depending on the vehicle or use case
 -- so we don't want to bake them into the firmware. 
@@ -80,7 +81,7 @@ setmetatable(Arming_Check, {
     __call = function(cls, firmware, index, func, param_name, text, severity, passed, changed) -- constructor
         local self      = setmetatable({}, cls)
         self.firmware   = firmware         -- which firmware type is this check for (0 for general/global)
-        self.index      = index            -- the index of the ardupilot parameter 
+        self.index      = index            -- the index of the abyssal parameter 
         self.func       = func             -- func() is called to validate arming
         self.param_name = param_name       -- the name of a ARM_ parameter overriding the severity
         self.text       = text             -- the message on failure

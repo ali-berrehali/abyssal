@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -59,7 +60,7 @@ public:
         CRSF_FRAMETYPE_COMMAND = 0x32,
         // Custom Telemetry Frames 0x7F,0x80
         CRSF_FRAMETYPE_AP_CUSTOM_TELEM_LEGACY = 0x7F,   // as suggested by Remo Masina for fw < 4.06
-        CRSF_FRAMETYPE_AP_CUSTOM_TELEM = 0x80,          // reserved for ArduPilot by TBS, requires fw >= 4.06
+        CRSF_FRAMETYPE_AP_CUSTOM_TELEM = 0x80,          // reserved for Abyssal by TBS, requires fw >= 4.06
     };
 
     // Command IDs for CRSF_FRAMETYPE_COMMAND

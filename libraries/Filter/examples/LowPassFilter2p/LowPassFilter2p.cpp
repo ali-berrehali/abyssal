@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  *       Example sketch to demonstrate use of LowPassFilter2p library.
  *       Code by Randy Mackay and Andrew Tridgell
@@ -18,7 +19,7 @@ static LowPassFilter2pFloat low_pass_filter(800, 30);
 static void setup()
 {
     // introduction
-    hal.console->printf("ArduPilot LowPassFilter2p test\n\n");
+    hal.console->printf("Abyssal LowPassFilter2p test\n\n");
 }
 
 void loop()

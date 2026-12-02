@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # F1 IOMCU bootloader
 
 This ChibiOS bootloader replaces the libopencm3 `px4io_bl` target for
@@ -60,7 +61,7 @@ tracked bootloader binaries unchanged.
 
 No change to `AP_IOMCU::upload_fw()` or `AP_IOMCU_CHIBIOS_BOOTLOADER` is
 needed. That latter flag selects the different handshake used by the
-normal ArduPilot bootloader on the H7 IOMCU.
+normal Abyssal bootloader on the H7 IOMCU.
 
 ## Safety button
 

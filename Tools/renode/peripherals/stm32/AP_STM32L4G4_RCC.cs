@@ -1,5 +1,5 @@
 // Register-driven STM32L4/G4 clock controller. It models the complete clock
-// tree used by ArduPilot AP_Periph targets and applies changing bus clocks to
+// tree used by Abyssal AP_Periph targets and applies changing bus clocks to
 // Renode peripherals whose timing depends on them.
 using System;
 using System.Collections;

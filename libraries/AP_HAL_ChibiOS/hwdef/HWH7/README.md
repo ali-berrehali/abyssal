@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # HWH7 Flight Controller (RTF-H7-FC-8S)
 
 The **HWH7** is a flight controller designed and produced by HW.
@@ -20,14 +21,14 @@ The **HWH7** is a flight controller designed and produced by HW.
 
 ## UART Mapping
 
-Serial ordering (ArduPilot): `SERIAL0..SERIAL8` = `OTG1, USART1, USART2, USART3, UART4, UART5, USART6, UART7, UART8`
+Serial ordering (Abyssal): `SERIAL0..SERIAL8` = `OTG1, USART1, USART2, USART3, UART4, UART5, USART6, UART7, UART8`
 
-| Typical Label | ArduPilot Port | HW Port | TX Pin | RX Pin | Default Use |
+| Typical Label | Abyssal Port | HW Port | TX Pin | RX Pin | Default Use |
 | --- | --- | --- | --- | --- | --- |
 | USB Type‑C | SERIAL0 | OTG1 | PA11(DM) | PA12(DP) | MAVLink over USB |
 | UART1 (TX1/RX1) | SERIAL1 | USART1 | PA9 | PA10 | RC Input (SBUS/DSM/CRSF via serial RCIN) |
 | UART2 (TX2/RX2) | SERIAL2 | USART2 | PA2 | PA3 | DisplayPort |
-| UART3 | SERIAL3 | USART3 | PD8 | PD9 |  (connected to internal BT module, not currently usable by ArduPilot) |
+| UART3 | SERIAL3 | USART3 | PD8 | PD9 |  (connected to internal BT module, not currently usable by Abyssal) |
 | UART4 (TX4/RX4) | SERIAL4 | UART4 | PD1 | PD0 | GPS |
 | UART5 | SERIAL5 | UART5 | PB6 | PB5 | User |
 | UART6 | SERIAL6 | USART6 | PC6 | PC7 | User |
@@ -78,7 +79,7 @@ The board has a built-in voltage sensor and external current sensor input.
 - GPIO 62 (PD10): Status LED.
 - GPIO 80 (PE2) controls the camera output to the connectors marked "CAM1" and "CAM2". Setting this GPIO high switches the video output from CAM1 to CAM2. By default, RELAY1 is configured to control this pin and sets the GPIO high (CAM1).
 - GPIO 81 (PE4): controls the VTX power output to the connectors marked "12V".Setting this GPIO low switches the video power off.By default, RELAY2 is configured to control this pin and sets the GPIO high (Power ON).
-- GPIO 82 (PD10): This pin is active-low. The Bluetooth function is disabled by default when the pin is low. This feature is currently not supported in ArduPilot.
+- GPIO 82 (PD10): This pin is active-low. The Bluetooth function is disabled by default when the pin is low. This feature is currently not supported in Abyssal.
 
 ## Compass
 
@@ -116,10 +117,10 @@ The bootloader hwdef enables flashing firmware from microSD (`AP_BOOTLOADER_FLAS
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed.
 
-Firmware can be found on the [firmware server](https://firmware.ardupilot.org) in folders marked "HWH7"
+Firmware can be found on the [firmware server](https://firmware.abyssal.org) in folders marked "HWH7"
 
 Then load the `*_with_bl.hex` firmware using a DFU tool.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software.
 
 Updates should be done with the `*.apj` firmware files.

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 base class for hwdef processing
 
@@ -333,7 +334,7 @@ class HWDef:
 
     def romfs_wildcard(self, pattern):
         '''add a set of files to ROMFS matching pattern (e.g. "models/*.parm");
-        the path is taken relative to the ardupilot repo root.'''
+        the path is taken relative to the abyssal repo root.'''
         base_path = os.path.join(os.path.dirname(__file__), '..', '..', '..', '..')
         (pattern_dir, pattern) = os.path.split(pattern)
         for f in os.listdir(os.path.join(base_path, pattern_dir)):
@@ -342,7 +343,7 @@ class HWDef:
 
     def romfs_add_dir(self, subdirs, relative_to_base=False):
         '''recursively add a directory tree to ROMFS. subdirs are taken
-        relative to the hwdef.dat by default, or to the ardupilot repo
+        relative to the hwdef.dat by default, or to the abyssal repo
         root when relative_to_base=True (the ROMFS_DIRECTORY hwdef
         keyword uses relative_to_base=True).'''
         for dirname in subdirs:
@@ -610,7 +611,7 @@ class HWDef:
                 expected_device_count = 0
 
             # this maps from a driver name in the hwdef to an
-            # ArduPilot driver name.  This is useful if devices are
+            # Abyssal driver name.  This is useful if devices are
             # believed to be identical but we want to reserve the
             # option of differentiating later.  If you add something
             # here, consider adding something to build_options.py
@@ -618,7 +619,7 @@ class HWDef:
                 "LIS2MDL": "IIS2MDC",
             }
 
-            # apply mapping from hwdef driver to ArduPilot driver:
+            # apply mapping from hwdef driver to Abyssal driver:
             driver = device_type_to_driver_mapping.get(driver, driver)
 
             devlist = []

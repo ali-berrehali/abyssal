@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
    OSD scripting example
 
@@ -153,7 +154,7 @@ local function update()
     -- Clear the OSD
     osd:clear()
 
-    -- Display the standard ArduPilot OSD screen as base
+    -- Display the standard Abyssal OSD screen as base
     osd:draw_screen()
 
     -- Get current vehicle location and heading

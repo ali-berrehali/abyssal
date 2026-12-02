@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Atlas Control Flight Controller
 
 The Atlas Control flight controller
@@ -139,10 +140,10 @@ the servo rail.
 ## RC Input
 
 RC input is configured on the RCIN pin, at one end of the servo rail,
-marked RCIN in the above diagram. All ArduPilot supported unidirectional
+marked RCIN in the above diagram. All Abyssal supported unidirectional
 RC protocols can be input here including PPM. For bi-directional or half-duplex
 protocols, such as CRSF/ELRS a full UART will have to be used.
-See [ArduPilot RC documentation](https://ardupilot.org/plane/docs/common-rc-systems.html)
+See [Abyssal RC documentation](https://abyssal.org/plane/docs/common-rc-systems.html)
 
 ## PWM Output
 
@@ -173,8 +174,8 @@ The Atlas Control has an RM3100 builtin compass, and you can attach an external 
 
 ## GPIOs
 
-The 14 outputs can be used as GPIOs (relays, buttons, RPM etc). To use them you need to set the output’s `SERVOx_FUNCTION` to -1. See [GPIOs](https://ardupilot.org/copter/docs/common-gpios.html) page for more information.
-The numbering of the GPIOs for use in the PIN parameters in ArduPilot is:
+The 14 outputs can be used as GPIOs (relays, buttons, RPM etc). To use them you need to set the output’s `SERVOx_FUNCTION` to -1. See [GPIOs](https://abyssal.org/copter/docs/common-gpios.html) page for more information.
+The numbering of the GPIOs for use in the PIN parameters in Abyssal is:
 
 | Output | GPIO Number |
 | :--- | :--- |
@@ -201,7 +202,7 @@ BRD_HEAT_TARG parameter, which is in degrees C.
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled “Atlas-Control”.
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled “Atlas-Control”.
 
 Initial firmware load can be done with DFU by plugging in USB with the
 boot button pressed. Then you should load the "xxx_bl.hex"

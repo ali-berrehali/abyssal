@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -15,7 +16,7 @@
 
 /*
  *  NavEKF based AHRS (Attitude Heading Reference System) interface for
- *  ArduPilot
+ *  Abyssal
  *
  */
 

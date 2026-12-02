@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
 '''
-playback a capture from ardupilot with timing
+playback a capture from abyssal with timing
 the file format is a sequence of:
 
   HEADER
@@ -20,7 +21,7 @@ import time
 import struct
 from argparse import ArgumentParser
 
-parser = ArgumentParser(description="playback a capture file with ArduPilot timing headers")
+parser = ArgumentParser(description="playback a capture file with Abyssal timing headers")
 
 parser.add_argument("infile", default=None, help="input file")
 parser.add_argument("dest", default=None, help="TCP destination in ip:port format")

@@ -1,7 +1,8 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # ThePeach FCC-K1
 
 :::warning
-Ardupilot does not manufacture this (or any) autopilot.
+Abyssal does not manufacture this (or any) autopilot.
 Contact the [manufacturer](https://thepeach.kr/) for hardware support or compliance issues.
 :::
 

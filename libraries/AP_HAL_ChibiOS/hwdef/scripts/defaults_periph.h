@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // this file is inserted (by chibios_hwdef.py) into hwdef.h when
 // configuring for AP_Periph builds
 
@@ -384,7 +385,7 @@
 #endif
 
 /*
- * turning on of ArduPilot features based on which AP_Periph features
+ * turning on of Abyssal features based on which AP_Periph features
  * are enabled:
  */
 #define AP_BATTERY_ENABLED AP_PERIPH_BATTERY_ENABLED

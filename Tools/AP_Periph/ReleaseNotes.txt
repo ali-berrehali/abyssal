@@ -1,4 +1,4 @@
-ArduPilot AP_Periph Release Notes
+Abyssal AP_Periph Release Notes
 ------------------------------------------------------------------
 Release 4.7.3 14-November-2026 / 4.7.3-beta1 13-Oct-2026
 
@@ -238,7 +238,7 @@ Changes from 4.7.0-beta5
 - AP_Follow: bugfixes related to the motion of the target (@lthall, PR:33038)
 - AP_OpenDroneID: UAS ID available length is fixed (@cuav-chen2, PR:33224)
 - Filter: Harmonic notch logging fix to avoid over reading array (@peterbarker, PR:33232)
-- ardupilotwaf: gcc-14+ compiler warnings are suppressed (@yuri-rage, PR:33138)
+- abyssalwaf: gcc-14+ compiler warnings are suppressed (@yuri-rage, PR:33138)
 
 4) Plane specific changes
 
@@ -1219,7 +1219,7 @@ improvements:
 
  - support for BGR NCP5623 LEDs
 
- - switched to common CAN stack with main ArduPilot vehicle code
+ - switched to common CAN stack with main Abyssal vehicle code
 
  - added several new board types
 
@@ -1229,7 +1229,7 @@ Release 1.1.0 14th May 2020
 
 This is a major release with several significant bug fixes:
 
- - fixed initial GPS timestamp which could cause ArduPilot to get bad
+ - fixed initial GPS timestamp which could cause Abyssal to get bad
    time sync
 
  - fixed airspeed pressure wrap

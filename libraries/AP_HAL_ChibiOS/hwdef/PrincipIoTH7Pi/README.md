@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # PrincipIoT H7 Pi
 
 The PrincipIoT H7 Pi autopilot is manufactured by
@@ -79,18 +80,18 @@ UART7 is receive only.
 ## RC Input
 
 The PrincipIoT H7 Pi defaults SERIAL 6 as RC input. It can be used with any
-ArduPilot compatible serial protocol. It does not support PPM protocols.
+Abyssal compatible serial protocol. It does not support PPM protocols.
 SBUS/DSM would connect to UART8 RX input.
 
-- FPort would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "15"
+- FPort would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "15"
  and connect to the TX pin.
-- CRSF would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "0"
+- CRSF would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "0"
  and use both RX and TX pins.
-- SRXL2 would require [SERIAL6_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "4"
+- SRXL2 would require [SERIAL6_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial6-options-serial6-options) be set to "4"
  and connects only the TX pin.
 
-Any other UART can be used for RC system connections in ArduPilot also, see
-[RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details.
+Any other UART can be used for RC system connections in Abyssal also, see
+[RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details.
 
 ## PWM Output
 
@@ -167,16 +168,16 @@ The voltage sensor can handle up to 6S LiPo batteries.
 
 The default battery parameters are:
 
-- [BATT_MONITOR](https://ardupilot.org/copter/docs/parameters.html#batt-monitor-battery-monitoring) = 4
-- [BATT_VOLT_PIN](https://ardupilot.org/copter/docs/parameters.html#batt-volt-pin-ap-battmonitor-analog-battery-voltage-sensing-pin) = 10
-- [BATT_CURR_PIN](https://ardupilot.org/copter/docs/parameters.html#batt-curr-pin-ap-battmonitor-analog-battery-current-sensing-pin) = 11 (CURR pin)
-- [BATT_VOLT_MULT](https://ardupilot.org/copter/docs/parameters.html#batt-volt-mult-ap-battmonitor-analog-voltage-multiplier) = 11.0
-- [BATT_AMP_PERVLT](https://ardupilot.org/copter/docs/parameters.html#batt-amp-pervlt-ap-battmonitor-analog-amps-per-volt) = 40
+- [BATT_MONITOR](https://abyssal.org/copter/docs/parameters.html#batt-monitor-battery-monitoring) = 4
+- [BATT_VOLT_PIN](https://abyssal.org/copter/docs/parameters.html#batt-volt-pin-ap-battmonitor-analog-battery-voltage-sensing-pin) = 10
+- [BATT_CURR_PIN](https://abyssal.org/copter/docs/parameters.html#batt-curr-pin-ap-battmonitor-analog-battery-current-sensing-pin) = 11 (CURR pin)
+- [BATT_VOLT_MULT](https://abyssal.org/copter/docs/parameters.html#batt-volt-mult-ap-battmonitor-analog-voltage-multiplier) = 11.0
+- [BATT_AMP_PERVLT](https://abyssal.org/copter/docs/parameters.html#batt-amp-pervlt-ap-battmonitor-analog-amps-per-volt) = 40
 
 ## Firmware
 
 Firmware for the PrincipIoT H7 Pi is available from
-[ArduPilot Firmware Server](https://firmware.ardupilot.org) under
+[Abyssal Firmware Server](https://firmware.abyssal.org) under
 the `PrincipIoTH7Pi` target.
 
 ## Loading Firmware

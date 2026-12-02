@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -372,7 +373,7 @@ void AP_BLHeli::msp_process_command(void)
 
     case MSP_FC_VARIANT:
         debug("MSP_FC_VARIANT");
-        msp_send_reply(msp.cmdMSP, (const uint8_t *)ARDUPILOT_IDENTIFIER, FLIGHT_CONTROLLER_IDENTIFIER_LENGTH);
+        msp_send_reply(msp.cmdMSP, (const uint8_t *)ABYSSAL_IDENTIFIER, FLIGHT_CONTROLLER_IDENTIFIER_LENGTH);
         break;
 
     /*
@@ -388,7 +389,7 @@ void AP_BLHeli::msp_process_command(void)
     }
     case MSP_BOARD_INFO: {
         debug("MSP_BOARD_INFO");
-        // send a generic 'ArduPilot ChibiOS' board type
+        // send a generic 'Abyssal ChibiOS' board type
         uint8_t buf[7] = { 'A', 'R', 'C', 'H', 0, 0, 0 };
         msp_send_reply(msp.cmdMSP, buf, sizeof(buf));
         break;

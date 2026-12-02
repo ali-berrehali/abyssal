@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Local Renode patches
 
 `usbip-device-state.patch` supports firmware-driven USB disconnect/reconnect.
@@ -21,10 +22,10 @@ were developed against Infrastructure `add012af003a0f620d3da52828262676f374d121`
 and tlib `d50c868f33fb42954d85b8d06ce6f7d5bac23dd4`.
 
 ```sh
-patch -p1 < /path/to/ardupilot/Tools/renode/patches/usbip-device-state.patch
-patch -p1 < /path/to/ardupilot/Tools/renode/patches/usbip-unlink.patch
-patch -p1 < /path/to/ardupilot/Tools/renode/patches/cortex-m-debug-monitor.patch
-patch -p1 < /path/to/ardupilot/Tools/renode/patches/cortex-m-usb-debug-extensions.patch
+patch -p1 < /path/to/abyssal/Tools/renode/patches/usbip-device-state.patch
+patch -p1 < /path/to/abyssal/Tools/renode/patches/usbip-unlink.patch
+patch -p1 < /path/to/abyssal/Tools/renode/patches/cortex-m-debug-monitor.patch
+patch -p1 < /path/to/abyssal/Tools/renode/patches/cortex-m-usb-debug-extensions.patch
 ```
 
 Skip patches already applied by your Renode build setup. From the Renode root:
@@ -34,7 +35,7 @@ Skip patches already applied by your Renode build setup. From the Renode root:
 dotnet build Renode_NET.sln -c Release -p:NET=true --no-restore -m:1
 ```
 
-Run the CPU regression tests from the ArduPilot root:
+Run the CPU regression tests from the Abyssal root:
 
 ```sh
 python3 -m pytest -q Tools/renode/tests/test_usb_debug_cpu.py
@@ -57,7 +58,7 @@ Then launch a matching USB-debug-enabled firmware ELF:
 
 ```sh
 Tools/renode/run.py CubeOrangePlus --usb --elf /path/to/arduplane \
-    --exec 'include @/path/to/ardupilot/Tools/renode/peripherals/cpu/AP_CortexM_FPB.cs' \
+    --exec 'include @/path/to/abyssal/Tools/renode/peripherals/cpu/AP_CortexM_FPB.cs' \
     --exec 'machine LoadPlatformDescription @/path/to/fpb.repl'
 ```
 

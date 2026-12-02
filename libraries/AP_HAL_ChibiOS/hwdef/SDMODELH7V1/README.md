@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SDMODEL SDH7 V1
 
 ![SDH7V1](SDH7V1_top.png)
@@ -121,7 +122,7 @@ RC input is configured on the R6 (UART6_RX) pin. It supports all RC protocols ex
 - CRSF also requires a T6 connection, in addition to R6, and automatically provides telemetry. Set SERIAL6_OPTIONS to "0".
 - SRXL2 requires a connection to T6 and automatically provides telemetry. Set SERIAL6_OPTIONS to "4".
 
-Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM. See Radio Control Systems for details.
+Any UART can be used for RC system connections in Abyssal also, and is compatible with all protocols except PPM. See Radio Control Systems for details.
 
 ## FrSky Telemetry
 
@@ -172,7 +173,7 @@ The SDMODEL SDH7V1 does not have a built-in compass, however you can attach an e
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "with_bl.hex" firmware, using your favourite DFU loading tool.
 
-Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Later updates should be done with the *.apj firmware files.
+Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Later updates should be done with the *.apj firmware files.
 
 ## Connection Diagram
 

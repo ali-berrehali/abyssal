@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   Unit tests for AP_RTC.
 
@@ -254,7 +255,7 @@ TEST(AP_RTC, get_time_utc)
 #if 0   // these cases document the intended handling of ignored
         // values below the largest specified element and fail before
         // the get_time_utc() ignored-values fix
-        // (https://github.com/ArduPilot/ardupilot/pull/33667); remove
+        // (https://github.com/Abyssal/abyssal/pull/33667); remove
         // this #if 0 when that PR lands
         { "ignored minutes just before target hour must not delay a day",
           12, 59, 30, 250,  13, -1, 0, 0,     29750 },

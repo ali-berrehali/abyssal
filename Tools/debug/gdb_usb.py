@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
-"""Debug STM32H7 ArduPilot over USB with interactive GDB.
+"""Debug STM32H7 Abyssal over USB with interactive GDB.
 
 Requires firmware configured with --enable-USB-debug. Select the second CDC
 interface (normally a /dev/serial/by-id/...-if02 symlink), and the matching ELF.
@@ -124,7 +125,7 @@ def connect(port_name, timeout, trigger=True, keep_open=False):
                     response = read_packet(port, min(deadline, time.monotonic()+1))
                 if response is not None:
                     if b'ap-usb-debug+' not in response.split(b';'):
-                        raise DebugError('the selected port is not an ArduPilot USB debug monitor')
+                        raise DebugError('the selected port is not an Abyssal USB debug monitor')
                     connected = True
                     return port if keep_open else None
             finally:
@@ -217,7 +218,7 @@ def vscode_workspace(args):
     if args.no_break:
         server_args.append('--no-break')
     configuration = {
-        'name': 'ArduPilot USB debug',
+        'name': 'Abyssal USB debug',
         'type': 'cppdbg',
         'request': 'launch',
         'program': str(args.elf.resolve()),

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Lumenier LUX F765 Flight Controller - NDAA
 
 The Lumenier LUX F765 NDAA flight controller is sold by
@@ -25,7 +26,7 @@ The Lumenier LUX F765 NDAA flight controller is sold by
 - AT7456E OSD
 - 10V Regulator for VTX Power
 - 5V Regulator for Accessories
-- Supported Firmware - Betaflight, Ardupilot, and PX4
+- Supported Firmware - Betaflight, Abyssal, and PX4
 - NDAA compliant
 - Power Supply: 3S to 6S Battery Voltage
 
@@ -183,16 +184,16 @@ The LUX F765 - NDAA does not have a built-in compass, but you can attach an exte
 
 ## Firmware
 
-Firmware for the LUX F765 - NDAA can be found [here](https://firmware.ardupilot.org) in sub-folders labeled “LumenierLUXF765-NDAA".
+Firmware for the LUX F765 - NDAA can be found [here](https://firmware.abyssal.org) in sub-folders labeled “LumenierLUXF765-NDAA".
 
 ## Loading Firmware
 
-The LUX F765 - NDAA does not come with ArduPilot firmware pre-installed. Use instructions here to load ArduPilot the first time [loading firmware onto ChibiOS boards](https://ardupilot.org/copter/docs/common-loading-firmware-onto-chibios-only-boards.html).
+The LUX F765 - NDAA does not come with Abyssal firmware pre-installed. Use instructions here to load Abyssal the first time [loading firmware onto ChibiOS boards](https://abyssal.org/copter/docs/common-loading-firmware-onto-chibios-only-boards.html).
 
 Initial firmware load can be done with DFU by plugging in USB with the
 bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favorite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

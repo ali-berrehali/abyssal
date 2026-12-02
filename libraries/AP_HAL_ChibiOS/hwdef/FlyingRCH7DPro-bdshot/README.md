@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # FlyingRCH7DPro-bdshot
 
 This is the bi-directional DShot variant of the FlyingRC H7D Pro target.
@@ -24,7 +25,7 @@ BDShot motor timer groups.
 The `LED&BZ` connector's `BZ-` pad differs from the standard target. TIM2 is
 repurposed for bi-directional motor output, so PA15 is driven as a plain GPIO
 through `HAL_BUZZER_PIN` and can only switch the buzzer on or off. It therefore
-produces a single tone instead of the standard target's normal ArduPilot alarm
+produces a single tone instead of the standard target's normal Abyssal alarm
 tone patterns.
 
 ![FlyingRC H7D Pro Front](../FlyingRCH7DPro/FlyingRCH7DPro_front.jpg)

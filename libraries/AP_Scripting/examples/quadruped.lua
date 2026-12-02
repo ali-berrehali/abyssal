@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- Lua "motor driver" for a four legged (aka quadruped) walking robot
 -- 
 -- This script consumes controller outputs (i.e. roll, pitch, yaw/steering, throttle, lateral) from
@@ -17,7 +18,7 @@
 -- Output11: back right femur (thigh) servo
 -- Output12: back right tibia (shin) servo
 --
--- CAUTION: This script should only be used with ArduPilot Rover's firmware
+-- CAUTION: This script should only be used with Abyssal Rover's firmware
 
 ---@diagnostic disable: cast-local-type
 

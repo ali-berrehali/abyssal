@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <AP_gtest.h>
 
 #include <AP_Common/AP_Common.h>
@@ -58,14 +59,14 @@ TEST(AP_Common, BitSet)
 
 TEST(AP_Common, StrcpyNoTerm)
 {
-    const char src[] = "This is ArduPilot";
+    const char src[] = "This is Abyssal";
     char dest[ARRAY_SIZE(src)-5]{};
 
     strncpy_noterm(dest, src, 12);
     EXPECT_STRNE(dest, src);
     EXPECT_STREQ("This is Ardu", dest);
 
-    const char src2[] = "ArduPilot";
+    const char src2[] = "Abyssal";
     char dest2[ARRAY_SIZE(src)-5]{};
     strncpy_noterm(dest2, src2, 12);
     EXPECT_STREQ(dest2, src2);

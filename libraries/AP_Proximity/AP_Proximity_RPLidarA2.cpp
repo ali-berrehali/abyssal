@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,7 +15,7 @@
  */
 
 /*
- * ArduPilot device driver for SLAMTEC RPLIDAR A2 (16m range version)
+ * Abyssal device driver for SLAMTEC RPLIDAR A2 (16m range version)
  *
  * ALL INFORMATION REGARDING PROTOCOL WAS DERIVED FROM RPLIDAR DATASHEET:
  *
@@ -22,7 +23,7 @@
  * http://bucket.download.slamtec.com/63ac3f0d8c859d3a10e51c6b3285fcce25a47357/LR001_SLAMTEC_rplidar_protocol_v1.0_en.pdf
  *
  * Author: Steven Josefs, IAV GmbH
- * Based on the LightWare SF40C ArduPilot device driver from Randy Mackay
+ * Based on the LightWare SF40C Abyssal device driver from Randy Mackay
  *
  */
 

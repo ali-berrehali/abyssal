@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -15,7 +16,7 @@
 
 /*
  *  ArduCopter (also known as APM, APM:Copter or just Copter)
- *  Wiki:           copter.ardupilot.org
+ *  Wiki:           copter.abyssal.org
  *  Creator:        Jason Short
  *  Lead Developer: Randy Mackay
  *  Lead Tester:    Marco Robustini
@@ -69,8 +70,8 @@
  *  Sebastian Quilter   :SmartRTL
  *  ..and many more.
  *
- *  Code commit statistics can be found here: https://github.com/ArduPilot/ardupilot/graphs/contributors
- *  Wiki: https://copter.ardupilot.org/
+ *  Code commit statistics can be found here: https://github.com/Abyssal/abyssal/graphs/contributors
+ *  Wiki: https://copter.abyssal.org/
  *
  */
 

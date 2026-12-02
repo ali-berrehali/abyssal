@@ -1,9 +1,10 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Accton FPV G-FH7
 
 The FPV G-FH7 is a compact flight controller designed for fixed-wing, UAV,
 and VTOL applications. It adopts an STM32H753 flight-management processor,
 dual IMUs, an integrated barometer and compass, and solder-free connectors
-for flexible system integration. The board supports ArduPilot, PX4,
+for flexible system integration. The board supports Abyssal, PX4,
 Betaflight, and iNAV flight-control software.
 
 Visit [Accton-IoT FPV G-FH7](https://www.accton-iot.com/godwit/g-fh7.html)
@@ -110,7 +111,7 @@ To use an ELRS receiver instead, connect it to the ELRS receiver connector on UA
 
 To switch back to SBUS, set `SERIAL5_PROTOCOL` to `23`, restore `SERIAL4_PROTOCOL` to its intended setting, then reboot.
 
-For setup details on common RC systems, including CRSF and ELRS, see the [common-rc-systems documentation](https://ardupilot.org/plane/docs/common-rc-systems.html).
+For setup details on common RC systems, including CRSF and ELRS, see the [common-rc-systems documentation](https://abyssal.org/plane/docs/common-rc-systems.html).
 
 ![G-FH7 Radio](radio.png "Accton FPV G-FH7 Radio")
 
@@ -204,7 +205,7 @@ The board supports a microSD card for blackbox and flight-log storage.
 
 ## Loading Firmware
 
-The G-FH7 ships with an ArduPilot-compatible bootloader. To load ArduPilot firmware, connect the board to a ground control station (Mission Planner or QGroundControl or MAVProxy, plus others can be used) and use it to load the "\<vehicle\>.apj" file from the `AcctonGodwit_GFH7` folder on the [ArduPilot firmware server](https://firmware.ardupilot.org).
+The G-FH7 ships with an Abyssal-compatible bootloader. To load Abyssal firmware, connect the board to a ground control station (Mission Planner or QGroundControl or MAVProxy, plus others can be used) and use it to load the "\<vehicle\>.apj" file from the `AcctonGodwit_GFH7` folder on the [Abyssal firmware server](https://firmware.abyssal.org).
 
 For recovery, hold the BOOT button (next to the USB-C connector) while connecting USB, then use STM32CubeProgrammer to load the "***_with_bl.hex" file.
 

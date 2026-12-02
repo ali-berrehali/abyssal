@@ -2,6 +2,7 @@
 ** $Id: lbaselib.c,v 1.314.1.1 2017/04/19 17:39:34 roberto Exp $
 ** Basic library
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define lbaselib_c
@@ -20,7 +21,7 @@
 #include "lauxlib.h"
 #include "lualib.h"
 
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
 #pragma GCC diagnostic ignored "-Wunused-function"
 #endif
 

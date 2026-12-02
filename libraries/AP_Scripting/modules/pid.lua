@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
 
    This program is free software: you can redistribute it and/or modify
@@ -15,7 +16,7 @@
 
    PIDcontroller
    A simple "PID" controller for airspeed. Copied from Andrew Tridgell's original
-   work on the ArduPilot Aerobatics Lua scripts.
+   work on the Abyssal Aerobatics Lua scripts.
 
     Usage: 
     1. drop it in the scripts/modules directory

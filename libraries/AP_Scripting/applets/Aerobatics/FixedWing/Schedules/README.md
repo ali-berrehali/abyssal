@@ -1,6 +1,7 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Scripted Aerobatics Schedules
 
-This directory contains full aerobatic schedules for the ArduPilot
+This directory contains full aerobatic schedules for the Abyssal
 fixed wing scripted aerobatics system. If you develop your own
 schedules please contribute to the project by submitting them for
 inclusion in this directory.

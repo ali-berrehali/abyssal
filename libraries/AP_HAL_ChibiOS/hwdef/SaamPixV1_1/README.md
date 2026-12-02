@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SaamPixV1_1
 
 The SaamPixV1_1 is an STM32F427-based flight controller produced by
@@ -89,10 +90,10 @@ protocol.
 ## RC Input
 
 RC input is configured on the RC/PPM input by default and supports
-all ArduPilot compatible unidirectional protocols, including SBUS,
+all Abyssal compatible unidirectional protocols, including SBUS,
 which is connected to the RC/PPM input. Bi-directional protocols, such
 as CRSF/ELRS/FPort/SRXL2, need to utilize a full UART. See
-[RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html)
+[RC systems](https://abyssal.org/copter/docs/common-rc-systems.html)
 for more information.
 
 ## RSSI
@@ -149,17 +150,17 @@ module is recommended for best performance.
 ## Firmware
 
 Firmware for the SaamPixV1_1 can be found at
-[firmware.ardupilot.org](https://firmware.ardupilot.org)
+[firmware.abyssal.org](https://firmware.abyssal.org)
 in sub-folders labeled "SaamPixV1_1".
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible
+The board comes pre-installed with an Abyssal compatible
 bootloader, allowing the loading of `*.apj` firmware files with
-any ArduPilot compatible ground station (Mission Planner,
+any Abyssal compatible ground station (Mission Planner,
 QGroundControl, MAVProxy).
 
 For first-time firmware installation via DFU or STLink, use the
 `*_with_bl.hex` file. See
-[Loading Firmware onto ChibiOS boards](https://ardupilot.org/copter/docs/common-loading-firmware-onto-chibios-only-boards.html)
+[Loading Firmware onto ChibiOS boards](https://abyssal.org/copter/docs/common-loading-firmware-onto-chibios-only-boards.html)
 for instructions.

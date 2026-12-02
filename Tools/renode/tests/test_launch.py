@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
-"""Tests for the ArduPilot Renode launcher."""
+"""Tests for the Abyssal Renode launcher."""
 
 import hashlib
 import importlib.util
@@ -59,7 +60,7 @@ def test_parse_metrics():
         'Elapsed Virtual Time: 00:01:30.250000000\n'
         'Elapsed Host Time: 00:02:00.500000000\n'
         'Current load: 1.0\n'
-        '(ardupilot) ')
+        '(abyssal) ')
 
     assert metrics == {
         'pc': 0x08164B9C,
@@ -136,8 +137,8 @@ def test_build_command_contains_selected_options(tmp_path):
         uart_port=5762,
         usbip_port=3240,
         renode='/opt/renode/renode',
-        data_cache='/tmp/ardupilot-renode-cache/data',
-        state_dir='/tmp/ardupilot-renode-launch-test',
+        data_cache='/tmp/abyssal-renode-cache/data',
+        state_dir='/tmp/abyssal-renode-launch-test',
     )
     launcher = launch.Launcher(args)
     launcher.board = 'CubeOrangePlus'
@@ -674,9 +675,9 @@ def test_real_iomcu_outputs_feed_flight_controller_physics(tmp_path):
 
     assert 'iomcu: Miscellaneous.AP_IOMCU' not in generated['repl'].read_text()
     actuators = generated['iomcu_peripherals'].read_text()
-    assert actuators.count('physicsMachine: "ardupilot"') == 3
+    assert actuators.count('physicsMachine: "abyssal"') == 3
     assert 'iomcuSbus: Sensors.AP_SBusInput' in actuators
-    assert 'controlMachine: "ardupilot"' in actuators
+    assert 'controlMachine: "abyssal"' in actuators
     # IOMCU PWM(1..8) are physics outputs 0..7
     outputs = sorted(int(line.split(':')[1]) for line in actuators.splitlines()
                      if line.strip().startswith('output'))
@@ -1026,7 +1027,7 @@ class MonitorBatchClient:
         self.commands.append(command)
         if command in self.errors:
             return 'Error E01: failed %s' % command
-        return '(ardupilot) '
+        return '(abyssal) '
 
 
 def test_monitor_command_batch_rolls_back_completed_compound_parts():

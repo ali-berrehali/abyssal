@@ -41,7 +41,7 @@ PE4 LED_ACTIVITY   OUTPUT HIGH
 PE2 LED_BOOTLOADER OUTPUT HIGH
 define HAL_LED_ON 0
 
-# support loading ardupilot.abin from microSD at power-up
+# support loading abyssal.abin from microSD at power-up
 PD6  SDMMC2_CK  SDMMC2
 PD7  SDMMC2_CMD SDMMC2
 PB14 SDMMC2_D0  SDMMC2

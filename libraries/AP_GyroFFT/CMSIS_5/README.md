@@ -1,7 +1,8 @@
-# CMSIS Version 5 - ArduPilot
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# CMSIS Version 5 - Abyssal
 
 This directory contains the pre-built CMSIS v5.6.0 (master branch) DSP libraries and headers for Arm Cortex chips taken from github.
-The CMSIS 5 repository is very large (400Mb) so we only copy the pieces that we need for building ArduPilot.
+The CMSIS 5 repository is very large (400Mb) so we only copy the pieces that we need for building Abyssal.
 
 The CMSIS 5 README follows.
 

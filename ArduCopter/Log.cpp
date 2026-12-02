@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Copter.h"
 #include <AP_InertialSensor/AP_InertialSensor_rate_config.h>
 
@@ -426,7 +427,7 @@ const struct LogStructure Copter::log_structure[] = {
     
 // @LoggerMessage: PTUN
 // @Description: Parameter Tuning information
-// @URL: https://ardupilot.org/copter/docs/tuning.html#in-flight-tuning
+// @URL: https://abyssal.org/copter/docs/tuning.html#in-flight-tuning
 // @Field: TimeUS: Time since system startup
 // @Field: Param: Parameter being tuned
 // @Field: TunVal: Normalized value used inside tuning() function

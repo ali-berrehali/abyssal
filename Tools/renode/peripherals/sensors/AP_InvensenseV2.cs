@@ -1,4 +1,4 @@
-// ICM-20649/ICM-20948-compatible SPI IMU for ArduPilot's Invensense-v2
+// ICM-20649/ICM-20948-compatible SPI IMU for Abyssal's Invensense-v2
 // backend. It implements banked register access, checked-register readback,
 // reset/wake behavior, and a FIFO of physics-driven samples at 1125 Hz /
 // (1 + GYRO_SMPLRT_DIV), or 9 kHz with the gyro DLPF bypassed (fast sampling).

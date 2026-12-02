@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Soaring.h"
 
 #if HAL_SOARING_ENABLED
@@ -352,7 +353,7 @@ void SoaringController::update_thermalling()
     // @LoggerMessage: SOAR
     // @Vehicles: Plane
     // @Description: Logged data from soaring feature
-    // @URL: https://ardupilot.org/plane/docs/soaring.html
+    // @URL: https://abyssal.org/plane/docs/soaring.html
     // @Field: TimeUS: microseconds since system startup
     // @Field: nettorate: Estimate of vertical speed of surrounding airmass
     // @Field: x0: Thermal strength estimate
@@ -418,7 +419,7 @@ void SoaringController::update_cruising()
     // @LoggerMessage: SORC
     // @Vehicles: Plane
     // @Description: Soaring Cruise-phase data
-    // @URL: https://ardupilot.org/plane/docs/soaring.html
+    // @URL: https://abyssal.org/plane/docs/soaring.html
     // @Field: TimeUS: Time since system startup
     // @Field: wx: body-frame wind estimate, x-axis
     // @Field: wz: body-frame wind estimate, z-axis

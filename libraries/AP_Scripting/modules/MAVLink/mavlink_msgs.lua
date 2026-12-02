@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- Auto generated MAVLink parsing script
 local mavlink_msgs = {}
 
@@ -98,7 +99,7 @@ function mavlink_msgs.generateCRC(buffer)
 end
 
 -- Note that this does not parse the serial data, it parses the MAVLink 2 C structure `mavlink_message_t`
--- This structure is passed in by the ArduPilot bindings as a string
+-- This structure is passed in by the Abyssal bindings as a string
 ---@param message any -- encoded message
 ---@param msg_map table -- table containing message objects with keys of the message ID
 ---@return table|nil -- a table representing the contents of the message, or nill if decode failed

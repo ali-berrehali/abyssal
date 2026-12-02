@@ -1,7 +1,8 @@
-# Hardware Debugging with ArduPilot
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# Hardware Debugging with Abyssal
 
 This directory contains files that are useful for setting up to debug
-ArduPilot using either a black magic probe or a stlink-v2 with
+Abyssal using either a black magic probe or a stlink-v2 with
 openocd.
 
 This assumes you are debugging a ChibiOS based firmware on a STM32 board.
@@ -169,7 +170,7 @@ on Windows). Generate the workspace on the OS where the debugger runs: its
 Python, GDB, source and ELF paths are local to that OS. Existing workspace files
 are not overwritten; edit the generated configuration or choose a new filename.
 
-The generated configuration is named **ArduPilot USB debug**. The launcher
+The generated configuration is named **Abyssal USB debug**. The launcher
 starts a loopback-only TCP bridge, requests USB attachment, and leaves the CPU
 stopped. The same configuration handles startup-wait firmware. Set breakpoints
 in the editor, use Continue/Pause and stepping controls, and inspect threads,
@@ -185,7 +186,7 @@ port if 3333 is occupied. The workspace uses the C/C++ extension's
 [debug-server configuration](https://code.visualstudio.com/docs/cpp/launch-json-reference).
 You can copy its `launch.configurations` entry into your existing `launch.json`.
 If the ELF was built elsewhere, set `sourceFileMap` in that entry, for example
-`{"/original/ardupilot": "C:/src/ardupilot"}`. Debug symbols alone do not provide
+`{"/original/abyssal": "C:/src/abyssal"}`. Debug symbols alone do not provide
 the corresponding source files.
 
 ### Windows frontend with a WSL workspace
@@ -260,7 +261,7 @@ steps, continues, pauses and detaches.
 If you have a [black magic probe](https://1bitsquared.com/products/black-magic-probe)) then first make
 sure it has the latest firmware. See the [blacksphere wiki](https://github.com/blacksphere/blackmagic/wiki) for details.
 
-Next, copy the file gdb-black-magic.init to the ArduPilot source
+Next, copy the file gdb-black-magic.init to the Abyssal source
 directory, in the same directory where you will be starting the
 debugger. Rename the file to ".gdbinit"
 
@@ -270,9 +271,9 @@ that the probe will be loaded as /dev/ttyBmpGdb
 
 Now make sure you have the right version of arm-none-eabi-gdb
 installed. We recommend version 10-2020-q4-major, which is available
-on the [ArduPilot firmware server](https://firmware.ardupilot.org/Tools/STM32-tools/) .
+on the [Abyssal firmware server](https://firmware.abyssal.org/Tools/STM32-tools/) .
 
-Now build ArduPilot with the --debug configure option. You may also
+Now build Abyssal with the --debug configure option. You may also
 like to include the --enable-asserts. Enabling asserts will slow down
 the firmware quite a lot, but will help catch ChibiOS API usage bugs.
 
@@ -337,7 +338,7 @@ similar
 In another terminal, copy the gdb-openocd.init file to the directory
 where you will be debugging, calling it .gdbinit.
 
-Now build and load the debug enabled firmware for ArduPilot in the
+Now build and load the debug enabled firmware for Abyssal in the
 same manner as given above for the Black Magic probe, and start
 arm-none-eabi-gdb in the same manner.
 

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -21,7 +22,7 @@
  * sim_vehicle.py --wipe-eeprom --console --map -A --serial1=uart:/dev/ttyUSB1:9600
  * (and a DroneBeacon MAVLink transponder connected to ttyUSB1)
  *
- * The Remote ID implementation expects a transponder that caches the received MAVLink messages from ArduPilot
+ * The Remote ID implementation expects a transponder that caches the received MAVLink messages from Abyssal
  * and transmits them at the required intervals. So static messages are only sent once to the transponder.
  */
 

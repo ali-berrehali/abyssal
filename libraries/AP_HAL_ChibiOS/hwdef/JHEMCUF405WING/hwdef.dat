@@ -113,7 +113,7 @@ define DEFAULT_SERIAL6_PROTOCOL SerialProtocol_MAVLink2
 PA11 OTG_FS_DM OTG1
 PA12 OTG_FS_DP OTG1
 
-# PWM out pins. Note that channel order follows the ArduPilot motor
+# PWM out pins. Note that channel order follows the Abyssal motor
 # order conventions
 PB7  TIM4_CH2  TIM4 PWM(1) GPIO(50)
 PB6  TIM4_CH1  TIM4 PWM(2) GPIO(51)

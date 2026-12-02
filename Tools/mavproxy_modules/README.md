@@ -1,6 +1,7 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # MAVProxy modules #
 
-This folder contains modules for MAVProxy specifically for ArduPilot. Add the
+This folder contains modules for MAVProxy specifically for Abyssal. Add the
 path to this folder to your `PYTHONPATH` in order to use it.
 
 ## Modules #

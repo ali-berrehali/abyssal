@@ -12,7 +12,7 @@ OSCILLATOR_HZ 16000000
 STM32_ST_USE_TIMER 2
 
 # USB setup
-# Use ArduPilot shared USB defaults; not a Corp.DCLASS VID/PID allocation.
+# Use Abyssal shared USB defaults; not a Corp.DCLASS VID/PID allocation.
 USB_STRING_MANUFACTURER "Corp.DCLASS"
 USB_STRING_PRODUCT "DCD FC"
 env MANUFACTURER Corp.DCLASS

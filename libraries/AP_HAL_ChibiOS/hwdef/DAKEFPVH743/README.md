@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # DAKEFPV H743 Flight Controller
 
 The DAKEFPV H743 is a flight controller produced by [DAKEFPV](https://www.dakefpv.com/).
@@ -51,17 +52,17 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 RC input is configured by default via the USART5 RX input. It supports all unidirectional serial RC protocols except PPM . The SBUS pin is inverted and tied to R5 for SBUS support.
 
-- FPort requires an external bi-directional inverter attached to T5 and [SERIAL5_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial5-options-serial5-options) set to 4 (half-duplex).  See [FPort receivers](https://ardupilot.org/copter/docs/common-FPort-receivers.html).
+- FPort requires an external bi-directional inverter attached to T5 and [SERIAL5_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial5-options-serial5-options) set to 4 (half-duplex).  See [FPort receivers](https://abyssal.org/copter/docs/common-FPort-receivers.html).
 - CRSF/ELRS uses RX5/TX5.
-- SRXL2 requires a connection to T5 and automatically provides telemetry.  Set [SERIAL5_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial5-options-serial5-options) to "4".
+- SRXL2 requires a connection to T5 and automatically provides telemetry.  Set [SERIAL5_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial5-options-serial5-options) to "4".
 
 ## FrSky Telemetry
 
 FrSky Telemetry is supported using an unused UART, such as the TX2 pin (UART2 transmit).
 You need to set the following parameters to enable support for FrSky S.PORT:
 
-- [SERIAL2_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial2-protocol-telemetry-2-protocol-selection) 10
-- [SERIAL2_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial2-options-telem2-options) 7
+- [SERIAL2_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial2-protocol-telemetry-2-protocol-selection) 10
+- [SERIAL2_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial2-options-telem2-options) 7
 
 ## PWM Output
 
@@ -97,7 +98,7 @@ The correct battery setting parameters are:
 
 ## RSSI
 
-- ADC Pin 8 -> Analog RSSI voltage monitoring. Set [RSSI_TYPE](https://ardupilot.org/copter/docs/parameters.html#rssi-type-rssi-type) = 1 and [RSSI_ANA_PIN](https://ardupilot.org/copter/docs/parameters.html#rssi-ana-pin-receiver-rssi-sensing-pin) = 8. For RSSI embedded in digital RC protocols like CRSF, set [RSSI_TYPE](https://ardupilot.org/copter/docs/parameters.html#rssi-type-rssi-type) = 3
+- ADC Pin 8 -> Analog RSSI voltage monitoring. Set [RSSI_TYPE](https://abyssal.org/copter/docs/parameters.html#rssi-type-rssi-type) = 1 and [RSSI_ANA_PIN](https://abyssal.org/copter/docs/parameters.html#rssi-ana-pin-receiver-rssi-sensing-pin) = 8. For RSSI embedded in digital RC protocols like CRSF, set [RSSI_TYPE](https://abyssal.org/copter/docs/parameters.html#rssi-type-rssi-type) = 3
 
 ## Compass
 
@@ -118,11 +119,11 @@ The HD VTX connector can have RX4 replaced by the analog VTX signal if that conn
 
 ## Loading Firmware
 
-Firmware for these boards can be found [here](https://firmware.ardupilot.org) in sub-folders labeled "DAKEFPVH743".
+Firmware for these boards can be found [here](https://firmware.abyssal.org) in sub-folders labeled "DAKEFPVH743".
 Initial firmware load can be done with DFU by plugging in USB with the
 bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

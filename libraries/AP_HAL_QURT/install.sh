@@ -1,7 +1,8 @@
 #!/bin/bash
-# script to install ArduPilot on a VOXL board
-# this assumes you have already installed the voxl-ardupilot.service file
-# and /usr/bin/voxl-ardupilot script
+# Copyright (C) 2026 Ali Berrehail
+# script to install Abyssal on a VOXL board
+# this assumes you have already installed the voxl-abyssal.service file
+# and /usr/bin/voxl-abyssal script
 
 USE_ADB=false
 
@@ -47,18 +48,18 @@ fi
 set -e
 
 if $USE_ADB; then
-    echo "Installing ArduPilot via adb from $BUILDDIR"
-    adb push ${BUILDDIR}/bin/arducopter /usr/lib/rfsa/adsp/ArduPilot.so
-    adb push ${BUILDDIR}/ardupilot /usr/bin/
+    echo "Installing Abyssal via adb from $BUILDDIR"
+    adb push ${BUILDDIR}/bin/arducopter /usr/lib/rfsa/adsp/Abyssal.so
+    adb push ${BUILDDIR}/abyssal /usr/bin/
 else
     [ $# -eq 1 ] || {
         echo "Error: IPADDRESS is required when using rsync"
         usage
     }
     DEST="$1"
-    echo "Installing ArduPilot on $DEST from $BUILDDIR"
-    rsync -a ${BUILDDIR}/bin/arducopter $DEST:/usr/lib/rfsa/adsp/ArduPilot.so
-    rsync -a ${BUILDDIR}/ardupilot $DEST:/usr/bin/
-    echo "Restarting ArduPilot"
-    ssh $DEST systemctl restart voxl-ardupilot
+    echo "Installing Abyssal on $DEST from $BUILDDIR"
+    rsync -a ${BUILDDIR}/bin/arducopter $DEST:/usr/lib/rfsa/adsp/Abyssal.so
+    rsync -a ${BUILDDIR}/abyssal $DEST:/usr/bin/
+    echo "Restarting Abyssal"
+    ssh $DEST systemctl restart voxl-abyssal
 fi

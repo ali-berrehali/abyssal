@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include <AP_HAL/AP_HAL.h>
@@ -661,7 +662,7 @@ public:
 };
 
 #ifndef CAN_APP_NODE_NAME
-#define CAN_APP_NODE_NAME "org.ardupilot." HAL_BOARD_NAME
+#define CAN_APP_NODE_NAME "org.abyssal." HAL_BOARD_NAME
 #endif
 
 namespace AP

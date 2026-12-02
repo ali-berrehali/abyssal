@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 '''
 AP_FLAKE8_CLEAN
 '''
@@ -18,7 +19,7 @@ class RSTEmitter(emitter.Emitter):
 Onboard Message Log Messages
 ============================
 
-This is a list of log messages which may be present in logs produced and stored onboard ArduPilot vehicles.
+This is a list of log messages which may be present in logs produced and stored onboard Abyssal vehicles.
 
 """
 

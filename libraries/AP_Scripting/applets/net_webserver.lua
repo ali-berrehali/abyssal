@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
    example script to test lua socket API
 --]]
@@ -194,13 +195,13 @@ local DYNAMIC_PAGES = {
 
 <head>
     <meta charset="utf-8">
-    <title>ArduPilot</title>
+    <title>Abyssal</title>
     <script>
       <?lstr JS_LIBRARY['dynamic_load']?>
     </script>
 </head>
 
-<h2>ArduPilot Web Server</h2>
+<h2>Abyssal Web Server</h2>
 <body onload="javascript: dynamic_load('board_status','/@DYNAMIC/board_status.shtml',1000)">
 
   <div id="main">

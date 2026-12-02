@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
@@ -15,9 +16,9 @@ import re
 
 # get command line arguments
 from argparse import ArgumentParser
-parser = ArgumentParser(description='This Program is used to build ArduPilot bootloaders for boards.')
+parser = ArgumentParser(description='This Program is used to build Abyssal bootloaders for boards.')
 parser.add_argument("--signing-key", type=str, action='append', help="signing key for secure bootloader (can be used multiple times)")
-parser.add_argument("--omit-ardupilot-keys", action='store_true', default=False, help="omit ArduPilot signing keys")
+parser.add_argument("--omit-abyssal-keys", action='store_true', default=False, help="omit Abyssal signing keys")
 parser.add_argument("--debug", action='store_true', default=False, help="configure as debug variant")
 parser.add_argument("--debug-symbols", "-g", action='store_true', default=False, help="add debug symbols to build")
 parser.add_argument("--periph-only", action='store_true', default=False, help="only build AP_Periph boards")
@@ -149,9 +150,9 @@ for b in matches_all:
         print(f"Skipping {b}: no hwdef-bl.dat (no bootloader for this board)")
 
 additional_args = []
-if args.omit_ardupilot_keys:
-    # If the user has requested to omit ardupilot keys, ensure it is forwarded to the make_secure_bl program
-    additional_args.append("--omit-ardupilot-keys")
+if args.omit_abyssal_keys:
+    # If the user has requested to omit abyssal keys, ensure it is forwarded to the make_secure_bl program
+    additional_args.append("--omit-abyssal-keys")
 
 # check that the user-supplied board pattern matches something; if not, warn and exit
 for board in board_list:

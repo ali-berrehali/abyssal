@@ -11,9 +11,9 @@ COMPASS AK8963 I2C:1:0x0d ROTATION_NONE
 BARO MS5607 I2C:1:0x77
 
 
-define HAL_BOARD_LOG_DIRECTORY "/data/ftp/internal_000/ardupilot/logs"
-define HAL_BOARD_TERRAIN_DIRECTORY "/data/ftp/internal_000/ardupilot/terrain"
-define HAL_BOARD_STORAGE_DIRECTORY "/data/ftp/internal_000/ardupilot"
+define HAL_BOARD_LOG_DIRECTORY "/data/ftp/internal_000/abyssal/logs"
+define HAL_BOARD_TERRAIN_DIRECTORY "/data/ftp/internal_000/abyssal/terrain"
+define HAL_BOARD_STORAGE_DIRECTORY "/data/ftp/internal_000/abyssal"
 
 # Heater support
 define HAL_HAVE_IMU_HEATER 1
@@ -43,7 +43,7 @@ define HAL_FLOW_PX4_MAX_FLOW_PIXEL 4
 define HAL_FLOW_PX4_BOTTOM_FLOW_FEATURE_THRESHOLD 30
 define HAL_FLOW_PX4_BOTTOM_FLOW_VALUE_THRESHOLD 5000
 
-define HAL_PARAM_DEFAULTS_PATH "/data/ftp/internal_000/ardupilot/bebop.parm"
+define HAL_PARAM_DEFAULTS_PATH "/data/ftp/internal_000/abyssal/bebop.parm"
 
 define HAL_RCOUT_BEBOP_BLDC_I2C_BUS 1
 define HAL_RCOUT_BEBOP_BLDC_I2C_ADDR 0x08

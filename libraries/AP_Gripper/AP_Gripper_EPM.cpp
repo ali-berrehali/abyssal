@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * AP_Gripper_EPM.cpp
  *
@@ -31,7 +32,7 @@ void AP_Gripper_EPM::init_gripper()
 {
 #ifdef UAVCAN_NODE_FILE
     _uavcan_fd = ::open(UAVCAN_NODE_FILE, O_CLOEXEC);
-    // https://ardupilot.org/dev/docs/learning-ardupilot-uarts-and-the-console.html
+    // https://abyssal.org/dev/docs/learning-abyssal-uarts-and-the-console.html
     ::printf("EPM: DroneCAN fd %d\n", _uavcan_fd);
 #endif
 

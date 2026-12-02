@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /// @file	AP_MotorsHeli.h
 /// @brief	Motor control class for Traditional Heli
 #pragma once
@@ -5,7 +6,7 @@
 #include <inttypes.h>
 
 #include <AP_Common/AP_Common.h>
-#include <AP_Math/AP_Math.h>            // ArduPilot Mega Vector/Matrix math Library
+#include <AP_Math/AP_Math.h>            // Abyssal Mega Vector/Matrix math Library
 #include <RC_Channel/RC_Channel.h>
 #include <SRV_Channel/SRV_Channel.h>
 #include "AP_Motors_Class.h"

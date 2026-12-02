@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Tustin MACH Flight Controller
 
 The Tustin MACH is an STM32H743-based flight controller intended for
@@ -45,7 +46,7 @@ reference.
 
 ## UART Mapping
 
-| ArduPilot port | Hardware | Connector | Default protocol |
+| Abyssal port | Hardware | Connector | Default protocol |
 |----------------|----------|-----------|------------------|
 | SERIAL0 | USB | USB-C | MAVLink2 |
 | SERIAL1 | USART1 | TELEM1 | MAVLink2 |
@@ -96,10 +97,10 @@ The DEBUG connector does not expose the reset signal.
 
 The RC connector uses SERIAL6 by default and provides both USART6 TX and RX.
 It supports bidirectional serial receivers such as CRSF/ELRS. See
-[RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for
+[RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for
 protocol-specific setup instructions.
 
-With `SERIAL6_PROTOCOL` set to RC input (`23`, the default), ArduPilot
+With `SERIAL6_PROTOCOL` set to RC input (`23`, the default), Abyssal
 automatically detects SBUS and configures the required baud rate, parity, stop
 bits, and RX inversion. A standard inverted SBUS receiver can therefore be
 connected directly to USART6 RX; no external inverter or manual
@@ -171,7 +172,7 @@ interference sources.
 
 ## Storage
 
-ArduPilot parameters are stored in the onboard 32 KiB FM25V02A FRAM. A 24LC64
+Abyssal parameters are stored in the onboard 32 KiB FM25V02A FRAM. A 24LC64
 EEPROM is also fitted on internal I2C2 at address `0x51`, but it is not used by
 this board definition.
 
@@ -206,16 +207,16 @@ bootloader region. The application RAM mapping is compatible with the factory
 PX4 H7 bootloader.
 
 After this board is merged, firmware will be published on the
-[ArduPilot firmware server](https://firmware.ardupilot.org) under the
+[Abyssal firmware server](https://firmware.abyssal.org) under the
 `TUSTIN_MACH` board folder.
 
-For an initial ArduPilot bootloader installation, hold the BOOT button while
+For an initial Abyssal bootloader installation, hold the BOOT button while
 connecting USB to enter the STM32 ROM DFU bootloader, then flash the matching
 `arducopter_with_bl.hex` image with STM32CubeProgrammer. This published combined
 bootloader and application image uses Intel HEX format, which
 STM32CubeProgrammer supports directly. Subsequent updates can be installed
-using the `.apj` file from an ArduPilot ground station.
+using the `.apj` file from an Abyssal ground station.
 
-The ArduPilot bootloader also supports an offline update from
-`/ardupilot.abin` on the microSD card. Power the board off before inserting or
+The Abyssal bootloader also supports an offline update from
+`/abyssal.abin` on the microSD card. Power the board off before inserting or
 removing the card.

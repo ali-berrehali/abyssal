@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Plane DAA
 
 This script implements DAA (Detect, Alert, Avoid) for fixed wing and VTOL/quadplanes
@@ -95,7 +96,7 @@ immediately — it does not start in a degraded mode.
 The applet and its modules live in different source folders and must be copied
 to different destination folders:
 
-| Source (in the ArduPilot tree) | Destination (on the SD card) |
+| Source (in the Abyssal tree) | Destination (on the SD card) |
 | -------------------------------- | ------------------------------ |
 | `AP_Scripting/applets/planedaa.lua` | `APM/scripts/planedaa.lua` |
 | `AP_Scripting/modules/daageo.lua` | `APM/scripts/modules/daageo.lua` |
@@ -106,7 +107,7 @@ to different destination folders:
 
 Notes:
 
-- The five modules live under `modules/`, not next to the applet. ArduPilot's
+- The five modules live under `modules/`, not next to the applet. Abyssal's
   `require` searches `scripts/` and `scripts/modules/`, so each module must end
   up in `APM/scripts/modules/`.
 - Do **not** rename any file — `require()`/`need()` look for each module by its
@@ -264,7 +265,7 @@ area. It uses auxiliary arming authorization, like `arming-checks.lua`, and
 clears automatically when home, the fence or the margin changes enough to pass.
 The check applies while DAA avoidance is enabled; disabling DAA or setting
 `DAA_AVD_ACTION=0` releases this check. It does not change avoidance in flight.
-The clearance already includes ArduPilot's horizontal fence margin; DAA compares
+The clearance already includes Abyssal's horizontal fence margin; DAA compares
 that clearance against its own buffer. Wind allowance uses the current AHRS
 wind estimate, which may be unavailable or inaccurate before flight. A calm
 pre-arm estimate does not guarantee enough clearance for wind encountered later.
@@ -274,7 +275,7 @@ arming or takeoff (automatic fence enable) is not assessed by this check while
 disarmed. Passing this check does not guarantee sufficient turning or stopping
 room for RTL, or prevent every VTOL-transition overshoot.
 
-DAA uses one of ArduPilot's three shared auxiliary arming authorization slots.
+DAA uses one of Abyssal's three shared auxiliary arming authorization slots.
 Other scripts, including `arming-checks.lua`, also consume slots. If none is
 available, DAA fails to load and normal arming is rejected with
 `Too many auxiliary authorisers`. Before DAA's delayed startup completes,

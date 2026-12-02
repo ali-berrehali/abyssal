@@ -1,9 +1,10 @@
+// Copyright (C) 2026 Ali Berrehail
 /// @file	AP_MotorsHeli_Swash.h
 /// @brief	Swashplate Library for traditional heli
 #pragma once
 
 #include <AP_Common/AP_Common.h>
-#include <AP_Math/AP_Math.h>            // ArduPilot Mega Vector/Matrix math Library
+#include <AP_Math/AP_Math.h>            // Abyssal Mega Vector/Matrix math Library
 #include <AP_Param/AP_Param.h>
 #include <AP_Logger/AP_Logger_config.h>
 

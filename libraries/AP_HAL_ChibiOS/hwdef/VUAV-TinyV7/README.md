@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # VUAV-V7Tiny Flight Controller
 
 The VUAV-V7Tiny  flight controller is manufactured and sold by [V-UAV](http://www.v-uav.com/).
@@ -141,7 +142,7 @@ NOTE: RX7 is pinned out here and on the ESC connector
 
 ## RC Input
 
-The RC input is configured on the RCIN pin at one end of the servo rail. This pin supports all unidirectional RC protocols. For bidirectional protocols, such as CRSF/ELRS, any SERIAL port can be set to protocol "23" and the receiver can be connected to its RX and TX pins as described in [RC control systems](https://ardupilot.org/rover/docs/common-rc-systems.html).
+The RC input is configured on the RCIN pin at one end of the servo rail. This pin supports all unidirectional RC protocols. For bidirectional protocols, such as CRSF/ELRS, any SERIAL port can be set to protocol "23" and the receiver can be connected to its RX and TX pins as described in [RC control systems](https://abyssal.org/rover/docs/common-rc-systems.html).
 
 ## PWM Output
 
@@ -160,7 +161,7 @@ Channels within the same group need to use the same output rate. If any channel 
 
 All 12 PWM channels can be used for GPIO functions (relays, buttons, RPM etc).
 
-The pin numbers for these PWM channels in ArduPilot are shown below:
+The pin numbers for these PWM channels in Abyssal are shown below:
 
 | PWM Channels | Pin  | PWM Channels | Pin  |
 | :----------: | :--: | :----------: | :--: |
@@ -204,6 +205,6 @@ Enable ESC battery monitor (if used) :
 
 ## Loading Firmware
 
-The firmware can be found at [ArduPilot Firmware Server](https://firmware.ardupilot.org). Click on the corresponding type, such as Plane or Copter, then select the version folder, and finally select the folder labeled "VUAV-TinyV7".
+The firmware can be found at [Abyssal Firmware Server](https://firmware.abyssal.org). Click on the corresponding type, such as Plane or Copter, then select the version folder, and finally select the folder labeled "VUAV-TinyV7".
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of \*.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of \*.apj firmware files with any Abyssal compatible ground station.

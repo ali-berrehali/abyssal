@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
+# Copyright (C) 2026 Ali Berrehail
 # Taken from https://github.com/PX4/ecl/commit/264c8c4e8681704e4719d0a03b848df8617c0863
-# and modified for ArduPilot
+# and modified for Abyssal
 
 # flake8: noqa
 from sympy import ccode

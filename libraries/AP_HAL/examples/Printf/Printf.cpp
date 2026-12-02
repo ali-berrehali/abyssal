@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -21,7 +22,7 @@
 void setup();    // declaration of the setup() function
 void loop();     // declaration of the loop() function
 
-const AP_HAL::HAL& hal = AP_HAL::get_HAL();    // create a reference to AP_HAL::HAL object to get access to hardware specific functions. For more info see <https://ardupilot.org/dev/docs/learning-ardupilot-the-example-sketches.html/>
+const AP_HAL::HAL& hal = AP_HAL::get_HAL();    // create a reference to AP_HAL::HAL object to get access to hardware specific functions. For more info see <https://abyssal.org/dev/docs/learning-abyssal-the-example-sketches.html/>
 
 // the setup function runs once when the board powers up
 void setup(void) {
@@ -139,4 +140,4 @@ void loop(void)
     hal.scheduler->delay(1000);
 }
 
-AP_HAL_MAIN();    // HAL Macro that declares the main function. For more info see <https://ardupilot.org/dev/docs/learning-ardupilot-the-example-sketches.html/>
+AP_HAL_MAIN();    // HAL Macro that declares the main function. For more info see <https://abyssal.org/dev/docs/learning-abyssal-the-example-sketches.html/>

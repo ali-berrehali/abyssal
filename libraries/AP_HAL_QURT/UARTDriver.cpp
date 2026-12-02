@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 
 #include "interface.h"
 #include "UARTDriver.h"
@@ -210,7 +211,7 @@ void UARTDriver_Local::_begin(uint32_t b, uint16_t rxS, uint16_t txS)
         return;
     }
 
-    // QURT wants 420000 for CRSF, ArduPilot driver wants 416666
+    // QURT wants 420000 for CRSF, Abyssal driver wants 416666
     if (b == 416666) {
         b = 420000;
     }

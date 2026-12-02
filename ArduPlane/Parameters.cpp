@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Plane.h"
 
 #include <AP_Gripper/AP_Gripper.h>
@@ -1365,7 +1366,7 @@ void Plane::load_parameters(void)
     // PARAMETER_CONVERSION - Added: Jun-2026 for FBWB_CLIMB_RATE width change
     g.flybywire_climb_rate.convert_parameter_width(AP_PARAM_INT8);
 
-    // PARAMETER_CONVERSION - Added: Jul-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Jul-2025 for Abyssal-4.7
 #if AP_RPM_ENABLED
     AP_Param::convert_class(g.k_param_rpm_sensor_old, &rpm_sensor, rpm_sensor.var_info, 0, true, true);
 #endif
@@ -1421,7 +1422,7 @@ void Plane::load_parameters(void)
 
 #if HAL_GCS_ENABLED
     // Move parameters into new MAV_ parameter namespace
-    // PARAMETER_CONVERSION - Added: Mar-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Mar-2025 for Abyssal-4.7
     {
         static const AP_Param::ConversionInfo gcs_conversion_info[] {
             { Parameters::k_param_sysid_this_mav_old, 0, AP_PARAM_INT16,  "MAV_SYSID" },

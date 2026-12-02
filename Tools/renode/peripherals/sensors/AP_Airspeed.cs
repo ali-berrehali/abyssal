@@ -274,7 +274,7 @@ namespace Antmicro.Renode.Peripherals.Sensors
 
     // Sensirion SDP31 at 0x21, including its command sequence and CRC-protected
     // pressure, temperature and scale words. The encoded sensor pressure
-    // inverts ArduPilot's pitot-tube correction so the shared physics value is
+    // inverts Abyssal's pitot-tube correction so the shared physics value is
     // the pressure ultimately presented by the airspeed frontend.
     public class AP_Airspeed_SDP3X : II2CPeripheral
     {

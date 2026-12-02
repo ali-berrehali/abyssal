@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # TBS LUCID H7 V3 Flight Controller
 
 The TBS LUCID H7 V3 is a flight controller produced by [TBS](https://www.team-blacksheep.com/).
@@ -146,12 +147,12 @@ GPIO 82 controls the camera output to the connectors marked "CAM1" and "CAM2". S
 
 ## Loading Firmware
 
-Firmware for this board can be found on the ArduPilot firmware server in sub-folders labeled "TBS\_LUCID\_H7V3".
+Firmware for this board can be found on the Abyssal firmware server in sub-folders labeled "TBS\_LUCID\_H7V3".
 
 Initial firmware load can be done with DFU by plugging in USB with the
 bootloader button pressed. Then you should load the "with\_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 \*.apj firmware files.

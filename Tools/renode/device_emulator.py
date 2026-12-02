@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 # AP_FLAKE8_CLEAN
 '''Host-side emulated devices attached to Renode external buses.'''
 
@@ -89,7 +90,7 @@ def run_dronecan_airspeed(can_bus, node_id, run_seconds=None):
     node = dronecan.make_node(
         'mcast:%u' % can_bus, node_id=node_id, bitrate=1000000)
     node.mode = uavcan.protocol.NodeStatus().MODE_OPERATIONAL
-    node.node_info.name = b'org.ardupilot.renode.airspeed'
+    node.node_info.name = b'org.abyssal.renode.airspeed'
     running = True
 
     def stop(_signum, _frame):

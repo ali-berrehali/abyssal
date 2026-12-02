@@ -1,11 +1,12 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 
-# Ardupilot port to the esp32 series mcu
+# Abyssal port to the esp32 series mcu
 
 ## Building instructions
 
 0. Build currently tested on linux
-1. Checkout this branch [ardupilot](https://github.com/ardupilot/ardupilot/tree/master)
-2. Use this to install ardupilot requirements:
+1. Checkout this branch [abyssal](https://github.com/abyssal/abyssal/tree/master)
+2. Use this to install abyssal requirements:
 
 ```bash
 Tools/environment_install/install-prereqs-ubuntu.sh
@@ -28,7 +29,7 @@ sudo apt-get install python3 python3-pip python3-setuptools
 sudo pacman -S --needed gcc git make flex bison gperf python-pip cmake ninja ccache dfu-util libusb
 
 
-cd ardupilot
+cd abyssal
 git submodule update --init --recursive
 # ensure the idf exists in modules/esp_idf (supports pre-existing submodules and/or cloning it for you)
 ./Tools/scripts/esp32_get_idf.sh
@@ -44,7 +45,7 @@ cd ../../..
 4. Configure and run build:
 
 ```bash
-cd ardupilot
+cd abyssal
 ./waf configure
 ./waf configure --board=esp32buzz --debug
 [ or ./waf configure --board=esp32diy --debug ]
@@ -109,7 +110,7 @@ You can use your default build system (make or ninja) to build other esp-idf tar
 
 For example :
   source modules/esp_idf/export.sh
-  cd /home/buzz2/ardupilot/build/esp32buzz/esp-idf_build
+  cd /home/buzz2/abyssal/build/esp32buzz/esp-idf_build
   ninja flash
   ninja monitor
 
@@ -132,7 +133,7 @@ For flashing from another machine you need the following files:
 
 ```text
 build/<board>/esp-idf_build/bootloader/bootloader.bin
-build/<board>/esp-idf_build/ardupilot.bin
+build/<board>/esp-idf_build/abyssal.bin
 build/<board>/esp-idf_build/partition_table/partition-table.bin
 ```
 
@@ -142,23 +143,23 @@ see `build/<board>/esp-idf_build/flash_project_args` (after building) for hints 
 OLD
 
 Alternatively, the "./waf plane' build outputs a python command that you can cut-n-paste to flash... buzz found that but using that command with a slower baudrate of 921600 instead of its recommended 2000000 worked for him:
-cd ardupilot
+cd abyssal
 python ./modules/esp_idf/components/esptool_py/esptool/esptool.py --chip esp32 --port /dev/ttyUSB0 --baud 921600 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 80m --flash_size detect 0xf000 ./build/esp32buzz/idf-plane/ota_data_initial.bin 0x1000 ./build/esp32buzz/idf-plane/bootloader/bootloader.bin 0x20000 ./build/esp32buzz/idf-plane/arduplane.bin 0x8000 ./build/esp32buzz/idf-plane/partitions.bin
 
 ---
 
-## How is compiled Ardupilot on esp32
+## How is compiled Abyssal on esp32
 
 The ESP-IDF os is compiled as a library to the project.
 
 First waf configure the esp-idf cmake and run a target to get all esp-idf includes.
 
-Waf compile all ardupilot parts in libardusub.a and libArduSub_libs.a (for example for subs, but similarly for planes, copter, rover).
+Waf compile all abyssal parts in libardusub.a and libArduSub_libs.a (for example for subs, but similarly for planes, copter, rover).
 
 Then waf execute the esp-idf cmake to compile esp-idf itself.
-And the cmake link the final ardupilot.elf against previous built libraries.
+And the cmake link the final abyssal.elf against previous built libraries.
 
-The ardupilot.elf contains all symbol. The cmake provide a stripped version as ardupilot.bin.
+The abyssal.elf contains all symbol. The cmake provide a stripped version as abyssal.bin.
 
 ## Test hardware
 
@@ -205,7 +206,7 @@ After flashing the esp32 , u can connect with a terminal app of your preference 
 
 ### Compass (using i2c)
 
-- u need to set the ardupilot params, and connected a GPS that has at least one i2c compass on it.. tested this with a HMC5883 and/or LIS3MDL
+- u need to set the abyssal params, and connected a GPS that has at least one i2c compass on it.. tested this with a HMC5883 and/or LIS3MDL
 
 COMPASS_ENABLE=1
 COMPASS_EXTERNAL=1
@@ -214,7 +215,7 @@ COMPASS_EXTERN3=1
 
 ### Analog input/s
 
-2nd column is the ardupilot _PIN number and matches what u specify in the third column of HAL_ESP32_ADC_PINS #define elsewhere :
+2nd column is the abyssal _PIN number and matches what u specify in the third column of HAL_ESP32_ADC_PINS #define elsewhere :
 
 if HAL_ESP32_ADC_PINS == HAL_ESP32_ADC_PINS_OPTION1:
 | ESP32   | AnalogIn  |
@@ -225,7 +226,7 @@ if HAL_ESP32_ADC_PINS == HAL_ESP32_ADC_PINS_OPTION1:
 | GPIO36  | 4         |
 | GND     | GND       |
 
-eg, set ardupilot params like this:
+eg, set abyssal params like this:
 RSSI_ANA_PIN  = 3  - and it will attempt to read the adc value on GPIO39 for rssi data
 BATT_CURR_PIN = 2  - and it will attempt to read the adc value on GPIO34 for battery current
 BATT_VOLT_PIN = 1  - and it will attempt to read the adc value on GPIO35 for  battery voltage
@@ -240,7 +241,7 @@ if HAL_ESP32_ADC_PINS == HAL_ESP32_ADC_PINS_OPTION2:
 | GPIO36  | 36         |
 | GND     | GND        |
 
-eg, set ardupilot params like this:
+eg, set abyssal params like this:
 RSSI_ANA_PIN =  39  - and it will attempt to read the adc value on GPIO39 for rssi data
 BATT_CURR_PIN = 34  - and it will attempt to read the adc value on GPIO34 for battery current
 BATT_VOLT_PIN = 35  - and it will attempt to read the adc value on GPIO35 for  battery voltage
@@ -257,7 +258,7 @@ ARSPD_PIN =     36  - and it will attempt to read the adc value on GPIO36 for an
 |  servo5       |PIN22|SERVO-OUT5| avail  |
 |  servo6       |PIN21|SERVO-OUT6| avail  |
 
-If you don't get any PWM output on any/some/one of the pins while ardupilot is running, be sure you have set all of these params:
+If you don't get any PWM output on any/some/one of the pins while abyssal is running, be sure you have set all of these params:
 //ail
 SERVO1_FUNCTION = 4
 // ele
@@ -321,9 +322,9 @@ Currently used debugger is called a 'TIAO USB Multi Protocol Adapter' which is a
 - [x] Scheduler and semaphores
 - [x] SPI driver
 - [x] WiFi driver ( connect with MissionPlanner or mavproxy on TCP to host: 192.168.4.1 and port: 5760 )
-- [x] Uart driver ( non-mavlink console messages and ardupilot Serial0 with mavlink or gps )
+- [x] Uart driver ( non-mavlink console messages and abyssal Serial0 with mavlink or gps )
 - [X] RCIN driver ( PPMSUM INPUT on GPIO4 )
-- [X] GPS testing/integration ( Serial ublox GPS, as ardupilot SERIAL0 on RX2/TX2 aka GPIO16 and GPIO17 )
+- [X] GPS testing/integration ( Serial ublox GPS, as abyssal SERIAL0 on RX2/TX2 aka GPIO16 and GPIO17 )
 - [X] PWM output driver
 - [x] RCOUT driver ( 4 channels working right now)
 - [x] I2C driver
@@ -336,7 +337,7 @@ Currently used debugger is called a 'TIAO USB Multi Protocol Adapter' which is a
 - [x] parameter storage in a esp32 flash partition area
 - [x] Custom boards build
 - [x] Performance optimization
-- [x] SdCard mounts but ardupilot logging to SD does not
+- [x] SdCard mounts but abyssal logging to SD does not
 - [x] waf can upload to your board with --upload now
 - [X] PWM output driver works, but it appears that throttle suppression when disarmed does not.
 - [X] AnalogIn driver - partial progress not really tested or documented
@@ -401,7 +402,7 @@ ctrl-c to exit gdb
 parttool.py --partition-table-file partitions.csv get_partition_info --partition-name storage
 >0x3e0000 0x20000
 
-# Then backup ardupilot storage area (its a partition, see partitions.csv) to a file on disk
+# Then backup abyssal storage area (its a partition, see partitions.csv) to a file on disk
 
 esptool.py read_flash 0x3e0000 0x20000 storage.bin
 

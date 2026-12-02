@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 """Check Copter system-ID upgrades using persistent EEPROM fixtures.
 
 Run after ./waf copter:
@@ -48,7 +49,7 @@ class MAVLinkParamUpgradeTestSuite(TestParamUpgradeTestSuite):
         self.expected = dict(zip(('MAV_SYSID', 'MAV_GCS_SYSID', 'MAV_GCS_SYSID_HI'), expected))
         self.instance = instance
 
-    def adjust_ardupilot_port(self, port):
+    def adjust_abyssal_port(self, port):
         return port + 10 * self.instance
 
     def sysid_thismav(self):

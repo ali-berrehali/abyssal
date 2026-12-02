@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -105,7 +106,7 @@ void Siyi_ZT30::handle_message(const PackedMessage<GimbalAttitudeRequest> &reque
 
 void Siyi_ZT30::handle_message(const PackedMessage<ExternalAttitude> &request)
 {
-    // MAVProxy and the ArduPilot driver both request an ACK but the
+    // MAVProxy and the Abyssal driver both request an ACK but the
     // cameras don't seem to supply it.
 
     // if (request.ctrl & 0x1) {
@@ -115,7 +116,7 @@ void Siyi_ZT30::handle_message(const PackedMessage<ExternalAttitude> &request)
 
 void Siyi_ZT30::handle_message(const PackedMessage<SetCameraImageType> &request)
 {
-    // MAVProxy and the ArduPilot driver both request an ACK but the
+    // MAVProxy and the Abyssal driver both request an ACK but the
     // cameras don't seem to supply it.
 
     // if (request.ctrl & 0x1) {
@@ -125,7 +126,7 @@ void Siyi_ZT30::handle_message(const PackedMessage<SetCameraImageType> &request)
 
 void Siyi_ZT30::handle_message(const PackedMessage<Photo> &request)
 {
-    // MAVProxy and the ArduPilot driver both request an ACK but the
+    // MAVProxy and the Abyssal driver both request an ACK but the
     // cameras don't seem to supply it.
 
     // if (request.ctrl & 0x1) {
@@ -135,7 +136,7 @@ void Siyi_ZT30::handle_message(const PackedMessage<Photo> &request)
 
 void Siyi_ZT30::handle_message(const PackedMessage<AcquireGimbalConfigInfo> &request)
 {
-    // MAVProxy and the ArduPilot driver both request an ACK but the
+    // MAVProxy and the Abyssal driver both request an ACK but the
     // cameras don't seem to supply it.
 
     // if (request.ctrl & 0x1) {
@@ -145,7 +146,7 @@ void Siyi_ZT30::handle_message(const PackedMessage<AcquireGimbalConfigInfo> &req
 
 void Siyi_ZT30::handle_message(const PackedMessage<GimbalRotation> &request)
 {
-    // the ArduPilot driver assumes that 100% is 90 deg/s
+    // the Abyssal driver assumes that 100% is 90 deg/s
     const float max_demanded_yaw_rate_rad = radians(90);
     const float max_demanded_pitch_rate_rad = radians(90);
 
@@ -174,7 +175,7 @@ void Siyi_ZT30::handle_message(const PackedMessage<GimbalRotation> &request)
     };
     gimbal.set_demanded_rates(demanded_rates);
 
-    // MAVProxy and the ArduPilot driver both request an ACK but the
+    // MAVProxy and the Abyssal driver both request an ACK but the
     // cameras don't seem to supply it.
 
     // if (request.ctrl & 0x1) {
@@ -184,7 +185,7 @@ void Siyi_ZT30::handle_message(const PackedMessage<GimbalRotation> &request)
 
 void Siyi_ZT30::handle_message(const PackedMessage<PositionData> &request)
 {
-    // MAVProxy and the ArduPilot driver both request an ACK but the
+    // MAVProxy and the Abyssal driver both request an ACK but the
     // cameras don't seem to supply it.
 
     // if (request.ctrl & 0x1) {

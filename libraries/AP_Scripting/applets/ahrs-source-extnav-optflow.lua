@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- switches between AHRS/EKF sources based on the pilot's source selection switch or using an automatic source selection algorithm
 -- this script is intended to help vehicles automatically switch between ExternalNav and optical flow
 --
@@ -215,7 +216,7 @@ function update()
   if rc_ekfsrc_pos_changed then                 -- check for changes in source switch position
     auto_switch = false                         -- disable auto switching of source
     if source_prev ~= rc_ekfsrc_pos then        -- check if switch position does not match source (there is a one-to-one mapping of switch position to source)
-      source_prev = rc_ekfsrc_pos                -- record what source should now be (changed by ArduPilot vehicle code)
+      source_prev = rc_ekfsrc_pos                -- record what source should now be (changed by Abyssal vehicle code)
       gcs:send_text(MAV_SEVERITY.INFO, "Pilot switched to Source " .. string.format("%d", source_prev+1))
     else
       gcs:send_text(MAV_SEVERITY.INFO, "Pilot switched but already Source " .. string.format("%d", source_prev+1))

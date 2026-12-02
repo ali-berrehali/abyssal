@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Flywoo GOKU GN 745 40A/45A AIO
 
 [Flywoo store](https://flywoo.net/products/goku-gn745-45a-aio-bl_32-mpu6000-v3)
@@ -131,12 +132,12 @@ The board includes a NeoPixel LED pad.
 
 ## Loading Firmware
 
-Firmware for this board can be found on the [ArduPilot firmware server](https://firmware.ardupilot.org), in folders labeled "FlywooF745".
+Firmware for this board can be found on the [Abyssal firmware server](https://firmware.abyssal.org), in folders labeled "FlywooF745".
 
 Initial firmware load can be done with DFU by plugging in USB with the
 bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

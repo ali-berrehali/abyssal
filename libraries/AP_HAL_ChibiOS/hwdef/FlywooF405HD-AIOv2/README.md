@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # GOKU F405 HD 1-2S AIO v2 w/ built-in ELRS 2.4g RX
 
 [Flywoo store](https://flywoo.net/products/goku-f405-hd-1-2s-elrs-aio-v2)
@@ -72,8 +73,8 @@ to use DShot. PWM 1-4 support bidirectional dshot.
 
 > **Note:** for users migrating from BetaflightX quads, the first four outputs M1-M4 have been configured for use with existing motor wiring using these default parameters:
 
-- [FRAME_CLASS](https://ardupilot.org/copter/docs/parameters.html#frame-class-frame-class) = 1 (Quad)
-- [FRAME_TYPE](https://ardupilot.org/copter/docs/parameters.html#frame-type-frame-type-x-v-etc) = 12 (BetaFlightX)
+- [FRAME_CLASS](https://abyssal.org/copter/docs/parameters.html#frame-class-frame-class) = 1 (Quad)
+- [FRAME_TYPE](https://abyssal.org/copter/docs/parameters.html#frame-type-frame-type-x-v-etc) = 12 (BetaFlightX)
 
 ## Battery Monitoring
 
@@ -100,7 +101,7 @@ The board includes a NeoPixel LED pad.
 
 ## 9V/VTX Electronic Switch
 
-9V/VTX state can be controlled using ArduPilot Relay, GPIO pin 81.
+9V/VTX state can be controlled using Abyssal Relay, GPIO pin 81.
 
 ## Loading Firmware
 
@@ -109,5 +110,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

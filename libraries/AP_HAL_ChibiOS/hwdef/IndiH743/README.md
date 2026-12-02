@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # IndiH743 Flight Controller
 
 The IndiH743 is an STM32H743 flight controller produced by [8OL Robotics](https://www.8olrobotics.com).
@@ -198,7 +199,7 @@ SERIAL9 is a second USB CDC endpoint on the same physical USB connector, not a s
 
 ## RC Input
 
-RC input is on UART4 by default. It supports all serial RC protocols except PPM. See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html).
+RC input is on UART4 by default. It supports all serial RC protocols except PPM. See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html).
 
 - SBUS/DSM/SRXL: UART4 RX (protocol detection handles SBUS inversion)
 - FPort: connect to TX4; `SERIAL4_OPTIONS` = 7 (or RX4 with `SERIAL4_OPTIONS` = 15)
@@ -263,15 +264,15 @@ No builtin compass. Use an external compass on I2C1 or the GPS connector (I2C2).
 
 ## CAN
 
-One CAN port (see Pinout). Disabled by default; set `CAN_P1_DRIVER` = 1 to enable. See [CAN bus setup](https://ardupilot.org/copter/docs/common-canbus-setup-advanced.html).
+One CAN port (see Pinout). Disabled by default; set `CAN_P1_DRIVER` = 1 to enable. See [CAN bus setup](https://abyssal.org/copter/docs/common-canbus-setup-advanced.html).
 
 ## Loading Firmware
 
-Firmware for the IndiH743 is available from the [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the `IndiH743` target.
+Firmware for the IndiH743 is available from the [Abyssal Firmware Server](https://firmware.abyssal.org) under the `IndiH743` target.
 
-The board ships with ArduPilot firmware and an ArduPilot-compatible bootloader. Update firmware with `*.apj` files from any ArduPilot-compatible ground station (Mission Planner, QGroundControl, etc.), or from microSD (see [Loading Firmware via SD Card](https://ardupilot.org/copter/docs/common-install-sdcard.html)).
+The board ships with Abyssal firmware and an Abyssal-compatible bootloader. Update firmware with `*.apj` files from any Abyssal-compatible ground station (Mission Planner, QGroundControl, etc.), or from microSD (see [Loading Firmware via SD Card](https://abyssal.org/copter/docs/common-install-sdcard.html)).
 
-The board is expected to support Betaflight and PX4. After loading another firmware, restore ArduPilot via DFU:
+The board is expected to support Betaflight and PX4. After loading another firmware, restore Abyssal via DFU:
 
 1. Hold the DFU button (shown on the front pinout) while powering up / connecting USB.
 2. Use [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) to load the `*_with_bl.hex` file (bootloader + firmware).

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 
 #include <stdio.h>
 #include <stdint.h>
@@ -33,7 +34,7 @@ static bool obd_connected;
 static struct sockaddr_in gcs_addr;
 static struct sockaddr_in obd_addr;
 
-#define SO_NAME "ArduPilot.so"
+#define SO_NAME "Abyssal.so"
 
 // setup for mavlink to localhost
 #define MAVLINK_UDP_LOCALHOST 1

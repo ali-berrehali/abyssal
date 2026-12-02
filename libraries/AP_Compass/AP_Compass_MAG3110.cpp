@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -34,7 +35,7 @@ EN:
     This is a device, wooden to the waist. But of all these shortcomings, its sole and basic virtue arises:
     * He will never comes buggy or clevers.
     
-    And since we do not need much from a magnetometer and it is required to calibrate the Ardupilot itself, the device
+    And since we do not need much from a magnetometer and it is required to calibrate the Abyssal itself, the device
     appears in a completely new light - as a reliable info "north is there." What we really need.
 
 RUS:

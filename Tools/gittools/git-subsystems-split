@@ -3,7 +3,7 @@
 '''
 git subsystems-split [OPTIONS]
 
-ArduPilot's git extension.
+Abyssal's git extension.
 
 Make each commit touch a single subsystem (vehicles, libraries and tooling
 directories), the way Tools/scripts/check_branch_conventions.py requires.  The

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # flake8: noqa
 
 
@@ -73,7 +74,7 @@ known_units = {
              'cs'      : 'centiseconds'          ,
              'ms'      : 'milliseconds'          ,
              'us'      : 'microseconds'          ,
-             'PWM'     : 'PWM in microseconds'   , # should be microseconds, this is NOT a SI unit, but follows https://github.com/ArduPilot/ardupilot/pull/5538#issuecomment-271943061
+             'PWM'     : 'PWM in microseconds'   , # should be microseconds, this is NOT a SI unit, but follows https://github.com/Abyssal/abyssal/pull/5538#issuecomment-271943061
              'Hz'      : 'hertz'                 ,
              'kHz'     : 'kilohertz'             ,
              '1/s'     : 'per second'            , # Not SI but in some situations more user-friendly than hertz

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # BrainFPV RADIX 2 HD Flight Controller
 
 The BrainFPV RADIX 2 HD is a flight controller primarily intended for
@@ -92,9 +93,9 @@ file format. There are several ways of obtaining the firmware file, as explained
 Once you have obtained the file, copy it to the USB drive that appears when connecting
 the RADIX 2 HD to your computer when it is in bootloader mode (hold the BOOT button and
 release when connecting to USB). Once it finishes copying, safely remove the drive.
-At this point the RADIX 2 HD will reboot and run the ArduPilot firmware.
+At this point the RADIX 2 HD will reboot and run the Abyssal firmware.
 
-Note: When using ArduPilot, it is necessary to have a microSD card inserted, without it
+Note: When using Abyssal, it is necessary to have a microSD card inserted, without it
 the firmware won't run.
 
 ### Option 1: Download the Firmware File the BrainFPV Website
@@ -102,9 +103,9 @@ the firmware won't run.
 The easiest way to get firmware files for your RADIX 2 HD is to download them from the
 BrainFPV website. You can do so [here](https://www.brainfpv.com/firmware).
 
-### Option 2: Download the Firmware From the ArduPilot Build Server
+### Option 2: Download the Firmware From the Abyssal Build Server
 
-Download the ELF file from the [ArduPilot Build Server](https://firmware.ardupilot.org/).
+Download the ELF file from the [Abyssal Build Server](https://firmware.abyssal.org/).
 Make sure you download the file for the "RADIX2HD" target. For example, the ELF file for ArduCopter
 is called "arducopter.elf".
 
@@ -130,7 +131,7 @@ file to a "arducopter.bin" file that can be used with the RADIX 2 HD:
 
 ### Option 3: Compile the Firmware Yourself
 
-If you have a working [ArduPilot build environment](https://ardupilot.org/dev/docs/building-the-code.html),
+If you have a working [Abyssal build environment](https://abyssal.org/dev/docs/building-the-code.html),
 you can compile the firmware yourself and then convert it to the format needed by the BrainFPV
 bootloader. You will also need the [BrainFPV Firmware Packer](https://github.com/BrainFPV/brainfpv_fw_packer)
 to do so. Install it using the "pip install" command shown above.

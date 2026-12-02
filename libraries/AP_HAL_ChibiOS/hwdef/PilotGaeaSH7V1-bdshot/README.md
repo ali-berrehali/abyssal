@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # PilotGaeaSH7V1-bdshot Flight Controller
 
 The PilotGaeaSH7V1-bdshot is a flight controller designed and produced by PilotGaea.
@@ -45,7 +46,7 @@ The PilotGaeaSH7V1-bdshot supports 3-8s Li battery input. It has 2 ways of BEC, 
 
 The UARTs are marked RXn and TXn in the above pinouts. The RXn pin is the receive pin for UARTn. The TXn pin is the transmit pin for UARTn.
 
-| ArduPilot Serial | Hardware UART | Default Function | DMA Support |
+| Abyssal Serial | Hardware UART | Default Function | DMA Support |
 | :--- | :--- | :--- | :--- |
 | SERIAL0 | OTG1 | USB | No |
 | SERIAL1 | UART7(CTS/RTS) | Telem 1 | Yes |
@@ -152,7 +153,7 @@ If you are flashing this board for the first time or recovering from a corrupted
 
 1. Connect the USB cable to your PC while holding down the physical **bootloader button**.
 2. Use a DFU loading tool (such as **STM32CubeProgrammer** or **Betaflight Configurator**) to load the `PilotGaeaSH7V1-bdshot_with_bl.hex` file.
-3. Once the flashing process is complete, the board will reboot into ArduPilot.
+3. Once the flashing process is complete, the board will reboot into Abyssal.
 
 ### Firmware Updates
 

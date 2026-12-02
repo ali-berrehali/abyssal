@@ -1,4 +1,4 @@
-// Physics-driven IST8310 compass model for the ArduPilot I2C backend.
+// Physics-driven IST8310 compass model for the Abyssal I2C backend.
 using System;
 using Antmicro.Renode.Core;
 using Antmicro.Renode.Peripherals.Miscellaneous;

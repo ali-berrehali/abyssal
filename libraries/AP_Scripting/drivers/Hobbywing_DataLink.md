@@ -1,9 +1,10 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # HobbyWing ESC DataLink Driver
 
 [Hobbywing Datalink v2](https://www.hobbywing.com/en/products/datalinkv2273)
 
 This driver implements support the HobbyWing DataLink for HobbyWing
-ESCs connected via a UART to an ArduPilot serial port. It supports up
+ESCs connected via a UART to an Abyssal serial port. It supports up
 to 8 ESCs.
 
 ## Parameters
@@ -27,9 +28,9 @@ example on quadplanes. Set to zero for no offset.
 
 ## Hardware Setup
 
-Connect the TX1 pin on the DataLink V2 to a RX pin on an ArduPilot
+Connect the TX1 pin on the DataLink V2 to a RX pin on an Abyssal
 serial port and the GND pin on the DataLink V2 to the GND pin on the
-ArduPilot UART.
+Abyssal UART.
 
 Connect your ESCs into the 8 ESC connectors marked D1 to D8.
 

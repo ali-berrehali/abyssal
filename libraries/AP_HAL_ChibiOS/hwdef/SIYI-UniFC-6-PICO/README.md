@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SIYI UniFC 6 PICO Flight Controller
 
 The SIYI UniFC 6 PICO flight controller is sold by a range of
@@ -170,9 +171,9 @@ Unless noted otherwise all connectors are JST GH
 ## RC Input
 
 RC input is configured on the RCIN pin, at one end of the PWM IO connector,
-and supports all ArduPilot uni-directional protocols. For bi-directional
+and supports all Abyssal uni-directional protocols. For bi-directional
 protocols, such as CRSF/ELRS,  a full UART will need to be used.
-See [RC Systems](https://ardupilot.org/copter/docs/common-rc-systems.html)
+See [RC Systems](https://abyssal.org/copter/docs/common-rc-systems.html)
 for setup and connection information.
 
 ## PWM Output
@@ -218,7 +219,7 @@ and an externally mounted compass is used to avoid power/motor interference.
 
 The 14 PWM ports can be used as GPIOs (relays, buttons, RPM etc).
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - PWM1 50
 - PWM2 51
@@ -250,10 +251,10 @@ BRD_HEAT_TARG parameter, which is in degrees C.
 ## Loading Firmware
 
 Firmware for the SIYI UniFC 6 PICO is available from
-[ArduPilot Firmware Server](https://firmware.ardupilot.org) in folders marked "SIYI-UniFC-6-Pico".
+[Abyssal Firmware Server](https://firmware.abyssal.org) in folders marked "SIYI-UniFC-6-Pico".
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.
 
 The board also supports DFU (Device Firmware Upgrade) mode for

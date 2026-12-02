@@ -4,10 +4,11 @@
  *  Created on: Aug 19, 2017
  *      Author: Mark Whitehorn
  *
- * method sbus1_out was ported from ardupilot/modules/PX4Firmware/src/lib/rc/sbus.c
+ * method sbus1_out was ported from abyssal/modules/PX4Firmware/src/lib/rc/sbus.c
  * which has the following license:
  *
  *   Copyright (c) 2012-2014 PX4 Development Team. All rights reserved.
+// Copyright (C) 2026 Ali Berrehail
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions

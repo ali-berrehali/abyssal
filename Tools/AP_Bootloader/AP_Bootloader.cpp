@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -13,7 +14,7 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  ArduPilot bootloader. This implements the same protocol originally
+  Abyssal bootloader. This implements the same protocol originally
   developed for PX4, but builds on top of the ChibiOS HAL
 
   It does not use the full AP_HAL API in order to keep the firmware

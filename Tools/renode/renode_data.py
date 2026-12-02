@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
-"""Download and cache binary data used by the ArduPilot Renode models."""
+"""Download and cache binary data used by the Abyssal Renode models."""
 
 import hashlib
 import os
@@ -12,7 +13,7 @@ import urllib.request
 
 from pathlib import Path
 
-DATA_DOWNLOAD_BASE = 'https://firmware.ardupilot.org/Tools/Renode/data/'
+DATA_DOWNLOAD_BASE = 'https://firmware.abyssal.org/Tools/Renode/data/'
 DATA_FILES = {
     'SVD/STM32F103.svd.gz': {
         'size': 32649,
@@ -117,8 +118,8 @@ def default_cache():
         return Path(configured).expanduser()
     root = os.environ.get('XDG_CACHE_HOME')
     if root:
-        return Path(root).expanduser() / 'ardupilot' / 'renode' / 'data'
-    return Path.home() / '.cache' / 'ardupilot' / 'renode' / 'data'
+        return Path(root).expanduser() / 'abyssal' / 'renode' / 'data'
+    return Path.home() / '.cache' / 'abyssal' / 'renode' / 'data'
 
 
 def cache_path(cache=None):

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 
 # Accton Godwit G-A1
 
@@ -80,7 +81,7 @@ INS_ENABLE_MASK bits follow the IMU probe order, and a bit is only used by a pro
 
 ## PWM Output
 
-PWM M1-M8 (IO Main PWM), A1-A8(FMU PWM). All these 16 support normal PWM output formats. FMU PWM A1-A6 can support DShot and B-Directional DShot. DShot on M1-M8 (IO Main PWM) requires [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. A1-A8(FMU PWM) are grouped as:
+PWM M1-M8 (IO Main PWM), A1-A8(FMU PWM). All these 16 support normal PWM output formats. FMU PWM A1-A6 can support DShot and B-Directional DShot. DShot on M1-M8 (IO Main PWM) requires [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. A1-A8(FMU PWM) are grouped as:
 
 - Group 1: A1, A2, A3, A4
 - Group 2: A5, A6
@@ -115,7 +116,7 @@ All 8 IO and 8 FMU PWM outputs can be used as GPIOs (relays, buttons, RPM etc). 
 
 Connect the handheld remote control to monitor and control drones in flight. The airborne end of the radio system should be connected to the TELEM1/TELEM2/TELEM3 interface.
 
-For DSM/SBUS receivers, connect them to the DSM/SBUS interface which provides dedicated 3.3V and 5V power pins respectively, and check above "Pinout" for detailed pin definition. PPM receivers should be connected to the PPM interface. For other protocols a UART is required to be used, refer to the [Ardupilot Radio Control System documentation](https://ardupilot.org/copter/docs/common-rc-systems.html#common-rc-systems) for details.
+For DSM/SBUS receivers, connect them to the DSM/SBUS interface which provides dedicated 3.3V and 5V power pins respectively, and check above "Pinout" for detailed pin definition. PPM receivers should be connected to the PPM interface. For other protocols a UART is required to be used, refer to the [Abyssal Radio Control System documentation](https://abyssal.org/copter/docs/common-rc-systems.html#common-rc-systems) for details.
 
 ![G-A1 Radio](radio.png "G-A1 Radio")
 
@@ -129,7 +130,7 @@ The Godwit G-A1 has a built-in compass. Due to potential interference, the autop
 
 This universal controller features a CAN PMU module that supports 3 to 14s lithium batteries. To ensure proper connection, attach the module’s 6-pin connector to the flight control Power C1 and/or Power C2 interface.
 
-When running Ardupilot, the universal controller operates as a plug-and-play device, requiring no further configuration.
+When running Abyssal, the universal controller operates as a plug-and-play device, requiring no further configuration.
 
 This universal controller does not provide power to the servos. To power them, an external BEC must be connected to the positive and negative terminals of any A1-A8 or M1-M8 port.
 
@@ -151,9 +152,9 @@ The SD card is NOT included in the package, you need to prepare the SD card and 
 
 ## Firmware
 
-The autopilot is shipped with ArduPilot firmware.  
+The autopilot is shipped with Abyssal firmware.  
 
-To upgrade firmware use any ArduPilot GCS.  Firmware for the Godwit G-A1 is located in folders labeled "**AcctonGodwit_GA1**" in [Ardupilot firmware server](https://firmware.ardupilot.org/)
+To upgrade firmware use any Abyssal GCS.  Firmware for the Godwit G-A1 is located in folders labeled "**AcctonGodwit_GA1**" in [Abyssal firmware server](https://firmware.abyssal.org/)
 
 ## More Information and Support
 

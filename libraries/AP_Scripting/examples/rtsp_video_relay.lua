@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
    RTSP Video Relay example
 
@@ -409,7 +410,7 @@ local function cam_update()
             cam_state='OPTIONS'
             cseq_cam=1
             last_options_send = now
-            rtsp_send(cam_rtsp,'OPTIONS',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: ArduPilot-Lua'})
+            rtsp_send(cam_rtsp,'OPTIONS',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: Abyssal-Lua'})
             cseq_cam=cseq_cam+1
          else
             dbg(1,'Cam connect failed')
@@ -429,16 +430,16 @@ local function cam_update()
       if m.kind=='rtsp' then
          if m.code == 200 then
             if cam_state=='OPTIONS' then
-               rtsp_send(cam_rtsp,'DESCRIBE',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: ArduPilot-Lua','Accept: application/sdp'})
+               rtsp_send(cam_rtsp,'DESCRIBE',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: Abyssal-Lua','Accept: application/sdp'})
                cseq_cam=cseq_cam+1
                cam_state='DESCRIBE'
             elseif cam_state=='DESCRIBE' then
-               rtsp_send(cam_rtsp,'SETUP',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: ArduPilot-Lua','Transport: RTP/AVP/TCP;unicast;interleaved=0-1'})
+               rtsp_send(cam_rtsp,'SETUP',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: Abyssal-Lua','Transport: RTP/AVP/TCP;unicast;interleaved=0-1'})
                cseq_cam=cseq_cam+1
                cam_state='SETUP'
             elseif cam_state=='SETUP' then
                local sess = (m.headers and m.headers['session']) and m.headers['session']:match('([^;]+)') or nil; if sess then cam_session=sess end
-               rtsp_send(cam_rtsp,'PLAY',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: ArduPilot-Lua', cam_session and ('Session: '..cam_session) or ''})
+               rtsp_send(cam_rtsp,'PLAY',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: Abyssal-Lua', cam_session and ('Session: '..cam_session) or ''})
                cseq_cam=cseq_cam+1
                cam_state='PLAY'
             elseif cam_state=='PLAY' then
@@ -477,7 +478,7 @@ local function cam_update()
    end
 
    if cam_state=='STREAMING' and (now - last_ka_cam > 25000) then
-       rtsp_send(cam_rtsp,'GET_PARAMETER',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: ArduPilot-Lua', cam_session and ('Session: '..cam_session) or ''})
+       rtsp_send(cam_rtsp,'GET_PARAMETER',cam_uri(),cseq_cam,{cam_auth(),'User-Agent: Abyssal-Lua', cam_session and ('Session: '..cam_session) or ''})
        cseq_cam=cseq_cam+1
        last_ka_cam=now
    end
@@ -547,7 +548,7 @@ local function mtx_update()
             mtx_state='ANNOUNCE'
             cseq_mtx=1
             local sdp = announce_sdp_h264()
-            rtsp_send(mtx_rtsp,'ANNOUNCE',mtx_uri_base(),cseq_mtx,{mtx_auth(),'User-Agent: ArduPilot-Lua'}, sdp)
+            rtsp_send(mtx_rtsp,'ANNOUNCE',mtx_uri_base(),cseq_mtx,{mtx_auth(),'User-Agent: Abyssal-Lua'}, sdp)
             cseq_mtx=cseq_mtx+1
          else
             dbg(1,'MediaMTX connect failed')
@@ -571,12 +572,12 @@ local function mtx_update()
          if m.code == 200 then
             if mtx_state=='ANNOUNCE' then
                local track = mtx_uri_base()..'/trackID=0'
-               rtsp_send(mtx_rtsp,'SETUP',track,cseq_mtx,{mtx_auth(),'User-Agent: ArduPilot-Lua','Transport: RTP/AVP/TCP;unicast;interleaved=0-1;mode=record'})
+               rtsp_send(mtx_rtsp,'SETUP',track,cseq_mtx,{mtx_auth(),'User-Agent: Abyssal-Lua','Transport: RTP/AVP/TCP;unicast;interleaved=0-1;mode=record'})
                cseq_mtx=cseq_mtx+1
                mtx_state='SETUP'
             elseif mtx_state=='SETUP' then
                local sess = (m.headers and m.headers['session']) and m.headers['session']:match('([^;]+)') or nil; if sess then mtx_session=sess end
-               rtsp_send(mtx_rtsp,'RECORD',mtx_uri_base(),cseq_mtx,{mtx_auth(),'User-Agent: ArduPilot-Lua', mtx_session and ('Session: '..mtx_session) or ''}); cseq_mtx=cseq_mtx+1; mtx_state='RECORD'
+               rtsp_send(mtx_rtsp,'RECORD',mtx_uri_base(),cseq_mtx,{mtx_auth(),'User-Agent: Abyssal-Lua', mtx_session and ('Session: '..mtx_session) or ''}); cseq_mtx=cseq_mtx+1; mtx_state='RECORD'
             elseif mtx_state=='RECORD' then
                dbg(1,'Publishing to MediaMTX (TCP interleaved)'); mtx_state='PUBLISHING'; last_ka_mtx=now
             end
@@ -585,7 +586,7 @@ local function mtx_update()
    end
 
    if mtx_state=='PUBLISHING' and (now - last_ka_mtx > 25000) then
-      rtsp_send(mtx_rtsp,'GET_PARAMETER',mtx_uri_base(),cseq_mtx,{mtx_auth(),'User-Agent: ArduPilot-Lua', mtx_session and ('Session: '..mtx_session) or ''}); cseq_mtx=cseq_mtx+1; last_ka_mtx=now
+      rtsp_send(mtx_rtsp,'GET_PARAMETER',mtx_uri_base(),cseq_mtx,{mtx_auth(),'User-Agent: Abyssal-Lua', mtx_session and ('Session: '..mtx_session) or ''}); cseq_mtx=cseq_mtx+1; last_ka_mtx=now
    end
 end
 

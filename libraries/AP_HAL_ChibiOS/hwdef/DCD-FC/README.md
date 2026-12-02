@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # DCD FC
 
 ## Introduction
@@ -207,7 +208,7 @@ The IMU heater target temperature is controlled by `BRD_HEAT_TARG`, with a defau
 
 ## PWM outputs
 
-| ArduPilot outputs | Board outputs | Timer group |
+| Abyssal outputs | Board outputs | Timer group |
 | --- | --- | --- |
 | 1-2 | I1-I2 | IO TIM2 |
 | 3-4 | I3-I4 | IO TIM4 |
@@ -222,7 +223,7 @@ Channels within the same group need to use the same output rate. If any channel 
 
 ## RC input
 
-Connect SBUS to S.B pin 4. PPM is not supported. To use CRSF/ELRS or other bi-directional RC protocols, connect the receiver to a full UART such as TLM3 (SERIAL5) and set `SERIAL5_PROTOCOL=23`. See [RC systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for details.
+Connect SBUS to S.B pin 4. PPM is not supported. To use CRSF/ELRS or other bi-directional RC protocols, connect the receiver to a full UART such as TLM3 (SERIAL5) and set `SERIAL5_PROTOCOL=23`. See [RC systems](https://abyssal.org/plane/docs/common-rc-systems.html) for details.
 
 ## GPIOs
 
@@ -255,11 +256,11 @@ The DCD FC has a built-in IST8310 compass. Due to potential interference, the au
 
 ## Firmware
 
-The firmware target is `DCD-FC`. After this board support is merged and builds are published, firmware will be available from the [ArduPilot firmware server](https://firmware.ardupilot.org).
+The firmware target is `DCD-FC`. After this board support is merged and builds are published, firmware will be available from the [Abyssal firmware server](https://firmware.abyssal.org).
 
 ## Loading firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.
 
 ## Other links
 

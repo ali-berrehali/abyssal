@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_CustomControl_config.h"
 
 #if AP_PLANE_CUSTOMCONTROL_EMPTY_ENABLED
@@ -46,7 +47,7 @@ void AP_CustomControl_Empty::update(void)
         reset();
     }
 
-    // ArduPilot main attitude controller already ran,
+    // Abyssal main attitude controller already ran,
     // we don't need to do anything else.
 
     uint32_t now = AP_HAL::millis();

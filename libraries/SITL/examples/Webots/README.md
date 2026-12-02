@@ -1,9 +1,10 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Using SITL with Webots
 
 [Webots](https://www.cyberbotics.com/#webots "Webots") is an open source robot simulator that provides a complete development environment to model, program and simulate robots. Thousands of institutions worldwide use it for R&D and teaching. Webots has been codeveloped by the Swiss Federal Institute of Technology in Lausanne, thoroughly tested, well documented and continuously maintained since 1996.
 
 This directory holds the C/C++ integration: `libraries/SITL/SIM_Webots.cpp` on the
-ArduPilot side, and the Webots controllers under `controllers/` on the simulator
+Abyssal side, and the Webots controllers under `controllers/` on the simulator
 side. (There is a separate Python integration under
 `libraries/SITL/examples/Webots_Python`, used by the `webots-python` model.)
 
@@ -17,7 +18,7 @@ Thrust = thrustConstants[0] * |omega| * omega
 Torque = torqueConstants[0] * |omega| * omega
 ```
 
-The controllers report those rotor speeds back to ArduPilot, which feeds them to
+The controllers report those rotor speeds back to Abyssal, which feeds them to
 AP_RPM's SITL backend, so RPM logging and the RPM-driven harmonic notch can be
 exercised. Webots cannot report a propeller's actual shaft speed, so these are
 estimates that follow the rotor's measured spin-up. See "Rotor model" below.
@@ -61,7 +62,7 @@ stand-in for the Webots C API, with `-Wall -Wextra -Werror`.
 2. press the "run" button
 3. run `./libraries/SITL/examples/Webots/run_quadX.sh`
 
-You can stop and re-run ArduPilot SITL without touching Webots: the controller
+You can stop and re-run Abyssal SITL without touching Webots: the controller
 waits for the next SITL to connect and puts the vehicle back where the world
 started it (this uses the robot's `supervisor TRUE`).  While no SITL is
 connected the simulation is paused, since it only advances in step with SITL.
@@ -125,8 +126,8 @@ Because thrust is quadratic in rotor speed, the controllers command
 omega = sqrt(throttle) * maxVelocity
 ```
 
-so that thrust is linear in ArduPilot's 0..1 output. The bundled `.parm` files
-therefore set `MOT_THST_EXPO 0`; raising it asks ArduPilot to compensate for a
+so that thrust is linear in Abyssal's 0..1 output. The bundled `.parm` files
+therefore set `MOT_THST_EXPO 0`; raising it asks Abyssal to compensate for a
 propeller curve the controller has already removed.
 
 The worlds are sized by `tests/migrate_worlds.py calibrate`, which picks

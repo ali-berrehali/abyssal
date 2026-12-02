@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
   wrapper around new for C++ to ensure we always get zero filled memory
  */
@@ -28,14 +29,14 @@
   -fno-exceptions if you ever call new without std::nothrow.
 
   To avoid this we define NEW_NOTHROW as new(std::nothrow) and use it
-  everywhere in ArduPilot, then we catch any missing cases with both
+  everywhere in Abyssal, then we catch any missing cases with both
   an internal error and with a check of the elf for the symbols we
   want to avoid
 */
 
 /*
   variant for new(std::nothrow), which is all that should be used in
-  ArduPilot
+  Abyssal
  */
 void * operator new(size_t size, std::nothrow_t const &nothrow)
 {
@@ -55,7 +56,7 @@ void * operator new[](size_t size, std::nothrow_t const &nothrow)
 
 /*
   These variants are for new without std::nothrow. We don't want to ever
-  use this from ArduPilot code
+  use this from Abyssal code
  */
 void * operator new(size_t size)
 {

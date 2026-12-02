@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
-'''In ArduPilot 4.7 the distance values were moved to float to
+'''In Abyssal 4.7 the distance values were moved to float to
 facilitate supporting rangefinders with more than 327m of range.
 
 The dataflash Replay log messages changes to support this.

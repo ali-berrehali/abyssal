@@ -40,11 +40,11 @@ define HAL_BATT_CURR_SCALE                0.0f
 
 
 # directories
-define HAL_BOARD_STORAGE_DIRECTORY "/home/ardupilot/ardupilot/storage"
-define HAL_BOARD_LOG_DIRECTORY "/home/ardupilot/ardupilot/logs"
-define HAL_BOARD_TERRAIN_DIRECTORY "/home/ardupilot/ardupilot/terrain"
-define HAL_PARAM_DEFAULTS_PATH "/home/ardupilot/ardupilot/ardupilot.parm"
-define SCRIPTING_DIRECTORY "/home/ardupilot/ardupilot/scripts"
+define HAL_BOARD_STORAGE_DIRECTORY "/home/abyssal/abyssal/storage"
+define HAL_BOARD_LOG_DIRECTORY "/home/abyssal/abyssal/logs"
+define HAL_BOARD_TERRAIN_DIRECTORY "/home/abyssal/abyssal/terrain"
+define HAL_PARAM_DEFAULTS_PATH "/home/abyssal/abyssal/abyssal.parm"
+define SCRIPTING_DIRECTORY "/home/abyssal/abyssal/scripts"
 
 # GPIO
 define HAL_LINUX_GPIO_SYSFS_ENABLED 1

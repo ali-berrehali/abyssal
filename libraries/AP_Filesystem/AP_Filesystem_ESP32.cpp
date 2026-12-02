@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -12,7 +13,7 @@
  */
 
 /*
-  ArduPilot filesystem interface for esp32 systems
+  Abyssal filesystem interface for esp32 systems
  */
 #include "AP_Filesystem.h"
 #include <AP_HAL/AP_HAL.h>
@@ -30,7 +31,7 @@ int AP_Filesystem_ESP32::open(const char *fname, int flags, bool allow_absolute_
 #if FSDEBUG
     printf("DO open %s \n", fname);
 #endif
-    // we automatically add O_CLOEXEC as we always want it for ArduPilot FS usage
+    // we automatically add O_CLOEXEC as we always want it for Abyssal FS usage
     return ::open(fname, flags | O_TRUNC | O_CLOEXEC, 0666);
 }
 

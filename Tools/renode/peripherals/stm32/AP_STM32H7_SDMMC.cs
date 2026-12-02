@@ -5,7 +5,7 @@
 // tags, so a data transfer set up through IDMA never moves a byte and
 // never raises DATAEND. ChibiOS's H7 SD driver uses IDMA exclusively -
 // it does not touch the FIFO - so the mount blocks forever and, on
-// ArduPilot, the vehicle never gets past sdcard_init(). (With no card
+// Abyssal, the vehicle never gets past sdcard_init(). (With no card
 // attached at all the driver hangs even earlier: sdc_lld_send_cmd_none
 // spins on CMDSENT, which the model only raises when a card answers.)
 //

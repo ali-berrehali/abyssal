@@ -1,4 +1,4 @@
-// Receiver and analyser for ArduPilot NMEA output.
+// Receiver and analyser for Abyssal NMEA output.
 using System;
 using System.Globalization;
 using System.Text;

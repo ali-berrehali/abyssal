@@ -1,4 +1,5 @@
-# FlySpark F4 - hwdef for ArduPilot / AP_HAL_ChibiOS
+<!-- Copyright (C) 2026 Ali Berrehail -->
+# FlySpark F4 - hwdef for Abyssal / AP_HAL_ChibiOS
 
 The **FlySpark F4** flight controller is sold by [FlySpark](https://flyspark.in/product/flyspark-f4-v1-flight-controller/)
 ![FlySpark F4 V1 Board](flyspark_f4_img.png "FlySpark")
@@ -11,7 +12,7 @@ The **FlySpark F4** flight controller is sold by [FlySpark](https://flyspark.in/
 - MAX7456 OSD chip
 - MicroSD card slot
 - USB-C port for firmware flashing and telemetry
-- 6 UART ports (UART1-UART6), UART4 is blocked is only for bluetooth which does not work with ArduPilot
+- 6 UART ports (UART1-UART6), UART4 is blocked is only for bluetooth which does not work with Abyssal
 - 8 PWM motor outputs (M1-M8)
 - I2C port
 - 5 V (3 A) and 9 V (3 A) regulated power outputs
@@ -39,7 +40,7 @@ The **FlySpark F4** flight controller is sold by [FlySpark](https://flyspark.in/
 | UART1 | TX1 / RX1 | DisplayPort |
 | UART2 | TX2 / RX2 | For RC. SBUS pins are inverted and connected directly to to RX2. |
 | UART3 | TX3 / RX3 | Spare |
-| UART4 | TX4 / RX4 | Bluetooth, NOT supported by ArduPilot |
+| UART4 | TX4 / RX4 | Bluetooth, NOT supported by Abyssal |
 | UART5 | TX5 / RX5 | ESC telemetry |
 | UART6 | TX6 / RX6 | GPS |
 | I2C | SDA / SCL pads | Magnetometer, Rangefinder, etc. |
@@ -69,7 +70,7 @@ The **FlySpark F4** flight controller is sold by [FlySpark](https://flyspark.in/
 
 ## RC Input
 
-RC input is provided for SBUS on the SBUS pads, or RX2/TX2 for other protocols, see the [ArduPilot RC documentation](https://ardupilot.org/plane/docs/common-rc-systems.html) for more information. Note FPort will work on SBUS inputs but not provide telemetry. To obtain FPort telem a bi-directional inverter will need to be used.
+RC input is provided for SBUS on the SBUS pads, or RX2/TX2 for other protocols, see the [Abyssal RC documentation](https://abyssal.org/plane/docs/common-rc-systems.html) for more information. Note FPort will work on SBUS inputs but not provide telemetry. To obtain FPort telem a bi-directional inverter will need to be used.
 SBUS pins are inverted and connected directly to to RX2.
 
 ---
@@ -111,7 +112,7 @@ Supports direct 3 S-6 S LiPo voltage measurement.
 ## Compass
 
 There is **no onboard compass**.
-ArduPilot automatically probes for **external I2C compasses** on I2C1.
+Abyssal automatically probes for **external I2C compasses** on I2C1.
 
 ---
 
@@ -138,9 +139,9 @@ Connect your receiver’s analog RSSI output to this pad to enable RSSI display 
 
 ## Loading Firmware
 
-Firmware can be downloaded from the [ArduPilot firmware server](https://firmware.ardupilot.org/), by going into the right vehicle directory/version and looking for "FlysparkF4".
+Firmware can be downloaded from the [Abyssal firmware server](https://firmware.abyssal.org/), by going into the right vehicle directory/version and looking for "FlysparkF4".
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "with_bl.hex" firmware, using your favorite DFU loading tool.
 
-    Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the *.apj firmware files.
+    Once the initial firmware is loaded you can update the firmware using any Abyssal ground station software. Updates should be done with the *.apj firmware files.
 ---

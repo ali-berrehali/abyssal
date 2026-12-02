@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -13,7 +14,7 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  simulator connector for ardupilot version of SilentWings
+  simulator connector for abyssal version of SilentWings
 */
 
 #include "SIM_config.h"
@@ -87,7 +88,7 @@ SilentWings::SilentWings(const char *frame_str) :
 void SilentWings::set_interface_ports(const char* address, const int port_in, const int port_out)
 {
     // Ignore the specified port_in.
-    // try to bind to a specific port so that if we restart ArduPilot
+    // try to bind to a specific port so that if we restart Abyssal
     // Gazebo keeps sending us packets. Not strictly necessary but
     // useful for debugging
     if (!sock.bind("127.0.0.1", _port_in)) {

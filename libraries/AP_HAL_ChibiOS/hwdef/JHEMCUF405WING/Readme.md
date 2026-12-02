@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # JHEMCUF405WING Flight Controller
 
 The JHEMCUF405WING is a flight controller produced by [JHEMCU](http://www.JHEMCU.com/).
@@ -47,7 +48,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 - SERIAL0 -> USB
 - SERIAL1 -> USART1 (Serial RC input) (DMA capable)
-- SERIAL2 -> USART2 (RX tied to inverted SBUS RC input, but can be used as normal UART if [BRD_ALT_CONFIG](https://ardupilot.org/copter/docs/parameters.html#brd-alt-config-alternative-hw-config) =1)
+- SERIAL2 -> USART2 (RX tied to inverted SBUS RC input, but can be used as normal UART if [BRD_ALT_CONFIG](https://abyssal.org/copter/docs/parameters.html#brd-alt-config-alternative-hw-config) =1)
 - SERIAL3 -> UART3 (GPS) (TX DMA capable)
 - SERIAL4 -> UART4 (MAVLink2) (TX DMA capable)
 - SERIAL5 -> UART5 (DisplayPort, available on HD VTX connector) (TX DMA capable)
@@ -55,27 +56,27 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 ## RC Input
 
-The SBUS pin, is passed by an inverter to RX2 (UART2 RX), which by default is mapped to a timer input instead of the UART, and can be used for all ArduPilot supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection. However, FPort, when connected in this manner, can provide RC without telemetry.
+The SBUS pin, is passed by an inverter to RX2 (UART2 RX), which by default is mapped to a timer input instead of the UART, and can be used for all Abyssal supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true UART connection. However, FPort, when connected in this manner, can provide RC without telemetry.
 
-To allow CRSF and embedded telemetry available in Fport, CRSF, and SRXL2 receivers, the UART1 should be used. With this option, [SERIAL1_PROTOCOL](https://ardupilot.org/copter/docs/parameters.html#serial1-protocol-telem1-protocol-selection) must be set to "23" (already set by default), and:
+To allow CRSF and embedded telemetry available in Fport, CRSF, and SRXL2 receivers, the UART1 should be used. With this option, [SERIAL1_PROTOCOL](https://abyssal.org/copter/docs/parameters.html#serial1-protocol-telem1-protocol-selection) must be set to "23" (already set by default), and:
 
 - PPM is not supported.
 
 - DSM/SRXL connects to the RX1  pin, but SBUS would still be connected to SBUS.
 
-- FPort requires connection to TX1 and RX1 via a bi-directional inverter. See [FPort receivers](https://ardupilot.org/copter/docs/common-FPort-receivers.html).
+- FPort requires connection to TX1 and RX1 via a bi-directional inverter. See [FPort receivers](https://abyssal.org/copter/docs/common-FPort-receivers.html).
 
-- CRSF also requires a TX1 connection, in addition to RX1 and automatically provides telemetry. ELRS is connected in the same way, but bit 13 of [RC_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#rc-options-rc-options) should be set.
+- CRSF also requires a TX1 connection, in addition to RX1 and automatically provides telemetry. ELRS is connected in the same way, but bit 13 of [RC_OPTIONS](https://abyssal.org/copter/docs/parameters.html#rc-options-rc-options) should be set.
 
-- SRXL2 requires a connection to TX1 and automatically provides telemetry.  Set [SERIAL1_OPTIONS](https://ardupilot.org/copter/docs/parameters.html#serial1-options-telem1-options) to "4".
+- SRXL2 requires a connection to TX1 and automatically provides telemetry.  Set [SERIAL1_OPTIONS](https://abyssal.org/copter/docs/parameters.html#serial1-options-telem1-options) to "4".
 
-> **Note:** UART1 is configured by default for serial receivers. You can also have more than one receiver in the system at a time (usually used for long range hand-offs to a remote TX). See [multiple receivers](https://ardupilot.org/copter/docs/common-multiple-rx.html) for details.
+> **Note:** UART1 is configured by default for serial receivers. You can also have more than one receiver in the system at a time (usually used for long range hand-offs to a remote TX). See [multiple receivers](https://abyssal.org/copter/docs/common-multiple-rx.html) for details.
 
-Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM (SBUS requires external inversion on other UARTs). See [RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details.
+Any UART can be used for RC system connections in Abyssal also, and is compatible with all protocols except PPM (SBUS requires external inversion on other UARTs). See [RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details.
 
 ## OSD Support
 
-The JHEMCUF405Wing supports using its internal OSD using its MAX7456. Simultaneous external HD VTX OSD support such as DJI or DisplayPort is supported using UART5 and is configured by default. See [MSP OSD](https://ardupilot.org/copter/docs/common-msp-osd-overview-4.2.html) for more info.
+The JHEMCUF405Wing supports using its internal OSD using its MAX7456. Simultaneous external HD VTX OSD support such as DJI or DisplayPort is supported using UART5 and is configured by default. See [MSP OSD](https://abyssal.org/copter/docs/common-msp-osd-overview-4.2.html) for more info.
 
 ## PWM Output
 
@@ -121,7 +122,7 @@ GPIO 82 switches the C1 and C2 camera inputs. `Relay 3` controls this GPIO by de
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled “JHEMCUF405Wing”.
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled “JHEMCUF405Wing”.
 
 Initial firmware load can be done with DFU by plugging in USB with the
 boot button pressed. Then you should load the "JHEMCUF405Wing_bl.hex"

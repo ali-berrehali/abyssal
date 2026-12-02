@@ -1,4 +1,4 @@
-// STM32H7 QUADSPI compatibility for the ChibiOS driver used by ArduPilot.
+// STM32H7 QUADSPI compatibility for the ChibiOS driver used by Abyssal.
 //
 // STM32H7 rev. Y devices require command-only transfers to put the command in
 // ABR and use the alternate-byte phase (STM32 erratum 2.2.9).  Renode's stock

@@ -1,4 +1,4 @@
-// STM32G474 base platform for ArduPilot AP_Periph targets.
+// STM32G474 base platform for Abyssal AP_Periph targets.
 
 flash: Memory.MappedMemory @ sysbus 0x08000000
     size: 0x80000

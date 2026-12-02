@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,7 +15,7 @@
  */
 
 //
-//  SiRF Binary GPS driver for ArduPilot and ArduPilotMega.
+//  SiRF Binary GPS driver for Abyssal and AbyssalMega.
 //	Code by Michael Smith.
 //
 

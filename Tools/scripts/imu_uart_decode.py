@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
@@ -10,7 +11,7 @@ import socket, struct, serial, sys
 
 import argparse
 
-parser = argparse.ArgumentParser(description='decode IMU data from ArduPilot')
+parser = argparse.ArgumentParser(description='decode IMU data from Abyssal')
 
 parser.add_argument('--set-file', type=str, default=None, help='replace parameter defaults from a file')
 parser.add_argument('--tcp', default=None, help='TCP endpoint as IP:port')

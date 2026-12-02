@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 echo "---------- $0 start ----------"
 set -e
 set -x
@@ -20,8 +21,8 @@ else
 fi
 
 OPT="/opt"
-# Ardupilot Tools
-ARDUPILOT_TOOLS="Tools/autotest"
+# Abyssal Tools
+ABYSSAL_TOOLS="Tools/autotest"
 
 ASSUME_YES=false
 sep="##############################################"
@@ -61,18 +62,18 @@ if [[ $ERROR != *"ommand line tools are already installed"* ]]; then
 fi
 }
 
-# ArduPilot official Toolchain for STM32 boards
+# Abyssal official Toolchain for STM32 boards
 function install_arm_none_eabi_toolchain() {
     # GNU Tools for ARM Embedded Processors
     # (see https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads)
     ARM_ROOT="gcc-arm-none-eabi-10-2020-q4-major"
     ARM_TARBALL="$ARM_ROOT-mac.tar.bz2"
-    ARM_TARBALL_URL="https://firmware.ardupilot.org/Tools/STM32-tools/$ARM_TARBALL"
+    ARM_TARBALL_URL="https://firmware.abyssal.org/Tools/STM32-tools/$ARM_TARBALL"
     if [ ! -d $OPT/$ARM_ROOT ]; then
         (
             cd $OPT;
             echo "Installing toolchain for STM32 Boards"
-            echo "Downloading from ArduPilot server"
+            echo "Downloading from Abyssal server"
             sudo wget $ARM_TARBALL_URL
             echo "Installing..."
             sudo tar xjf ${ARM_TARBALL}
@@ -148,7 +149,7 @@ if maybe_prompt_user "Install python using pyenv [N/y]?" ; then
 fi
 
 
-if [[ -z "${DO_AP_STM_ENV}" ]] && maybe_prompt_user "Install ArduPilot STM32 toolchain [N/y]?" ; then
+if [[ -z "${DO_AP_STM_ENV}" ]] && maybe_prompt_user "Install Abyssal STM32 toolchain [N/y]?" ; then
     DO_AP_STM_ENV=1
 fi
 
@@ -181,10 +182,10 @@ $PIP install --upgrade pip
 $PIP install --force-reinstall wheel
 $PIP install $PYTHON_PKGS
 
-echo "Adding ArduPilot Tools to environment"
+echo "Adding Abyssal Tools to environment"
 
 SCRIPT_DIR=$(dirname $(grealpath ${BASH_SOURCE[0]}))
-ARDUPILOT_ROOT=$(grealpath "$SCRIPT_DIR/../../")
+ABYSSAL_ROOT=$(grealpath "$SCRIPT_DIR/../../")
 
 if [[ $DO_AP_STM_ENV -eq 1 ]]; then
 exportline="export PATH=$OPT/$ARM_ROOT/bin:\$PATH";
@@ -198,24 +199,24 @@ grep -Fxq "$exportline" ~/$SHELL_LOGIN 2>/dev/null || {
 }
 fi
 
-exportline2="export PATH=$ARDUPILOT_ROOT/$ARDUPILOT_TOOLS:\$PATH";
+exportline2="export PATH=$ABYSSAL_ROOT/$ABYSSAL_TOOLS:\$PATH";
 grep -Fxq "$exportline2" ~/$SHELL_LOGIN 2>/dev/null || {
-    if maybe_prompt_user "Add $ARDUPILOT_ROOT/$ARDUPILOT_TOOLS to your PATH [N/y]?" ; then
+    if maybe_prompt_user "Add $ABYSSAL_ROOT/$ABYSSAL_TOOLS to your PATH [N/y]?" ; then
         echo $exportline2 >> ~/$SHELL_LOGIN
         eval $exportline2
     else
-        echo "Skipping adding $ARDUPILOT_ROOT/$ARDUPILOT_TOOLS to PATH."
+        echo "Skipping adding $ABYSSAL_ROOT/$ABYSSAL_TOOLS to PATH."
     fi
 }
 
 if [[ $SKIP_AP_COMPLETION_ENV -ne 1 ]]; then
-exportline3="source $ARDUPILOT_ROOT/Tools/completion/$AP_COMPLETION_SCR";
+exportline3="source $ABYSSAL_ROOT/Tools/completion/$AP_COMPLETION_SCR";
 grep -Fxq "$exportline3" ~/$SHELL_LOGIN 2>/dev/null || {
-    if maybe_prompt_user "Add ArduPilot Bash Completion to your bash shell [N/y]?" ; then
+    if maybe_prompt_user "Add Abyssal Bash Completion to your bash shell [N/y]?" ; then
         echo $exportline3 >> ~/$SHELL_LOGIN
         eval $exportline3
     else
-        echo "Skipping adding ArduPilot Bash Completion."
+        echo "Skipping adding Abyssal Bash Completion."
     fi
 }
 fi

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
 '''
-add a set of up to 10 public keys to an ArduPilot bootloader bin file
+add a set of up to 10 public keys to an Abyssal bootloader bin file
 '''
 
 import sys
@@ -13,7 +14,7 @@ import base64
 # get command line arguments
 from argparse import ArgumentParser
 parser = ArgumentParser(description='This program is used to apply signing keys to a signed bootloader.')
-parser.add_argument("--omit-ardupilot-keys", action='store_true', default=False, help="omit ArduPilot signing keys")
+parser.add_argument("--omit-abyssal-keys", action='store_true', default=False, help="omit Abyssal signing keys")
 parser.add_argument("bootloader", type=str, default=None, help="bootloader")
 parser.add_argument("keys", nargs='*', type=str, default=[], help="keys")
 args = parser.parse_args()
@@ -34,10 +35,10 @@ desc = b''
 
 keys = []
 
-if not args.omit_ardupilot_keys:
-    print("Adding ArduPilot keys")
+if not args.omit_abyssal_keys:
+    print("Adding Abyssal keys")
     signing_dir = os.path.dirname(os.path.realpath(__file__))
-    keydir = os.path.join(signing_dir,"ArduPilotKeys")
+    keydir = os.path.join(signing_dir,"AbyssalKeys")
     for root, dirs, files in os.walk(keydir):
         for f in files:
             if f.endswith(".dat"):

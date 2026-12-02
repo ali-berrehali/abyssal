@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,7 +15,7 @@
  */
 
 //
-//  Trimble GPS driver for ArduPilot.
+//  Trimble GPS driver for Abyssal.
 //	Code by Michael Oborne
 //  https://receiverhelp.trimble.com/oem-gnss/index.html#Welcome.html?TocPath=_____1
 

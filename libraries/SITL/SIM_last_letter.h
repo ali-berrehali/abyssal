@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -17,12 +18,12 @@
 
   last_letter_lib speaks the standard JSON backend protocol, so all the wire
   handling is inherited from SITL::JSON. The only thing added here is launching
-  the simulator process, which lives outside the ArduPilot tree:
+  the simulator process, which lives outside the Abyssal tree:
 
       sim_vehicle.py -v ArduPlane --model last_letter:<aircraft>
 
   The aircraft name after the colon is passed to the child; it defaults to
-  "ardupilot_plane". The binary is looked up on PATH as "last_letter_ardupilot",
+  "abyssal_plane". The binary is looked up on PATH as "last_letter_abyssal",
   overridable with the LAST_LETTER_SITL_BIN environment variable.
 
   Optional features are selected with the SITL --config string, which
@@ -65,7 +66,7 @@ public:
     void set_config(const char *config) override;
 
     /*
-      fork the last_letter_ardupilot binary
+      fork the last_letter_abyssal binary
      */
     void launch_external_sim(void) override;
 

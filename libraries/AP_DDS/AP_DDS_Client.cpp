@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_DDS_config.h"
 #include "AP_DDS_Client_Key.h"
 
@@ -87,16 +88,16 @@
 #include <AP_ExternalControl/AP_ExternalControl_config.h>
 
 #if AP_DDS_ARM_SERVER_ENABLED
-#include "ardupilot_msgs/srv/ArmMotors.h"
+#include "abyssal_msgs/srv/ArmMotors.h"
 #endif // AP_DDS_ARM_SERVER_ENABLED
 #if AP_DDS_MODE_SWITCH_SERVER_ENABLED
-#include "ardupilot_msgs/srv/ModeSwitch.h"
+#include "abyssal_msgs/srv/ModeSwitch.h"
 #endif // AP_DDS_MODE_SWITCH_SERVER_ENABLED
 #if AP_DDS_ARM_CHECK_SERVER_ENABLED
 #include "std_srvs/srv/Trigger.h"
 #endif // AP_DDS_ARM_CHECK_SERVER_ENABLED
 #if AP_DDS_VTOL_TAKEOFF_SERVER_ENABLED
-#include "ardupilot_msgs/srv/Takeoff.h"
+#include "abyssal_msgs/srv/Takeoff.h"
 #endif // AP_DDS_VTOL_TAKEOFF_SERVER_ENABLED
 #if AP_DDS_RC_PUB_ENABLED
 #include "AP_RSSI/AP_RSSI.h"
@@ -171,7 +172,7 @@ tf2_msgs_msg_TFMessage AP_DDS_Client::rx_dynamic_transforms_topic {};
 geometry_msgs_msg_TwistStamped AP_DDS_Client::rx_velocity_control_topic {};
 #endif // AP_DDS_VEL_CTRL_ENABLED
 #if AP_DDS_GLOBAL_POS_CTRL_ENABLED
-ardupilot_msgs_msg_GlobalPosition AP_DDS_Client::rx_global_position_control_topic {};
+abyssal_msgs_msg_GlobalPosition AP_DDS_Client::rx_global_position_control_topic {};
 #endif // AP_DDS_GLOBAL_POS_CTRL_ENABLED
 
 // Define the parameter server data members, which are static class scope.
@@ -364,7 +365,7 @@ bool AP_DDS_Client::update_topic(sensor_msgs_msg_NavSatFix& msg, const uint8_t i
     }
     msg.altitude = alt_cm * 0.01;
 
-    // ROS allows double precision, ArduPilot exposes float precision today
+    // ROS allows double precision, Abyssal exposes float precision today
     Matrix3f cov;
     msg.position_covariance_type = (uint8_t)gps.position_covariance(instance, cov);
     msg.position_covariance[0] = cov[0][0];
@@ -402,7 +403,7 @@ void AP_DDS_Client::populate_static_transforms(tf2_msgs_msg_TFMessage& msg)
         // X - Forward
         // Y - Right
         // Z - Down
-        // https://ardupilot.org/copter/docs/common-sensor-offset-compensation.html#sensor-position-offset-compensation
+        // https://abyssal.org/copter/docs/common-sensor-offset-compensation.html#sensor-position-offset-compensation
 
         const auto offset = gps.get_antenna_offset(i);
 
@@ -590,7 +591,7 @@ void AP_DDS_Client::update_topic(geometry_msgs_msg_TwistStamped& msg)
 }
 #endif // AP_DDS_LOCAL_VEL_PUB_ENABLED
 #if AP_DDS_AIRSPEED_PUB_ENABLED
-bool AP_DDS_Client::update_topic(ardupilot_msgs_msg_Airspeed& msg)
+bool AP_DDS_Client::update_topic(abyssal_msgs_msg_Airspeed& msg)
 {
     update_topic(msg.header.stamp);
     STRCPY(msg.header.frame_id, BASE_LINK_FRAME_ID);
@@ -620,7 +621,7 @@ bool AP_DDS_Client::update_topic(ardupilot_msgs_msg_Airspeed& msg)
 #endif // AP_DDS_AIRSPEED_PUB_ENABLED
 
 #if AP_DDS_RC_PUB_ENABLED
-bool AP_DDS_Client::update_topic(ardupilot_msgs_msg_Rc& msg)
+bool AP_DDS_Client::update_topic(abyssal_msgs_msg_Rc& msg)
 {
     update_topic(msg.header.stamp);
     AP_RSSI *ap_rssi = AP_RSSI::get_singleton();
@@ -790,7 +791,7 @@ void AP_DDS_Client::update_topic(geographic_msgs_msg_GeoPointStamped& msg)
 #endif // AP_DDS_GPS_GLOBAL_ORIGIN_PUB_ENABLED
 
 #if AP_DDS_STATUS_PUB_ENABLED
-bool AP_DDS_Client::update_topic(ardupilot_msgs_msg_Status& msg)
+bool AP_DDS_Client::update_topic(abyssal_msgs_msg_Status& msg)
 {
     // Fill the new message.
     const auto &vehicle = AP::vehicle();
@@ -953,7 +954,7 @@ void AP_DDS_Client::on_topic(uxrSession* uxr_session, uxrObjectId object_id, uin
 #endif // AP_DDS_VEL_CTRL_ENABLED
 #if AP_DDS_GLOBAL_POS_CTRL_ENABLED
     case topics[to_underlying(TopicIndex::GLOBAL_POSITION_SUB)].dr_id.id: {
-        const bool success = ardupilot_msgs_msg_GlobalPosition_deserialize_topic(ub, &rx_global_position_control_topic);
+        const bool success = abyssal_msgs_msg_GlobalPosition_deserialize_topic(ub, &rx_global_position_control_topic);
         if (success == false) {
             break;
         }
@@ -999,9 +1000,9 @@ void AP_DDS_Client::on_request(uxrSession* uxr_session, uxrObjectId object_id, u
     switch (object_id.id) {
 #if AP_DDS_ARM_SERVER_ENABLED
     case services[to_underlying(ServiceIndex::ARMING_MOTORS)].rep_id: {
-        ardupilot_msgs_srv_ArmMotors_Request arm_motors_request;
-        ardupilot_msgs_srv_ArmMotors_Response arm_motors_response;
-        const bool deserialize_success = ardupilot_msgs_srv_ArmMotors_Request_deserialize_topic(ub, &arm_motors_request);
+        abyssal_msgs_srv_ArmMotors_Request arm_motors_request;
+        abyssal_msgs_srv_ArmMotors_Response arm_motors_response;
+        const bool deserialize_success = abyssal_msgs_srv_ArmMotors_Request_deserialize_topic(ub, &arm_motors_request);
         if (deserialize_success == false) {
             break;
         }
@@ -1024,7 +1025,7 @@ void AP_DDS_Client::on_request(uxrSession* uxr_session, uxrObjectId object_id, u
         ucdrBuffer reply_ub;
 
         ucdr_init_buffer(&reply_ub, reply_buffer, sizeof(reply_buffer));
-        const bool serialize_success = ardupilot_msgs_srv_ArmMotors_Response_serialize_topic(&reply_ub, &arm_motors_response);
+        const bool serialize_success = abyssal_msgs_srv_ArmMotors_Response_serialize_topic(&reply_ub, &arm_motors_response);
         if (serialize_success == false) {
             break;
         }
@@ -1036,9 +1037,9 @@ void AP_DDS_Client::on_request(uxrSession* uxr_session, uxrObjectId object_id, u
 #endif // AP_DDS_ARM_SERVER_ENABLED
 #if AP_DDS_MODE_SWITCH_SERVER_ENABLED
     case services[to_underlying(ServiceIndex::MODE_SWITCH)].rep_id: {
-        ardupilot_msgs_srv_ModeSwitch_Request mode_switch_request;
-        ardupilot_msgs_srv_ModeSwitch_Response mode_switch_response;
-        const bool deserialize_success = ardupilot_msgs_srv_ModeSwitch_Request_deserialize_topic(ub, &mode_switch_request);
+        abyssal_msgs_srv_ModeSwitch_Request mode_switch_request;
+        abyssal_msgs_srv_ModeSwitch_Response mode_switch_response;
+        const bool deserialize_success = abyssal_msgs_srv_ModeSwitch_Request_deserialize_topic(ub, &mode_switch_request);
         if (deserialize_success == false) {
             break;
         }
@@ -1054,7 +1055,7 @@ void AP_DDS_Client::on_request(uxrSession* uxr_session, uxrObjectId object_id, u
         ucdrBuffer reply_ub;
 
         ucdr_init_buffer(&reply_ub, reply_buffer, sizeof(reply_buffer));
-        const bool serialize_success = ardupilot_msgs_srv_ModeSwitch_Response_serialize_topic(&reply_ub, &mode_switch_response);
+        const bool serialize_success = abyssal_msgs_srv_ModeSwitch_Response_serialize_topic(&reply_ub, &mode_switch_response);
         if (serialize_success == false) {
             break;
         }
@@ -1066,9 +1067,9 @@ void AP_DDS_Client::on_request(uxrSession* uxr_session, uxrObjectId object_id, u
 #endif // AP_DDS_MODE_SWITCH_SERVER_ENABLED
 #if AP_DDS_VTOL_TAKEOFF_SERVER_ENABLED
     case services[to_underlying(ServiceIndex::TAKEOFF)].rep_id: {
-        ardupilot_msgs_srv_Takeoff_Request takeoff_request;
-        ardupilot_msgs_srv_Takeoff_Response takeoff_response;
-        const bool deserialize_success = ardupilot_msgs_srv_Takeoff_Request_deserialize_topic(ub, &takeoff_request);
+        abyssal_msgs_srv_Takeoff_Request takeoff_request;
+        abyssal_msgs_srv_Takeoff_Response takeoff_response;
+        const bool deserialize_success = abyssal_msgs_srv_Takeoff_Request_deserialize_topic(ub, &takeoff_request);
         if (deserialize_success == false) {
             break;
         }
@@ -1083,7 +1084,7 @@ void AP_DDS_Client::on_request(uxrSession* uxr_session, uxrObjectId object_id, u
         ucdrBuffer reply_ub;
 
         ucdr_init_buffer(&reply_ub, reply_buffer, sizeof(reply_buffer));
-        const bool serialize_success = ardupilot_msgs_srv_Takeoff_Response_serialize_topic(&reply_ub, &takeoff_response);
+        const bool serialize_success = abyssal_msgs_srv_Takeoff_Response_serialize_topic(&reply_ub, &takeoff_response);
         if (serialize_success == false) {
             break;
         }
@@ -1802,9 +1803,9 @@ void AP_DDS_Client::write_tx_local_airspeed_topic()
     WITH_SEMAPHORE(csem);
     if (connected) {
         ucdrBuffer ub {};
-        const uint32_t topic_size = ardupilot_msgs_msg_Airspeed_size_of_topic(&tx_local_airspeed_topic, 0);
+        const uint32_t topic_size = abyssal_msgs_msg_Airspeed_size_of_topic(&tx_local_airspeed_topic, 0);
         uxr_prepare_output_stream(&session, reliable_out, topics[to_underlying(TopicIndex::LOCAL_AIRSPEED_PUB)].dw_id, &ub, topic_size);
-        const bool success = ardupilot_msgs_msg_Airspeed_serialize_topic(&ub, &tx_local_airspeed_topic);
+        const bool success = abyssal_msgs_msg_Airspeed_serialize_topic(&ub, &tx_local_airspeed_topic);
         if (!success) {
             // TODO sometimes serialization fails on bootup. Determine why.
             // AP_HAL::panic("FATAL: DDS_Client failed to serialize");
@@ -1818,9 +1819,9 @@ void AP_DDS_Client::write_tx_local_rc_topic()
     WITH_SEMAPHORE(csem);
     if (connected) {
         ucdrBuffer ub {};
-        const uint32_t topic_size = ardupilot_msgs_msg_Rc_size_of_topic(&tx_local_rc_topic, 0);
+        const uint32_t topic_size = abyssal_msgs_msg_Rc_size_of_topic(&tx_local_rc_topic, 0);
         uxr_prepare_output_stream(&session, reliable_out, topics[to_underlying(TopicIndex::LOCAL_RC_PUB)].dw_id, &ub, topic_size);
-        const bool success = ardupilot_msgs_msg_Rc_serialize_topic(&ub, &tx_local_rc_topic);
+        const bool success = abyssal_msgs_msg_Rc_serialize_topic(&ub, &tx_local_rc_topic);
         if (!success) {
             // TODO sometimes serialization fails on bootup. Determine why.
             // AP_HAL::panic("FATAL: DDS_Client failed to serialize\n");
@@ -1917,9 +1918,9 @@ void AP_DDS_Client::write_status_topic()
     WITH_SEMAPHORE(csem);
     if (connected) {
         ucdrBuffer ub {};
-        const uint32_t topic_size = ardupilot_msgs_msg_Status_size_of_topic(&status_topic, 0);
+        const uint32_t topic_size = abyssal_msgs_msg_Status_size_of_topic(&status_topic, 0);
         uxr_prepare_output_stream(&session, reliable_out, topics[to_underlying(TopicIndex::STATUS_PUB)].dw_id, &ub, topic_size);
-        const bool success = ardupilot_msgs_msg_Status_serialize_topic(&ub, &status_topic);
+        const bool success = abyssal_msgs_msg_Status_serialize_topic(&ub, &status_topic);
         if (!success) {
             // TODO sometimes serialization fails on bootup. Determine why.
             // AP_HAL::panic("FATAL: DDS_Client failed to serialize");

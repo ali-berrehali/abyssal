@@ -1,6 +1,7 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[----------------------------------------------------------------------------
 
-TerrainDetector ArduPilot Lua script
+TerrainDetector Abyssal Lua script
 
 Uses gyro and accelerometer data to detect rough terrain and slow the
 vehicle's speed accordingly during auto missions.

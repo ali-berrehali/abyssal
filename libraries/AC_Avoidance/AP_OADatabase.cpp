@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -122,7 +123,7 @@ AP_OADatabase::AP_OADatabase()
 
 void AP_OADatabase::init()
 {
-    // PARAMETER_CONVERSION - Added: Jun-2025 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Jun-2025 for Abyssal-4.7
     _database_expiry_seconds.convert_parameter_width(AP_PARAM_INT8);
 
     init_database();

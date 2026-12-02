@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # flake8: noqa
 
@@ -16,7 +17,7 @@ class RSTEmit(Emit):
     def blurb(self):
         return """This is a complete list of the parameters which can be set (e.g. via the MAVLink protocol) to control vehicle behaviour. They are stored in persistent storage on the vehicle.
 
-This list is automatically generated from the latest ardupilot source code, and so may contain parameters which are not yet in the stable released versions of the code.
+This list is automatically generated from the latest abyssal source code, and so may contain parameters which are not yet in the stable released versions of the code.
 """ # noqa
 
     def toolname(self):

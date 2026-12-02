@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
    example demonstrating how to read from a serial port into a lua string
 --]]
@@ -11,7 +12,7 @@ port:set_flow_control(0)
 
 --[[
   get a string by concatenating bytes from the serial port,
-  suitable for ArduPilot 4.4.x
+  suitable for Abyssal 4.4.x
 --]]
 local function get_string_44(n)
    local ret = ""
@@ -24,7 +25,7 @@ end
 
 --[[
   get a string directly uisng readstring
-  suitable for ArduPilot 4.5.x and later
+  suitable for Abyssal 4.5.x and later
 --]]
 local function get_string_45(n)
    return port:readstring(n)

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -14,10 +15,10 @@
  */
 
 /*
- * This GDB monitor was written for ArduPilot. Its USB OTG reset, FIFO and
+ * This GDB monitor was written for Abyssal. Its USB OTG reset, FIFO and
  * endpoint sequences adapt the ChibiOS STM32 OTGv1 driver, Copyright (C)
  * 2006-2026 Giovanni Di Sirio, licensed under Apache-2.0:
- * https://github.com/ArduPilot/ChibiOS/blob/9aebaf4a40442277d01bd9dd38c13713fc45ef41/os/hal/ports/STM32/LLD/OTGv1/hal_usb_lld.c
+ * https://github.com/Abyssal/ChibiOS/blob/9aebaf4a40442277d01bd9dd38c13713fc45ef41/os/hal/ports/STM32/LLD/OTGv1/hal_usb_lld.c
  *
  * STMicroelectronics' STM32H7 USB drivers (Copyright 2017 STMicroelectronics,
  * BSD-3-Clause) were consulted for reset and endpoint handling. Adam Green's

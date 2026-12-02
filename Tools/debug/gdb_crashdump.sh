@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 
-# script to more easily get a backtrace from an ArduPilot crash_dump.bin
+# script to more easily get a backtrace from an Abyssal crash_dump.bin
 
 [ $# -eq 2 ] || {
     echo "Usage: gdb_crashdump.sh ELF_FILE CRASH_DUMP"

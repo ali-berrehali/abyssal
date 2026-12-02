@@ -1,9 +1,10 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  sensor packing shared by the ArduPilot Webots controllers
+  sensor packing shared by the Abyssal Webots controllers
 */
 
-#ifndef ARDUPILOT_SITL_SENSORS_H
-#define ARDUPILOT_SITL_SENSORS_H
+#ifndef ABYSSAL_SITL_SENSORS_H
+#define ABYSSAL_SITL_SENSORS_H
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -30,4 +31,4 @@ bool getAllSensors(char *buf, size_t buflen, WbDeviceTag gyro, WbDeviceTag accel
                    WbDeviceTag compass, const WbDeviceTag gps,
                    const WbDeviceTag inertial_unit, const char *extra_json);
 
-#endif  /* ARDUPILOT_SITL_SENSORS_H */
+#endif  /* ABYSSAL_SITL_SENSORS_H */

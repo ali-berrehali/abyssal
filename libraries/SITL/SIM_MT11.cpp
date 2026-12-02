@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    Simulator for an MT11 MAVLink camera and gimbal
 */
@@ -306,7 +307,7 @@ private:
         const uint16_t body_len = strlen(body);
         const int len = hal.util->snprintf(
             response, sizeof(response),
-            "RTSP/1.0 %s\r\nCSeq: %u\r\nServer: ArduPilot-SITL-MT11\r\n%s"
+            "RTSP/1.0 %s\r\nCSeq: %u\r\nServer: Abyssal-SITL-MT11\r\n%s"
             "Content-Length: %u\r\n\r\n%s",
             status, unsigned(cseq), headers, unsigned(body_len), body);
         if (len <= 0 || len >= (int)sizeof(response)) {

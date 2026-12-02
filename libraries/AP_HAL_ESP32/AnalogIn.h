@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -100,7 +101,7 @@ private:
     struct pin_info {
         uint8_t channel;  // adc1 pin offset
         float scaling;
-        uint8_t ardupin; // eg 3 , as typed into an ardupilot parameter
+        uint8_t ardupin; // eg 3 , as typed into an abyssal parameter
     };
 
     static const pin_info pin_config[];

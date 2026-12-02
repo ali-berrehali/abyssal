@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -128,7 +129,7 @@ extern "C" {
     }
 
     // INVESTIGATE: Seems important :-)
-    int ArduPilot_main(int argc, const char *argv[])
+    int Abyssal_main(int argc, const char *argv[])
     {
         return 0;
     }
@@ -136,7 +137,7 @@ extern "C" {
     char *__wrap_strdup(const char *s);
 }
 
-extern "C" int qurt_ardupilot_main(int argc, char* const argv[]);
+extern "C" int qurt_abyssal_main(int argc, char* const argv[]);
 
 typedef void (*remote_uart_data_callback_t)(const struct qurt_rpc_msg *msg, void* p);
 
@@ -157,9 +158,9 @@ void register_remote_uart_data_callback(uint8_t port_id,
 
 int slpi_link_client_init(void)
 {
-    HAP_PRINTF("About to call qurt_ardupilot_main %p", &qurt_ardupilot_main);
+    HAP_PRINTF("About to call qurt_abyssal_main %p", &qurt_abyssal_main);
 
-    qurt_ardupilot_main(0, NULL);
+    qurt_abyssal_main(0, NULL);
 
     return 0;
 }

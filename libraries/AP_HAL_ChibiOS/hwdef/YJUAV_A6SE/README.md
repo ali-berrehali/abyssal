@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # A6SE Flight Controller
 
 The A6SE flight controller is manufactured and sold by [YJUAV](http://www.yjuav.net).
@@ -177,7 +178,7 @@ Channels within the same group need to use the same output rate. If any channel 
 
 All 11 PWM channels can be used for GPIO functions (relays, buttons, RPM etc).
 
-The pin numbers for these PWM channels in ArduPilot are shown below:
+The pin numbers for these PWM channels in Abyssal are shown below:
 
 | PWM Channels | Pin  | PWM Channels | Pin  |
 | ------------ | ---- | ------------ | ---- |
@@ -208,4 +209,4 @@ The compiled firmware is located in folder **"build/YJUAV_A6SE/bin/arducopter.ap
 
 ## Loading Firmware
 
-The A6SE flight controller comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The A6SE flight controller comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.

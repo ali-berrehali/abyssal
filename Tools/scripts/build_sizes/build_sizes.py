@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 '''
 script to build a html file showing flash free for current builds
 
@@ -98,7 +99,7 @@ a {
 </head>
 <body>
 <div id="main">
-<a href="https://firmware.ardupilot.org/">
+<a href="https://firmware.abyssal.org/">
 <div id="logo" style="text-align:center;">
 </div>
 </a>
@@ -173,9 +174,9 @@ def write_table(h, build_type):
         else:
             h.write('<tr>')
         h.write('''<td>%s</td>
-    <td><a href="https://firmware.ardupilot.org/%s/%s/%s">%s</a></td>
+    <td><a href="https://firmware.abyssal.org/%s/%s/%s">%s</a></td>
     <td>%s</td>
-    <td><a href="https://github.com/ArduPilot/ardupilot/commit/%s">%s</a></td>
+    <td><a href="https://github.com/Abyssal/abyssal/commit/%s">%s</a></td>
     <td>%u</td></tr>\n''' % (
             apjinfo.vehicle, apjinfo.vehicle, build_type, apjinfo.board, apjinfo.board,
             datetime.fromtimestamp(apjinfo.mtime).strftime("%F %k:%M"),

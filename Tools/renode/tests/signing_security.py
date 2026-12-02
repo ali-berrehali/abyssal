@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 # AP_FLAKE8_CLEAN
 
 """Run the slow secure-boot regression suite on emulated flight controllers."""
@@ -66,7 +67,7 @@ def provision_bootloader(source, public_key, destination):
     shutil.copyfile(source, destination)
     run_checked([
         ROOT / 'Tools' / 'scripts' / 'signing' / 'make_secure_bl.py',
-        '--omit-ardupilot-keys', destination, public_key,
+        '--omit-abyssal-keys', destination, public_key,
     ])
 
 
@@ -264,7 +265,7 @@ class RenodeBoard:
         try:
             deadline = time.monotonic() + 10
             response = b''
-            while time.monotonic() < deadline and b'(ardupilot)' not in response:
+            while time.monotonic() < deadline and b'(abyssal)' not in response:
                 try:
                     response += monitor.recv(4096)
                 except socket.timeout:
@@ -280,7 +281,7 @@ class RenodeBoard:
                     except socket.timeout:
                         continue
                     values = re.findall(rb'0x[0-9A-Fa-f]+', response)
-                    if values and b'(ardupilot)' in response:
+                    if values and b'(abyssal)' in response:
                         results.append(int(values[-1], 16))
                         break
                 else:

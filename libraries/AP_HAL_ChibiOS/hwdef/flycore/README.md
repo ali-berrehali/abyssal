@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AMOV Flycore Flight Controller
 
 The AMOV Flycore is an STM32H743-based flight controller manufactured by
@@ -124,7 +125,7 @@ The VCC pins on signal connectors provide 5 V unless noted otherwise.
 
 The SBUS connector is connected to USART6. It supports all RC protocols
 except PPM. Bi-directional protocols require both the RX and TX signals. See
-[RC Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for
+[RC Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for
 more details on setup. PPM is not brought out to an external connector.
 
 RC input is enabled by default on `SERIAL5`. To use the TX pin for SBUS
@@ -166,7 +167,7 @@ modes on `SERIAL5` and cannot be used simultaneously.
 | 10 | CH1 |
 
 The board also has exposed pads labelled M0-P/M0-N through M3-P/M3-N.
-These pads are not used by ArduPilot on the Flycore.
+These pads are not used by Abyssal on the Flycore.
 
 ### POWER
 
@@ -238,7 +239,7 @@ supported.
 
 ## IMU Heater
 
-The Flycore includes an IMU heater. ArduPilot controls the heater
+The Flycore includes an IMU heater. Abyssal controls the heater
 automatically, with a default target temperature of 45 °C.
 
 ## Compass
@@ -249,11 +250,11 @@ the I2C1 or I2C4 connector.
 ## Firmware
 
 Firmware for the Flycore is available from the
-[ArduPilot firmware server](https://firmware.ardupilot.org/) under the
+[Abyssal firmware server](https://firmware.abyssal.org/) under the
 `flycore` target.
 
 ## Loading Firmware
 
-The board uses ArduPilot board ID 1218 and ships with the ArduPilot bootloader.
-Firmware can be updated with an `.apj` file using an ArduPilot-compatible
+The board uses Abyssal board ID 1218 and ships with the Abyssal bootloader.
+Firmware can be updated with an `.apj` file using an Abyssal-compatible
 ground station.

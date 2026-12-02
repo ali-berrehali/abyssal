@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
-"""Build a source-checkout-independent ArduPilot Renode runtime tree."""
+"""Build a source-checkout-independent Abyssal Renode runtime tree."""
 
 import argparse
 import hashlib

@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- Script decodes and logs wind sensor data for Trisonica LI-550 mini
 -- https://www.licor.com/products/trisonica/LI-550-mini
 
@@ -6,7 +7,7 @@
 -- SERIAL5_PROTOCOL 28
 
 -- In SITL, you can enable serial ports to connect to the real device.
--- https://ardupilot.org/dev/docs/learning-ardupilot-uarts-and-the-console.html#the-8-uarts
+-- https://abyssal.org/dev/docs/learning-abyssal-uarts-and-the-console.html#the-8-uarts
 -- ./Tools/autotest/sim_vehicle.py -v Plane --console --map -A "--serial5=uart:/dev/ttyUSB0" -D
 
 -- Remember to change baud to 230k in the sensor setup and enable the fields you want.

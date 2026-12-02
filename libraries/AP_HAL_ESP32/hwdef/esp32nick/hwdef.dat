@@ -44,8 +44,8 @@ define AP_COMPASS_AK8963_ENABLED TRUE
 //-----WIFI-----
 
 define HAL_ESP32_WIFI 1  // 2 use udp, 1 use tcp
-define WIFI_SSID "ardupilot123"
-define WIFI_PWD "ardupilot123"
+define WIFI_SSID "abyssal123"
+define WIFI_PWD "abyssal123"
 
 //-----RCOUT-----
 ESP32_RCOUT GPIO_NUM_21

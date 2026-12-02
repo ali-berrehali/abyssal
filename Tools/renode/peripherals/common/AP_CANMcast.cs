@@ -1,4 +1,4 @@
-// Bridge a Renode CAN hub to ArduPilot's UDP multicast CAN transport.
+// Bridge a Renode CAN hub to Abyssal's UDP multicast CAN transport.
 //
 // The wire format matches the mcast driver used by SITL, libcanard, and
 // dronecan_gui_tool: 239.65.82.<bus>:57732 with a 10-byte header followed by
@@ -225,7 +225,7 @@ namespace Antmicro.Renode.Peripherals.CAN
             rxThread = new Thread(() => ReceiveLoop(rx, tx))
             {
                 IsBackground = true,
-                Name = "ArduPilot CAN mcast " + busNumber,
+                Name = "Abyssal CAN mcast " + busNumber,
             };
             rxThread.Start();
             this.Log(LogLevel.Info, "CAN bridged to mcast bus {0} ({1}:{2})",

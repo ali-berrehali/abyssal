@@ -1,4 +1,5 @@
 #!/bin/sh
+# Copyright (C) 2026 Ali Berrehail
 # this is a script triggered from GPIO changes. It is setup to take photos
 # start/stop recording and start/stop streaming on a disco
 
@@ -6,10 +7,10 @@ PIN="$1"
 VALUE="$2"
 echo "got pin=$PIN value=$VALUE"
 
-PATH=$PATH:/bin:/usr/bin:/data/ftp/internal_000/ardupilot
+PATH=$PATH:/bin:/usr/bin:/data/ftp/internal_000/abyssal
 export PATH
 
-cd /data/ftp/internal_000/ardupilot
+cd /data/ftp/internal_000/abyssal
 
 if [ $PIN = 100 ]; then
     # take photo when high

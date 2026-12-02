@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Frsky_SPort.h"
 
 #if AP_FRSKY_SPORT_TELEM_ENABLED
@@ -349,27 +350,27 @@ bool AP_Frsky_SPortParser::get_packet(AP_Frsky_SPort::sport_packet_t &sport_pack
         0xE4, 	// Physical ID 4 - RPM
         0x45, 	// Physical ID 5 - SP2UART(Host)
         0xC6, 	// Physical ID 6 - SPUART(Remote)
-        0x67, 	// Physical ID 7 - Ardupilot/Betaflight EXTRA DOWNLINK
+        0x67, 	// Physical ID 7 - Abyssal/Betaflight EXTRA DOWNLINK
         0x48, 	// Physical ID 8 -
         0xE9, 	// Physical ID 9 -
         0x6A, 	// Physical ID 10 -
         0xCB, 	// Physical ID 11 -
         0xAC, 	// Physical ID 12 -
-        0x0D, 	// Physical ID 13 - Ardupilot/Betaflight UPLINK
+        0x0D, 	// Physical ID 13 - Abyssal/Betaflight UPLINK
         0x8E, 	// Physical ID 14 -
         0x2F, 	// Physical ID 15 -
         0xD0, 	// Physical ID 16 -
         0x71, 	// Physical ID 17 -
         0xF2, 	// Physical ID 18 -
         0x53, 	// Physical ID 19 -
-        0x34, 	// Physical ID 20 - Ardupilot/Betaflight EXTRA DOWNLINK
+        0x34, 	// Physical ID 20 - Abyssal/Betaflight EXTRA DOWNLINK
         0x95, 	// Physical ID 21 -
         0x16, 	// Physical ID 22 - GAS Suite
         0xB7, 	// Physical ID 23 - IMU ACC (x,y,z)
         0x98, 	// Physical ID 24 -
         0x39, 	// Physical ID 25 - Power Box
         0xBA 	// Physical ID 26 - Temp
-        0x1B	// Physical ID 27 - ArduPilot/Betaflight DEFAULT DOWNLINK
+        0x1B	// Physical ID 27 - Abyssal/Betaflight DEFAULT DOWNLINK
  * for FrSky SPort Passthrough (OpenTX) protocol (X-receivers)
  */
 #undef BIT

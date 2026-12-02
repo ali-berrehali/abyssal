@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 //
 // Simple test for the AP_AHRS interface
 //
@@ -27,7 +28,7 @@ public:
     bool set_mode(const uint8_t new_mode, const ModeReason reason) override { return true; };
     uint8_t get_mode() const override { return 1; };
     void get_scheduler_tasks(const AP_Scheduler::Task *&tasks, uint8_t &task_count, uint32_t &log_bit) override {};
-    void init_ardupilot() override {};
+    void init_abyssal() override {};
     void load_parameters() override {};
     void init() {
         BoardConfig.init();

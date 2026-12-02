@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # iFlight Beast H7 v2 55A AIO Flight Controller
 
 [iFlight store](https://shop.iflight-rc.com/Beast-H7-V2-55A-AIO-MPU6000-25.5-25.5-pro1588)
@@ -74,7 +75,7 @@ The Beast H7 v2 AIO does not have a builtin compass, but you can attach an exter
 
 ## NeoPixel LED
 
-The board includes a NeoPixel LED on the underside which is pre-configured to output ArduPilot sequences. This is the fifth PWM output.
+The board includes a NeoPixel LED on the underside which is pre-configured to output Abyssal sequences. This is the fifth PWM output.
 
 ## Loading Firmware
 
@@ -83,5 +84,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

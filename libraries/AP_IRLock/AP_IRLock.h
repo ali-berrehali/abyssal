@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -14,7 +15,7 @@
  */
 
 /*
- * AP_IRLock.h - IRLock Base Class for Ardupilot
+ * AP_IRLock.h - IRLock Base Class for Abyssal
  *
  *  Created on: Nov 10, 2014
  *      Author: MLandes

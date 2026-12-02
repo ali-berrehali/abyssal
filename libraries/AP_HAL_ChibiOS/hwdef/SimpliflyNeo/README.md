@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Simplifly Neo
 
 The Simplifly Neo autopilot is manufactured by [MACFOS LTD](https://www.robu.in).
@@ -107,9 +108,9 @@ example SERIAL4 on the SERIAL4/5 connector:
 - CRSF/ELRS requires `SERIAL4_OPTIONS` = 0
 - SRXL2 requires `SERIAL4_OPTIONS` = 4, and connects only the TX pin
 
-Any UART can be used for RC in ArduPilot, and is compatible with all protocols
+Any UART can be used for RC in Abyssal, and is compatible with all protocols
 except PPM. See
-[RC systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for
+[RC systems](https://abyssal.org/copter/docs/common-rc-systems.html) for
 details.
 
 ## PWM Outputs
@@ -119,8 +120,8 @@ Viewed from above with the forward arrow pointing away from you, they read
 left to right: RC_IN, SBUS_OUT, M8 down to M1, then A6 down to A1.
 
 The 8 main outputs (M1-M8) are controlled by the STM32F103 IOMCU and are
-ArduPilot outputs SERVO1 to SERVO8. The 6 auxiliary outputs (A1-A6) are
-attached to the STM32H753 FMU and are ArduPilot outputs SERVO9 to SERVO14.
+Abyssal outputs SERVO1 to SERVO8. The 6 auxiliary outputs (A1-A6) are
+attached to the STM32H753 FMU and are Abyssal outputs SERVO9 to SERVO14.
 
 The 8 main outputs (M1-M8) are in 3 groups:
 
@@ -239,11 +240,11 @@ are enabled, set BRD_SAFETY_DEFLT = 1.
 ## Firmware
 
 Firmware for the Simplifly Neo is available from
-[ArduPilot Firmware Server](https://firmware.ardupilot.org) under the
+[Abyssal Firmware Server](https://firmware.abyssal.org) under the
 `SimpliflyNeo` target.
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of `*.apj` firmware files with any ArduPilot compatible
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of `*.apj` firmware files with any Abyssal compatible
 ground station.

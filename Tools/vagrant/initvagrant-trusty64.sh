@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Ali Berrehail
 
 # this script is run by the root user in the virtual machine
 
@@ -39,7 +40,7 @@ sudo -u $VAGRANT_USER ln -fs /vagrant/Tools/vagrant/screenrc /home/$VAGRANT_USER
 sudo -u $VAGRANT_USER /vagrant/Tools/scripts/install-jsbsim.sh /home/$VAGRANT_USER
 
 #Plant a marker for sim_vehicle that we're inside a vagrant box
-touch /ardupilot.vagrant
+touch /abyssal.vagrant
 
 # Now you can run
 # vagrant ssh -c "screen -d -R"

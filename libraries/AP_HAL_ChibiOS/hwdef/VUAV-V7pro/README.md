@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # VUAV-V7pro Flight Controller
 
 The VUAV-V7pro  flight controller is manufactured and sold by [V-UAV](http://www.v-uav.com/).
@@ -187,7 +188,7 @@ Channels within the same group need to use the same output rate. If any channel 
 ## GPIOs
 
 All 14 PWM channels can be used for GPIO functions (relays, buttons, RPM etc).
-The pin numbers for these PWM channels in ArduPilot are shown below:
+The pin numbers for these PWM channels in Abyssal are shown below:
 
    | PWM Channels | Pin | PWM Channels | Pin |
 | --- | --- | --- | --- |
@@ -229,4 +230,4 @@ Enable Battery2 monitor (if used):
 
 ## Loading Firmware
 
-The VUAV-V7pro flight controller comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of \*.apj firmware files with any ArduPilot compatible ground station.
+The VUAV-V7pro flight controller comes pre-installed with an Abyssal compatible bootloader, allowing the loading of \*.apj firmware files with any Abyssal compatible ground station.

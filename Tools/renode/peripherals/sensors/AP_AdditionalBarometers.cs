@@ -1,4 +1,4 @@
-// Register-pointer models for barometers used by the wider ArduPilot hwdef
+// Register-pointer models for barometers used by the wider Abyssal hwdef
 // set. Each exposes a stable bench sample and the identity/status behavior
 // required by its production backend.
 //

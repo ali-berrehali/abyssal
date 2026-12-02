@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /// @file	AP_MotorsCoax.h
 /// @brief	Motor and Servo control class for Co-axial helicopters with two motors and two flaps
 #pragma once
@@ -7,7 +8,7 @@
 #if AP_MOTORS_COAX_ENABLED
 
 #include <AP_Common/AP_Common.h>
-#include <AP_Math/AP_Math.h>        // ArduPilot Mega Vector/Matrix math Library
+#include <AP_Math/AP_Math.h>        // Abyssal Mega Vector/Matrix math Library
 #include "AP_MotorsMulticopter.h"
 
 // feedback direction

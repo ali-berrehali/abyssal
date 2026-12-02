@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #define AP_PARAM_VEHICLE_NAME testvehicle
 
 #include <AP_gtest.h>
@@ -109,7 +110,7 @@ protected:
         return uint8_t(ARRAY_SIZE(log_structure));
     }
 
-    void init_ardupilot() override {};
+    void init_abyssal() override {};
 
 public:
 

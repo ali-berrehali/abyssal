@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # See https://pre-commit.com for more information, specially https://pre-commit.com/#pre-commit-run for manual trigger
 # Some example useful invocations:
 #  pre-commit run: this is what pre-commit runs by default when committing. This will run all hooks against currently staged files.
@@ -100,9 +101,9 @@ repos:
               Tools/ros2/.*\.py
             )$
         args: [
-            --ignore=Tools/ros2/ardupilot_dds_tests/setup.py,
-            --ignore=Tools/ros2/ardupilot_dds_tests/test/test_pep257.py,
-            --ignore=Tools/ros2/ardupilot_dds_tests/test/test_copyright.py,
+            --ignore=Tools/ros2/abyssal_dds_tests/setup.py,
+            --ignore=Tools/ros2/abyssal_dds_tests/test/test_pep257.py,
+            --ignore=Tools/ros2/abyssal_dds_tests/test/test_copyright.py,
         ]
 
   - repo: https://github.com/astral-sh/ruff-pre-commit

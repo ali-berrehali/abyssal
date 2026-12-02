@@ -2,6 +2,7 @@
 ** $Id: lstate.c,v 2.133.1.1 2017/04/19 17:39:34 roberto Exp $
 ** Global State
 ** See Copyright Notice in lua.h
+// Copyright (C) 2026 Ali Berrehail
 */
 
 #define lstate_c
@@ -45,7 +46,7 @@
 ** a macro to help the creation of a unique random seed when a state is
 ** created; the seed is used to randomize hashes.
 */
-#if defined(ARDUPILOT_BUILD)
+#if defined(ABYSSAL_BUILD)
 #define luai_makeseed() lua_random32()
 #else
 #if !defined(luai_makeseed)

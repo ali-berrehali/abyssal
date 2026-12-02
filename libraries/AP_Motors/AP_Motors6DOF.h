@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /// @file	AP_Motors6DOF.h
 /// @brief	Motor control class for ROVs with direct control over 6DOF (or fewer) in movement
 
@@ -8,7 +9,7 @@
 #if AP_MOTORS_FRAME_6DOF_ENABLED
 
 #include <AP_Common/AP_Common.h>
-#include <AP_Math/AP_Math.h>        // ArduPilot Mega Vector/Matrix math Library
+#include <AP_Math/AP_Math.h>        // Abyssal Mega Vector/Matrix math Library
 #include <RC_Channel/RC_Channel.h>     // RC Channel Library
 #include "AP_MotorsMatrix.h"
 

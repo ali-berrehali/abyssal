@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <AP_gtest.h>
 
 #include <AP_Math/AP_Math.h>
@@ -586,7 +587,7 @@ static void _tc_sig_fpe(int signum)
 
 TEST(Control, test_limit_accel)
 {
-    // reproduction of FPE (https://github.com/ArduPilot/ardupilot/issues/28969)
+    // reproduction of FPE (https://github.com/Abyssal/abyssal/issues/28969)
     // FPE will only be raised in SITL HAL, so compiling for linux HAL
     // isn't useful.
     const Vector2f vel{

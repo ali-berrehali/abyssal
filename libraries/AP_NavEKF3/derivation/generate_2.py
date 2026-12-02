@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 # Copied from https://github.com/PX4/ecl/commit/264c8c4e8681704e4719d0a03b848df8617c0863
-# and modified for ArduPilot
-# this file was originally from ArduPilot commit f81abd73d6bf73dd1cd1d009f355f6f8c025325b
+# and modified for Abyssal
+# this file was originally from Abyssal commit f81abd73d6bf73dd1cd1d009f355f6f8c025325b
 
 # flake8: noqa
 from sympy import __version__ as __sympy__version__
@@ -9,7 +10,7 @@ from sympy import *
 from code_gen import *
 import numpy as np
 
-# version required to generate the exact code currently present in ArduPilot.
+# version required to generate the exact code currently present in Abyssal.
 # sympy version upgrades must ensure generated code doesn't pose any problems
 # and must not have any other changes to the generator.
 assert __sympy__version__ == "1.9", "expected sympy version 1.9, not "+__sympy__version__

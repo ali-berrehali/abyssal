@@ -1,6 +1,6 @@
 # hw definition file for processing by chibios_hwdef.py
 #following exapmle: 
-#https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/mRoControlZeroH7/hwdef.dat#L105
+#https://github.com/Abyssal/abyssal/blob/master/libraries/AP_HAL_ChibiOS/hwdef/mRoControlZeroH7/hwdef.dat#L105
 # for H743 bootloader
 
 # MCU class and specific type

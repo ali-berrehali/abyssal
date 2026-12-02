@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 #include <AP_HAL/AP_HAL.h>
@@ -258,7 +259,7 @@ public:
     uint32_t _serial_0_outqueue_full_count;
 
     // Expose the selected model to standalone simulation frontends which use
-    // the SITL command-line factory without running an ArduPilot vehicle.
+    // the SITL command-line factory without running an Abyssal vehicle.
     SITL::Aircraft *get_physics_model() const { return sitl_model; }
     void enable_model_command_line() { model_command_line_enabled = true; }
 

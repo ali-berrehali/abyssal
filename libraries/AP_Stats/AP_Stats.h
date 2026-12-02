@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #pragma once
 
 // AP_Stats is used to collect and put to permanent storage data about
@@ -17,7 +18,7 @@ public:
     // parameters.  If you add a variable here, make sure to update
     // init() to set initial values from the parameters!
     uint32_t flttime; // seconds in flight (or driving)
-    uint32_t runtime; // total wallclock time spent running ArduPilot (seconds)
+    uint32_t runtime; // total wallclock time spent running Abyssal (seconds)
     uint32_t reset;   // last time AP_Stats parameters were reset (in seconds since AP_Stats Jan 1st 2016)
     uint32_t flttime_boot; // seconds in flight (or driving), at boot
     uint32_t fltcount; // total number of takeoffs

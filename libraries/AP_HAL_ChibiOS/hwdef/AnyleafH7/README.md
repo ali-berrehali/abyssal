@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AnyLeaf Mercury H7 Flight Controller
 
 The Mercury H7 is a flight controller produced by [AnyLeaf](http://www.anyleaf.org/).
@@ -80,7 +81,7 @@ This flight controller does not have a built-in magnetometer, but you can attach
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled “Anyleaf H7”.
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled “Anyleaf H7”.
 
 Initial firmware load can be done with DFU by plugging in USB with the
 boot button pressed. Then you should load the "AnyleafH7_bl.hex"

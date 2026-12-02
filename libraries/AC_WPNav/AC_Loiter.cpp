@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include <AP_HAL/AP_HAL.h>
 #include "AC_Loiter.h"
 #include <AP_Vehicle/AP_Vehicle_Type.h>
@@ -283,7 +284,7 @@ void AC_Loiter::set_speed_max_NE_ms(float speed_max_ne_ms)
 // perform any required parameter conversions
 void AC_Loiter::convert_parameters()
 {
-    // PARAMETER_CONVERSION - Added: Jan-2026 for ArduPilot-4.7
+    // PARAMETER_CONVERSION - Added: Jan-2026 for Abyssal-4.7
 
     // return immediately if no conversion is needed
     if (_speed_max_ne_ms.configured() || _accel_max_ne_mss.configured() || _brake_accel_max_mss.configured() || _brake_jerk_max_msss.configured()) {

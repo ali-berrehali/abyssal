@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
 AP_FLAKE8_CLEAN
@@ -374,7 +375,7 @@ class LoggerDocco(object):
 
         def debug(x):
             pass
-        #        if filepath == "/home/pbarker/rc/ardupilot/libraries/AP_HAL/AnalogIn.h":
+        #        if filepath == "/home/pbarker/rc/abyssal/libraries/AP_HAL/AnalogIn.h":
         #            debug = print
         state_outside = "outside"
         state_inside = "inside"

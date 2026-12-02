@@ -1,9 +1,10 @@
 /*
-  ArduPilot JSON parser, based on picojson.h cloned from:
+  Abyssal JSON parser, based on picojson.h cloned from:
     https://github.com/kazuho/picojson
  */
 /*
   Picojson copyright:
+// Copyright (C) 2026 Ali Berrehail
 
  * Copyright 2009-2010 Cybozu Labs, Inc.
  * Copyright 2011-2014 Kazuho Oku

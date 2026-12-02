@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -13,7 +14,7 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  OreoLED I2C driver. Based primarily on ArduPilot OreoLED_PX4.cpp,
+  OreoLED I2C driver. Based primarily on Abyssal OreoLED_PX4.cpp,
   but with some components from orleod.cpp from px4 firmware
 */
 

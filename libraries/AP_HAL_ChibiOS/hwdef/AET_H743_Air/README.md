@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # AET-H743-Air Flight Controller
 
 The AET-H743-Air is a flight controller designed and produced by AeroEggTech, based on the STM32H743 microcontroller.
@@ -66,7 +67,7 @@ There is no dedicated PPM or RCININT pin. SBUS is **not** hardware-inverted on t
 - FPort requires `SERIAL3_OPTIONS` = `15`.
 - SRXL2 requires `SERIAL3_OPTIONS` = `4` and connects only the TX pin.
 
-See [RC systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for more detail.
+See [RC systems](https://abyssal.org/plane/docs/common-rc-systems.html) for more detail.
 
 ## OSD Support
 
@@ -137,7 +138,7 @@ The LED will indicate flight status (e.g., red when disarmed, green when armed).
 
 ## GPIOs
 
-The motor/servo outputs and other pads are available as ArduPilot GPIOs (for relays, PINIO, etc.).
+The motor/servo outputs and other pads are available as Abyssal GPIOs (for relays, PINIO, etc.).
 
 | Label           | GPIO |
 |-----------------|------|
@@ -173,13 +174,13 @@ Flight logs are written to `/APM/LOGxxxx.BIN` on the onboard storage. If the sto
 
 ## Firmware
 
-Firmware for the AET-H743-Air can be found [here](https://firmware.ardupilot.org) in sub-folders labeled `AET_H743_Air`.
+Firmware for the AET-H743-Air can be found [here](https://firmware.abyssal.org) in sub-folders labeled `AET_H743_Air`.
 
 ## Loading Firmware
 
 Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "with_bl.hex" firmware using your favorite DFU loading tool (e.g., Mission Planner).
 
-Once the initial firmware is loaded, you can update the firmware using any ArduPilot ground station software. Updates should be done with the `*.apj` firmware files.
+Once the initial firmware is loaded, you can update the firmware using any Abyssal ground station software. Updates should be done with the `*.apj` firmware files.
 
 ## License
 
@@ -188,4 +189,4 @@ This hardware definition is released under the terms of the GNU General Public L
 ## Credits
 
 - AeroEggTech (AET)
-- ArduPilot community
+- Abyssal community

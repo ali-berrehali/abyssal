@@ -1,4 +1,4 @@
-// Physics-driven I2C power monitors used by ArduPilot battery backends.
+// Physics-driven I2C power monitors used by Abyssal battery backends.
 using System;
 using Antmicro.Renode.Core;
 using Antmicro.Renode.Peripherals.I2C;

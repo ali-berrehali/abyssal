@@ -128,8 +128,8 @@ CFLAGS    = $(MCFLAGS) $(OPT) $(COPT) $(CWARN) $(DEFS)
 CPPFLAGS  = $(MCFLAGS) $(OPT) $(CPPOPT) $(CPPWARN) $(DEFS)
 LDFLAGS   = $(MCFLAGS) $(OPT) -nostartfiles $(LLIBDIR) -Wl,-Map=$(BUILDDIR)/$(PROJECT).map,--cref,--no-warn-mismatch,--library-path=$(RULESPATH)/ld,--script=$(LDSCRIPT)$(LDOPT)
 
-# provide a marker for ArduPilot build options in ChibiOS
-CFLAGS    += -D_ARDUPILOT_
+# provide a marker for Abyssal build options in ChibiOS
+CFLAGS    += -D_ABYSSAL_
 
 ifeq ($(ENABLE_ASSERTS),yes)
   ASXFLAGS += -DHAL_CHIBIOS_ENABLE_ASSERTS

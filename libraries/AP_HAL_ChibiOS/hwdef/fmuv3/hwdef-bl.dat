@@ -24,7 +24,7 @@ FLASH_BOOTLOADER_LOAD_KB 16
 FLASH_RESERVE_START_KB 0
 
 # USB setup
-USB_STRING_MANUFACTURER "ArduPilot"
+USB_STRING_MANUFACTURER "Abyssal"
 
 # baudrate to run bootloader at on uarts
 define BOOTLOADER_BAUDRATE 115200
@@ -58,7 +58,7 @@ PD4 USART2_RTS USART2
 PE12 LED_BOOTLOADER OUTPUT
 define HAL_LED_ON 1
 
-# this adds a C define which sets up the ArduPilot architecture
+# this adds a C define which sets up the Abyssal architecture
 # define. Any line starting with 'define' is copied literally as
 # a #define in the hwdef.h header
 define HAL_CHIBIOS_ARCH_FMUV3 1

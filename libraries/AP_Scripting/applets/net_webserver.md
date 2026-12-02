@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Web Server Application
 
 This implements a web server for boards that have networking support.
@@ -62,7 +63,7 @@ The second form starts with "<?lstr" and will automatically cast the
 expression to a string. The second form is for short single value
 elements.
 
-You can use any of the normal ArduPilot lua script bindings inside
+You can use any of the normal Abyssal lua script bindings inside
 these lua embedded elements to access sensor data etc.
 
 ## CGI Scripts
@@ -84,5 +85,5 @@ and a third line
 ]]
 ```
 
-You can use any of the normal ArduPilot lua script bindings inside CGI
+You can use any of the normal Abyssal lua script bindings inside CGI
 scripts to access sensor data etc.

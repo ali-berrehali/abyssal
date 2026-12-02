@@ -1,9 +1,10 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
-  socket helpers shared by the ArduPilot Webots controllers
+  socket helpers shared by the Abyssal Webots controllers
 */
 
-#ifndef ARDUPILOT_SITL_SOCKETS_H
-#define ARDUPILOT_SITL_SOCKETS_H
+#ifndef ABYSSAL_SITL_SOCKETS_H
+#define ABYSSAL_SITL_SOCKETS_H
 
 #include <stdbool.h>
 #include <stdio.h>
@@ -35,4 +36,4 @@ bool socket_close(int fd);
 ssize_t socket_send(int fd, const void *buf, size_t len);
 bool socket_send_all(int fd, const void *buf, size_t len);
 
-#endif  /* ARDUPILOT_SITL_SOCKETS_H */
+#endif  /* ABYSSAL_SITL_SOCKETS_H */

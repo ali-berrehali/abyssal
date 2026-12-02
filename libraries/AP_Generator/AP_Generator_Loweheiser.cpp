@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "AP_Generator_Loweheiser.h"
 
 #if AP_GENERATOR_LOWEHEISER_ENABLED
@@ -607,7 +608,7 @@ bool AP_Generator_Loweheiser::pre_arm_check(char *failmsg, uint8_t failmsg_len) 
         return false;
     }
 
-    // check ArduPilot is trying to run the generator:
+    // check Abyssal is trying to run the generator:
     switch (commanded_runstate) {
     case RunState::RUN:
         // this is a good place to be

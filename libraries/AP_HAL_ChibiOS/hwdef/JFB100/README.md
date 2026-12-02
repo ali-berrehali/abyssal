@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # JFB-100 Flight Controller
 
 The JFB-100 flight controller is sold by [JAE](https://www.jae.com/files/user/motion-sense-control/catalog/jfb-100-ja.pdf)
@@ -31,7 +32,7 @@ The Telem1 and Telem2 ports have RTS/CTS pins, the other UARTs do not
 have RTS/CTS.
 
 The UART7 connector is labelled debug, but is available as a general
-purpose UART with ArduPilot.
+purpose UART with Abyssal.
 
 ## RC Input
 
@@ -76,7 +77,7 @@ PWM by setting the BRD_PWM_COUNT to a number less than 6. For example
 if you set BRD_PWM_COUNT to 4 then PWM5 and PWM6 will be available for
 use as GPIOs.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - AUX1 50
 - AUX2 51
@@ -101,10 +102,10 @@ The JFB-100 has 7 analog inputs
 
 ## I2C Buses
 
-- the internal I2C port is bus 0 in ArduPilot (I2C3 in hardware)
-- the port labelled I2CA is bus 3 in ArduPilot (I2C4 in hardware)
-- the port labelled I2CB is bus 2 in ArduPilot (I2c2 in hardware)
-- the port labelled GPS is bus 1 in ArduPilot (I2c1 in hardware)
+- the internal I2C port is bus 0 in Abyssal (I2C3 in hardware)
+- the port labelled I2CA is bus 3 in Abyssal (I2C4 in hardware)
+- the port labelled I2CB is bus 2 in Abyssal (I2c2 in hardware)
+- the port labelled GPS is bus 1 in Abyssal (I2c1 in hardware)
 
 ## CAN
 
@@ -116,6 +117,6 @@ The JFB-100 supports SWD debugging on the debug port
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # SDMODEL SDH7 V2 Flight Controller
 
 ## Features
@@ -24,7 +25,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 - SERIAL0 -> USB
 - SERIAL1 -> UART1 (Telem1) (MSP DisplayPort)(DMA Capable)
-- SERIAL2 -> UART2 (Telem2) (connected to internal BT module, not usable by ArduPilot)
+- SERIAL2 -> UART2 (Telem2) (connected to internal BT module, not usable by Abyssal)
 - SERIAL3 -> UART3 (RCin)(DMA Capable)
 - SERIAL4 -> UART4 (GPS)
 - SERIAL5 -> not available
@@ -36,7 +37,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 RC input is configured on the R6 (UART6_RX) pin. It supports all single wire unidirectional RC
 protocols. For protocols requiring half-duplex  or full duplex serial for operation
 select another UART with DMA and set its protocol to "23". To use this UART for other uses, set
-[BRD_ALT_CONFIG](https://ardupilot.org/copter/docs/parameters.html#brd-alt-config-alternative-hw-config) to "1"
+[BRD_ALT_CONFIG](https://abyssal.org/copter/docs/parameters.html#brd-alt-config-alternative-hw-config) to "1"
 
 ## FrSky Telemetry
 
@@ -56,7 +57,7 @@ this to a peripheral requiring 5v. The 9v supply is controlled by RELAY2_PIN set
 
 ## Camera Control
 
-The Cam pin is GPIO82 and is set to be controlled by RELAY4 by default. Relay pins can be controlled either by an RC switch or GCS command. See [relay documentation](https://ardupilot.org/copter/docs/common-relay.html) for more information.
+The Cam pin is GPIO82 and is set to be controlled by RELAY4 by default. Relay pins can be controlled either by an RC switch or GCS command. See [relay documentation](https://abyssal.org/copter/docs/common-relay.html) for more information.
 
 ## PWM Output
 
@@ -78,8 +79,8 @@ to use DShot.
 
 > **Note:** for users migrating from BetaflightX quads, the first four outputs M1-M4 have been configured for use with existing motor wiring using these default parameters:
 
-- [FRAME_CLASS](https://ardupilot.org/copter/docs/parameters.html#frame-class-frame-class) = 1 (Quad)
-- [FRAME_TYPE](https://ardupilot.org/copter/docs/parameters.html#frame-type-frame-type-x-v-etc) = 12 (BetaFlightX)
+- [FRAME_CLASS](https://abyssal.org/copter/docs/parameters.html#frame-class-frame-class) = 1 (Quad)
+- [FRAME_TYPE](https://abyssal.org/copter/docs/parameters.html#frame-type-frame-type-x-v-etc) = 12 (BetaFlightX)
 
 ## Battery Monitoring
 
@@ -101,7 +102,7 @@ SDMODEL SDH7 V2 has a built-in compass IST8310, but you can add an external comp
 
 ## Firmware
 
-Firmware for these boards can be found [here](https://firmware.ardupilot.org) in  sub-folders labeled "SDMODELH7V2".
+Firmware for these boards can be found [here](https://firmware.abyssal.org) in  sub-folders labeled "SDMODELH7V2".
 
 ## Loading Firmware
 
@@ -110,5 +111,5 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the
+any Abyssal ground station software. Updates should be done with the
 *.apj firmware files.

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -13,7 +14,7 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 /*
-  simulator connection for ardupilot version of CRRCSim
+  simulator connection for abyssal version of CRRCSim
 */
 
 #pragma once
@@ -56,7 +57,7 @@ private:
     };
 
     /*
-      reply packet sent from CRRCSim to ArduPilot
+      reply packet sent from CRRCSim to Abyssal
      */
     struct fdm_packet {
         double timestamp;

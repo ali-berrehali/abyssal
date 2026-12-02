@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
@@ -384,7 +385,7 @@ def main():
     temporary_state = None
     if args.state_dir is None:
         temporary_state = tempfile.TemporaryDirectory(
-            prefix='ardupilot-renode-crashdump-')
+            prefix='abyssal-renode-crashdump-')
         state_dir = Path(temporary_state.name)
     else:
         state_dir = args.state_dir.resolve()

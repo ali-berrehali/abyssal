@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -140,7 +141,7 @@ TEST(DSMTest, ChannelMapping)
     EXPECT_TRUE(train_and_decode(frame, values, &num_values, ARRAY_SIZE(values)));
     EXPECT_EQ(num_values, 7);
 
-    // DSM channel order is TAER; ArduPilot buffer order is AETR:
+    // DSM channel order is TAER; Abyssal buffer order is AETR:
     // DSM channel 0 (throttle) lands in slot 2, 1 in slot 0, 2 in slot 1
     EXPECT_EQ(values[2], expected_value_11bit(raws[0]));
     EXPECT_EQ(values[0], expected_value_11bit(raws[1]));

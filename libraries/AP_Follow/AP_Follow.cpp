@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -15,7 +16,7 @@
 
 //==============================================================================
 // AP_Follow Library
-// Target Following Logic for ArduPilot Vehicles
+// Target Following Logic for Abyssal Vehicles
 //==============================================================================
 
 
@@ -233,7 +234,7 @@ AP_Follow::AP_Follow() :
 // load_parameters() rather than lazily on first use
 void AP_Follow::convert_params()
 {
-    // PARAMETER_CONVERSION - Added: Jul-2026 for ArduPilot-4.8 - 32 bit sysids
+    // PARAMETER_CONVERSION - Added: Jul-2026 for Abyssal-4.8 - 32 bit sysids
     _sysid.convert_parameter_width(AP_PARAM_INT16);
 }
 

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -232,7 +233,7 @@ void AP_Hott_Telem::send_GPS(void)
         uint8_t free_char1;           //#40 displayed to right of home
         uint8_t free_char2;           //#41
         uint8_t free_char3;           //#42 GPS fix character. display, 'D' = DGPS, '2' = 2D, '3' = 3D, '-' = no fix
-        uint8_t version = 1;          //#43 0: GPS Graupner #33600, 1: ArduPilot
+        uint8_t version = 1;          //#43 0: GPS Graupner #33600, 1: Abyssal
         uint8_t stop_byte = 0x7d;     //#44
     } msg {};
 

@@ -1,9 +1,10 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Pixracer Flight Controller
 
 The Pixracer flight controller is
 [sold by mRobotics](https://store.mrobotics.io/category-s/112.htm)
 
-The [full schematics](https://github.com/ArduPilot/Schematics/tree/master/mRobotics) of the board are available.
+The [full schematics](https://github.com/Abyssal/Schematics/tree/master/mRobotics) of the board are available.
 
 ## Features
 
@@ -121,7 +122,7 @@ protocol.
 
 ### Debug port (JST SM06B connector)
 
-Note that in ArduPilot the debug UART is available as a general
+Note that in Abyssal the debug UART is available as a general
 purpose UART.
 
    | PIN | SIGNAL | VOLT |
@@ -139,10 +140,10 @@ RC input is via a RC input cable. That cable comes in two forms, one
 for Spektrum satellite receivers and another for all other receiver
 types.
 
-Both cables support all protocols with ArduPilot, but you need to use
+Both cables support all protocols with Abyssal, but you need to use
 the Spektrum cable if you want to be able to bind the receiver using
-the ArduPilot binding support as only the Spektrum cable gives
-ArduPilot the ability to control the power on the Spektrum satellite
+the Abyssal binding support as only the Spektrum cable gives
+Abyssal the ability to control the power on the Spektrum satellite
 receiver.
 
 ## FrSky Telemetry
@@ -191,7 +192,7 @@ PWM by setting the BRD_PWM_COUNT to a number less than 6. For example
 if you set BRD_PWM_COUNT to 4 then PWM5 and PWM6 will be available for
 use as GPIOs.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - PWM1 50
 - PWM2 51
@@ -211,8 +212,8 @@ The Pixracer has 4 analog inputs
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.
 
 ## Acknowledgements

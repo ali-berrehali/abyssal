@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # S-Vehicle E2-mini Flight Controller
 
 The S-Vehicle E2-mini Flight Controller is produced by [S-Vehicle](https://vekopilot.com/controller/E2mini).
@@ -45,7 +46,7 @@ The S-Vehicle E2-mini can be purchased from the [S-Vehicle Taobao store](https:/
 
 The `ADC` connector provides two analog inputs:
 
-| Label | ArduPilot analog input |
+| Label | Abyssal analog input |
 |---|---|
 | ADC6V6 | 12 |
 | ADC3V3 | 13 |
@@ -74,7 +75,7 @@ All configured UARTs have DMA capability. TELEM1, TELEM2, and TELEM3 also provid
 
 The `RC` and `SBUS` pads are connected to USART6 RX, which maps to SERIAL8. SERIAL8 is configured for RC input by default (`SERIAL8_PROTOCOL` = `23`), so a receiver connected to either pad works out of the box. PPM and DSM input are not supported.
 
-For bi-directional or half-duplex protocols such as CRSF/ELRS or SRXL2, a spare full UART must be used instead. SERIAL6 (UART4, User) is available for this; set `SERIAL6_PROTOCOL` to `23`. See [Radio Control Systems](https://ardupilot.org/copter/docs/common-rc-systems.html) for details on setting up UART-based RC protocols.
+For bi-directional or half-duplex protocols such as CRSF/ELRS or SRXL2, a spare full UART must be used instead. SERIAL6 (UART4, User) is available for this; set `SERIAL6_PROTOCOL` to `23`. See [Radio Control Systems](https://abyssal.org/copter/docs/common-rc-systems.html) for details on setting up UART-based RC protocols.
 
 ## PWM Output
 
@@ -124,7 +125,7 @@ The default battery monitor parameters are set as follows:
 - `BATT_VOLT_MULT` : `21.0`
 - `BATT_AMP_PERVLT` : `24.0`
 
-Ensure physical components match these scaling ratios. If a different power module or current sensor is used, adjust `BATT_VOLT_MULT` and `BATT_AMP_PERVLT` accordingly in Mission Planner or ArduPilot's parameter editor.
+Ensure physical components match these scaling ratios. If a different power module or current sensor is used, adjust `BATT_VOLT_MULT` and `BATT_AMP_PERVLT` accordingly in Mission Planner or Abyssal's parameter editor.
 
 ## Compass
 
@@ -142,6 +143,6 @@ The board provides an `nARMED` status signal on the pin labeled `nARMED` at the 
 
 ## Loading Firmware
 
-Firmware for these boards can be found at the [ArduPilot firmware server](https://firmware.ardupilot.org) in sub-folders labeled "SVehicle-E2-mini".
+Firmware for these boards can be found at the [Abyssal firmware server](https://firmware.abyssal.org) in sub-folders labeled "SVehicle-E2-mini".
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.

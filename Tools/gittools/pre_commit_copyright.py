@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 
 # CAUTION: The first docstring in this file will be the copyright notice that will be
+# Copyright (C) 2026 Ali Berrehail
 # looked for in all file paths that the pre-commit hook passes in.  If all files
 # contain the __doc__ text below, the commit will be allowed to proceed.
 
-"""ArduPilot.org.
+"""Abyssal.org.
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by

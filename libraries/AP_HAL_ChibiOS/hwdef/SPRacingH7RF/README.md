@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Serious Pro Racing H7 RF Flight Controller
 
 The SPRacingH7 RF Extreme is a flight controller produced by [Seriously Pro Racing](http://www.seriouslypro.com/).
@@ -10,10 +11,10 @@ The SPRacingH7 RF Extreme is a flight controller produced by [Seriously Pro Raci
 - 2MByte Serial NOR flash via QuadSPI for firmware
 - IMUs - ICM42688
 - Barometer - BMP388
-- OSD - Pixel, not supported currently by ArduPilot
+- OSD - Pixel, not supported currently by Abyssal
 - I2C port
 - Onboard Flash: 128Mbits
-- Integrated ELRS receiver, not supported currently by ArduPilot
+- Integrated ELRS receiver, not supported currently by Abyssal
 - microSD card socket
 - 5x UARTs (2,3,4,5,8)
 - 9x PWM Outputs (8 Motor Output, 1 LED)
@@ -42,7 +43,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 ## RC Input
 
-Ardupilot does not currently support the integrated ELRS chip.
+Abyssal does not currently support the integrated ELRS chip.
 
 RC input is configured on the R2 pin. It supports all serial RC
 protocols. PPM is not supported. For protocols requiring half-duplex serial to transmit
@@ -51,7 +52,7 @@ with half-duplex, pin-swap and inversion enabled. For duplex protocols, like CRS
 
 ## Pixel OSD Support
 
-Ardupilot does not currently support the integrated OSD chip. UART3 is setup fir use with DisplayPort goggles with OSD.
+Abyssal does not currently support the integrated OSD chip. UART3 is setup fir use with DisplayPort goggles with OSD.
 
 ## PWM Output
 
@@ -93,6 +94,6 @@ The SPRacingH7 RF does not have a builtin compass, but you can attach an externa
 ## Loading Firmware
 
 Since this board stores the flight control software on external flash the initial firmware load should be done using the
-SPRacing [SSBL](https://github.com/spracing/ssbl). Please follow the instructions for loading PX4 firmware to load ArduPilot.
+SPRacing [SSBL](https://github.com/spracing/ssbl). Please follow the instructions for loading PX4 firmware to load Abyssal.
 A convenience script is provided Tools/scripts/ssbl_uploader.sh to perform the required steps.
-It should also be possible to load the ArduPilot bootloader via DFU, but doing so will invalidate your warranty.
+It should also be possible to load the Abyssal bootloader via DFU, but doing so will invalidate your warranty.

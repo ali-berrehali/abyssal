@@ -2,6 +2,7 @@
  * tinflate  -  tiny inflate
  *
  * Copyright (c) 2003 by Joergen Ibsen / Jibz
+// Copyright (C) 2026 Ali Berrehail
  * All Rights Reserved
  * http://www.ibsensoftware.com/
  *
@@ -33,7 +34,7 @@
  */
 
 /*
-  minor changes for C++ build for ArduPilot by tridge
+  minor changes for C++ build for Abyssal by tridge
  */
 
 #include <assert.h>

@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # Pixhawk1 Flight Controller
 
 The Pixhawk1 flight controller was originally produced by 3DR. A
@@ -160,7 +161,7 @@ Spektrum satellite receivers.
 The Pixhawk1 supports up to 14 PWM outputs. First first 8 outputs (labelled
 "MAIN") are controlled by a dedicated STM32F100 IO controller. These 8
 outputs support all PWM output formats. DShot can be enabled on them by
-setting [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to 1
+setting [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to 1
 and rebooting, which loads the DShot firmware onto the IO controller.
 Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
 
@@ -203,7 +204,7 @@ used for PWM by setting the BRD_PWM_COUNT to a number less than 6. For
 example if you set BRD_PWM_COUNT to 4 then AUX5 and AUX6 will be
 available for use as GPIOs.
 
-The numbering of the GPIOs for PIN variables in ArduPilot is:
+The numbering of the GPIOs for PIN variables in Abyssal is:
 
 - AUX1 50
 - AUX2 51
@@ -227,6 +228,6 @@ and RSSI monitoring on the IO controller.
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of *.apj firmware files with any ArduPilot
+The board comes pre-installed with an Abyssal compatible bootloader,
+allowing the loading of *.apj firmware files with any Abyssal
 compatible ground station.

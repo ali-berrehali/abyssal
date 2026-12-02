@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 '''
 AP_FLAKE8_CLEAN
@@ -101,7 +102,7 @@ class EnumDocco(object):
     def enumerations_from_file(self, source_file):
         def debug(x):
             pass
-        # if source_file == "/home/pbarker/rc/ardupilot/libraries/AP_HAL/AnalogIn.h":
+        # if source_file == "/home/pbarker/rc/abyssal/libraries/AP_HAL/AnalogIn.h":
         #     debug = print
         state_outside = "outside"
         state_inside = "inside"

@@ -1,8 +1,9 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "Copter.h"
 #include <AP_ESC_Telem/AP_ESC_Telem.h>
 
 /*****************************************************************************
-*   The init_ardupilot function processes everything we need for an in - air restart
+*   The init_abyssal function processes everything we need for an in - air restart
 *        We will determine later if we are actually on the ground and process a
 *        ground start in that case.
 *
@@ -13,7 +14,7 @@ static void failsafe_check_static()
     copter.failsafe_check();
 }
 
-void Copter::init_ardupilot()
+void Copter::init_abyssal()
 {
     // init winch
 #if AP_WINCH_ENABLED

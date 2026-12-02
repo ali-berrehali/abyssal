@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -25,7 +26,7 @@ pbarker@fx:~$ cat /tmp/extra.hwdef
 define AP_TEMPERATURE_SENSOR_ENABLED 1
 define AP_TEMPERATURE_SENSOR_BACKEND_DEFAULT_ENABLED 1
 pbarker@fx:~$ ./waf configure --board=CubeOrange --extra-hwdef=/tmp/extra.hwdef
-pbarker@fx:~/rc/ardupilot(pr/SHT3x)$ ./waf rover --upload
+pbarker@fx:~/rc/abyssal(pr/SHT3x)$ ./waf rover --upload
 
 # when plugging into I2C2 on a CubeOrange:
 param set TEMP1_TYPE 8

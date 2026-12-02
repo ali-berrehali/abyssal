@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  *       Example sketch to demonstrate use of LowPassFilter library.
  *       Code by Randy Mackay. DIYDrones.com
@@ -19,7 +20,7 @@ LowPassFilterFloat low_pass_filter;
 void setup()
 {
     // introduction
-    hal.console->printf("ArduPilot LowPassFilter test ver 1.0\n\n");
+    hal.console->printf("Abyssal LowPassFilter test ver 1.0\n\n");
 
     // set-up filter
     low_pass_filter.set_cutoff_frequency(1.0f);

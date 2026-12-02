@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # 3DR (mRo) Control Zero H7 OEM Flight Controller revision G
 
 The Control Zero H7 OEM revision G is a flight controller produced by [3DR (mRo)](https://store.3dr.com/control-zero-h7-oem-g/).
@@ -120,10 +121,10 @@ This board has a built-in voltage and current sensors. The following settings ne
 
 `./waf configure --board=3DRControlZeroG`
 
-`./waf copter` (check ArduPilot's docs for more info about the available targets)
+`./waf copter` (check Abyssal's docs for more info about the available targets)
 
 The compiled binary will be located in `build/3DRControlZeroG/bin/arducopter.apj`.
 
 ## Uploading Firmware
 
-Any Control Zero H7 OEM revision G has a preloaded Ardupilot bootloader, which allows the user to use a compatible Ground Station software to upload the `.apj` file.
+Any Control Zero H7 OEM revision G has a preloaded Abyssal bootloader, which allows the user to use a compatible Ground Station software to upload the `.apj` file.

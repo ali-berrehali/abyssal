@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "SIM_BattMonitor_SMBus.h"
 
 SITL::SIM_BattMonitor_SMBus::SIM_BattMonitor_SMBus() :
@@ -56,7 +57,7 @@ SITL::SIM_BattMonitor_SMBus::SIM_BattMonitor_SMBus() :
 
     set_register(SMBusBattDevReg::SERIAL, (uint16_t)12345);
 
-    const char *manufacturer_name = "ArduPilot";
+    const char *manufacturer_name = "Abyssal";
     set_block(SMBusBattDevReg::MANUFACTURE_NAME, manufacturer_name);
 
     const char *device_name = "SITLBatMon_V0.99";

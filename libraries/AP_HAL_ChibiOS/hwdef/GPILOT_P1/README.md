@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # G-Pilot P1 Flight Controller
 
 ![G-Pilot P1](gpilot_p1.jpg)
@@ -67,7 +68,7 @@ The G-Pilot P1 provides a total of 14 PWM output channels divided into PWM pins 
 | **Aux Group 1**  | Channels 9, 10, 11, 12 | TIM1         | PWM  / DShot        |
 | **Aux Group 2**  | Channels 13, 14        | TIM4         | PWM  / DShot        |
 
-DShot on the Main (IOMCU) outputs requires [BRD_IO_DSHOT](https://ardupilot.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
+DShot on the Main (IOMCU) outputs requires [BRD_IO_DSHOT](https://abyssal.org/copter/docs/parameters.html#brd-io-dshot-load-dshot-fw-on-io) to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, DSM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
 
 **PWM Voltage Selector:** Users can switch the main servo PWM voltage level between **3.3V** and **5V** via the Full Parameter List using the `BRD_PWM_VOLT_SEL` parameter. By default, it is configured for **3.3V** output (`BRD_PWM_VOLT_SEL = 0`). Setting this parameter to `1` shifts the voltage max to 5V to help reduce ESC noise interference. Please note that this option only affects the **8 main outputs** controlled by the IOMCU, not the **6 auxiliary outputs** driven by the FMU.
 
@@ -107,16 +108,16 @@ The GPILOT P1 has a RM-3100 built-in compass. Often this internal compass is dis
 
 ## RC Input
 
-* **RC Input:** A dedicated 3-pin 2.54mm pitch header is provided for receiver connections. Although commonly labeled or used for SBUS, this input automatically detects and accepts all ArduPilot unidirectional RC protocols.
-* **CRSF / ELRS**: For bidirectional protocols like TBS Crossfire, a full UART connection is required. Users can conveniently connect their receivers to the Telem1, Telem2, or Serial5 ports. To enable this, the corresponding SERIALx_PROTOCOL parameter must be configured to 23 (RCIN) via the ground station software. SERIALx_OPTIONS may also need configuring, see [RC systems](https://ardupilot.org/plane/docs/common-rc-systems.html)
+* **RC Input:** A dedicated 3-pin 2.54mm pitch header is provided for receiver connections. Although commonly labeled or used for SBUS, this input automatically detects and accepts all Abyssal unidirectional RC protocols.
+* **CRSF / ELRS**: For bidirectional protocols like TBS Crossfire, a full UART connection is required. Users can conveniently connect their receivers to the Telem1, Telem2, or Serial5 ports. To enable this, the corresponding SERIALx_PROTOCOL parameter must be configured to 23 (RCIN) via the ground station software. SERIALx_OPTIONS may also need configuring, see [RC systems](https://abyssal.org/plane/docs/common-rc-systems.html)
 
 ## Firmware
 
-Firmware for the G-PILOT P1 is available from [ArduPilot Firmware Server](https://firmware.ardupilot.org) under the `GPILOT_P1` target.
+Firmware for the G-PILOT P1 is available from [Abyssal Firmware Server](https://firmware.abyssal.org) under the `GPILOT_P1` target.
 
 ## Loading Firmware
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of *.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an Abyssal compatible bootloader, allowing the loading of *.apj firmware files with any Abyssal compatible ground station.
 
 ## Package Contents
 

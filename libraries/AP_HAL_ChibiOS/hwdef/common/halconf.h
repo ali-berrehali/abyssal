@@ -1,5 +1,6 @@
 /*
     ChibiOS - Copyright (C) 2006..2016 Giovanni Di Sirio
+// Copyright (C) 2026 Ali Berrehail
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -91,7 +92,7 @@
 
 /**
  * @brief Enables the GPT subsystem. We don't need it on most boards
- * in ArduPilot, so it is disabled by default
+ * in Abyssal, so it is disabled by default
  */
 #if !defined(HAL_USE_GPT) || defined(__DOXYGEN__)
 #define HAL_USE_GPT                 FALSE

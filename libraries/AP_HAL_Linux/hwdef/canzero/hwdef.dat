@@ -22,9 +22,9 @@ define HAL_GPIO_A_LED_PIN        22
 define HAL_GPIO_B_LED_PIN        27
 define HAL_GPIO_C_LED_PIN        6
 
-define HAL_BOARD_LOG_DIRECTORY "/home/pi/ardupilot/logs"
-define HAL_BOARD_TERRAIN_DIRECTORY "/home/pi/ardupilot/terrain"
-define HAL_BOARD_STORAGE_DIRECTORY "/home/pi/ardupilot"
+define HAL_BOARD_LOG_DIRECTORY "/home/pi/abyssal/logs"
+define HAL_BOARD_TERRAIN_DIRECTORY "/home/pi/abyssal/terrain"
+define HAL_BOARD_STORAGE_DIRECTORY "/home/pi/abyssal"
 
 define HAL_DEFAULT_INS_FAST_SAMPLE 0
 

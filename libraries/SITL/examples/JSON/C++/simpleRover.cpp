@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -77,7 +78,7 @@ bool simpleRover::update(simpleRover &rover, uint16_t servo_out[]) {
 }
 
 int main() {
-    // init the ArduPilot connection
+    // init the Abyssal connection
     libAP_JSON ap;
     if (ap.InitSockets("127.0.0.1", 9002))
     {

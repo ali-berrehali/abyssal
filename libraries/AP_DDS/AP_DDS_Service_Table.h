@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "uxr/client/client.h"
 #include <AP_DDS/AP_DDS_config.h>
 
@@ -33,8 +34,8 @@ constexpr struct AP_DDS_Client::Service_table AP_DDS_Client::services[] = {
         .rep_id = to_underlying(ServiceIndex::ARMING_MOTORS),
         .service_rr = Service_rr::Replier,
         .service_name = "arm_motorsService",
-        .request_type = "ardupilot_msgs::srv::dds_::ArmMotors_Request_",
-        .reply_type = "ardupilot_msgs::srv::dds_::ArmMotors_Response_",
+        .request_type = "abyssal_msgs::srv::dds_::ArmMotors_Request_",
+        .reply_type = "abyssal_msgs::srv::dds_::ArmMotors_Response_",
         .request_topic_name = "arm_motorsRequest",
         .reply_topic_name = "arm_motorsReply",
         .qos = {
@@ -51,8 +52,8 @@ constexpr struct AP_DDS_Client::Service_table AP_DDS_Client::services[] = {
         .rep_id = to_underlying(ServiceIndex::MODE_SWITCH),
         .service_rr = Service_rr::Replier,
         .service_name = "mode_switchService",
-        .request_type = "ardupilot_msgs::srv::dds_::ModeSwitch_Request_",
-        .reply_type = "ardupilot_msgs::srv::dds_::ModeSwitch_Response_",
+        .request_type = "abyssal_msgs::srv::dds_::ModeSwitch_Request_",
+        .reply_type = "abyssal_msgs::srv::dds_::ModeSwitch_Response_",
         .request_topic_name = "mode_switchRequest",
         .reply_topic_name = "mode_switchReply",
     },
@@ -75,8 +76,8 @@ constexpr struct AP_DDS_Client::Service_table AP_DDS_Client::services[] = {
         .rep_id = to_underlying(ServiceIndex::TAKEOFF),
         .service_rr = Service_rr::Replier,
         .service_name = "experimental/takeoffService",
-        .request_type = "ardupilot_msgs::srv::dds_::Takeoff_Request_",
-        .reply_type = "ardupilot_msgs::srv::dds_::Takeoff_Response_",
+        .request_type = "abyssal_msgs::srv::dds_::Takeoff_Request_",
+        .reply_type = "abyssal_msgs::srv::dds_::Takeoff_Response_",
         .request_topic_name = "experimental/takeoffRequest",
         .reply_topic_name = "experimental/takeoffReply",
     },

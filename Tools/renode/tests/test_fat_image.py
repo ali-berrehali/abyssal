@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
 # AP_FLAKE8_CLEAN
 
@@ -78,8 +79,8 @@ def test_create_sparse_fat32_image(tmp_path, monkeypatch):
         volume_entry = stream.read(32)
     for boot in (primary_boot, backup_boot):
         assert struct.unpack_from('<HH', boot, 24) == (63, 32)
-        assert boot[71:82] == b'ARDUPILOT  '
-    assert volume_entry[:11] == b'ARDUPILOT  '
+        assert boot[71:82] == b'ABYSSAL  '
+    assert volume_entry[:11] == b'ABYSSAL  '
     assert volume_entry[11] == 0x08
 
     fsck = shutil.which('fsck.fat')

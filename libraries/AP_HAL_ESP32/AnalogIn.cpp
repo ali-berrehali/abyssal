@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * This file is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -140,7 +141,7 @@ void adc_calibration_deinit(adc_cali_handle_t handle)
 #endif
 }
 
-//ardupin is the ardupilot assigned number, starting from 1-8(max)
+//ardupin is the abyssal assigned number, starting from 1-8(max)
 AnalogSource::AnalogSource(int16_t ardupin, adc_channel_t adc_channel, float scaler, float initial_value) :
     _adc_channel(adc_channel),
     _ardupin(ardupin),

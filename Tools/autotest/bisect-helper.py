@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 
-'''A helper script for bisecting common problems when working with ArduPilot
+'''A helper script for bisecting common problems when working with Abyssal
 
 When running bisections, you should
 

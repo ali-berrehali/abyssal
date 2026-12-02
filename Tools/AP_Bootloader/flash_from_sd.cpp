@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 #include "flash_from_sd.h"
 
 #if AP_BOOTLOADER_FLASH_FROM_SD_ENABLED
@@ -296,13 +297,13 @@ bool flash_from_sd()
     bool ret = false;
 
     // expected filepath for abin:
-    const char *abin_path = "/ardupilot.abin";
+    const char *abin_path = "/abyssal.abin";
     // we rename to this before verifying the abin:
-    const char *verify_abin_path = "/ardupilot-verify.abin";
+    const char *verify_abin_path = "/abyssal-verify.abin";
     // we rename to this before flashing the abin:
-    const char *flash_abin_path = "/ardupilot-flash.abin";
+    const char *flash_abin_path = "/abyssal-flash.abin";
     // we rename to this after flashing the abin:
-    const char *flashed_abin_path = "/ardupilot-flashed.abin";
+    const char *flashed_abin_path = "/abyssal-flashed.abin";
 
     ABinVerifier *verifier = nullptr;
     ABinFlasher *flasher = nullptr;

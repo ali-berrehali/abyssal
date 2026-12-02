@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # CORVON V5 Flight Controller
 
 The CORVON V5 is a flight controller built to the Pixhawk FMUv5 design
@@ -41,13 +42,13 @@ ports do not. Only USART2 and USART3 have DMA capability.
 ## RC Input
 
 RC input is on the RC pin, which is also brought out on the DSM/SBUS/RSSI
-connector. It supports unidirectional ArduPilot RC protocols (PPM, SBUS,
+connector. It supports unidirectional Abyssal RC protocols (PPM, SBUS,
 DSM/Spektrum, etc.). A Spektrum/DSM satellite can be powered from the
 board (power is switchable).
 
 For bi-directional protocols, like CRSF/ELRS, the receiver must be
 connected to a UART with DMA, like USART2 or USART3. See
-[RC Systems](https://ardupilot.org/plane/docs/common-rc-systems.html) for
+[RC Systems](https://abyssal.org/plane/docs/common-rc-systems.html) for
 more information on setup.
 
 ## PWM Output
@@ -123,9 +124,9 @@ switchable silent control.
 
 ## Loading Firmware
 
-The board ships with an ArduPilot-compatible bootloader, so `*.apj`
-firmware files can be flashed from any ArduPilot-compatible ground
+The board ships with an Abyssal-compatible bootloader, so `*.apj`
+firmware files can be flashed from any Abyssal-compatible ground
 station.
 
 Firmware images are published under the `CORVON_V5` folder of
-[firmware.ardupilot.org](https://firmware.ardupilot.org).
+[firmware.abyssal.org](https://firmware.abyssal.org).

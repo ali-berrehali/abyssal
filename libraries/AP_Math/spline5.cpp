@@ -1,7 +1,8 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
  * spline5.cpp
  *
- * Created by William Geyer and Chris Olson modified for ardupilot
+ * Created by William Geyer and Chris Olson modified for abyssal
  * Original work by Ryan Muller
  * https://gist.github.com/ryanthejuggler/4132103
  * released under the Creative Commons CC0 License

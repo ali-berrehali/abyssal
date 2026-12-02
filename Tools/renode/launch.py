@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Ali Berrehail
 # AP_FLAKE8_CLEAN
-"""Graphical target/device launcher for ArduPilot Renode boards.
+"""Graphical target/device launcher for Abyssal Renode boards.
 
 The Target tab selects a board, firmware and bootloader. The Config tab
 attaches emulated devices to ports derived from the board hwdef. The Physics
@@ -96,7 +97,7 @@ METRICS_COMMAND = (
 MONITOR_COMMAND_ERROR_RE = re.compile(
     r"There was an error executing command|\bError E\d+:")
 
-RENODE_DOWNLOAD_BASE = 'https://firmware.ardupilot.org/Tools/Renode/'
+RENODE_DOWNLOAD_BASE = 'https://firmware.abyssal.org/Tools/Renode/'
 RENODE_LATEST_URL = urllib.parse.urljoin(RENODE_DOWNLOAD_BASE, 'latest.json')
 RENODE_SELECTION = 'selected.json'
 HAS_TAR_DATA_FILTER = hasattr(tarfile, 'data_filter')
@@ -292,8 +293,8 @@ def execute_monitor_command_batch(client, commands, rollback_commands=()):
 def default_renode_cache():
     root = os.environ.get('XDG_CACHE_HOME')
     if root:
-        return Path(root).expanduser() / 'ardupilot' / 'renode'
-    return Path.home() / '.cache' / 'ardupilot' / 'renode'
+        return Path(root).expanduser() / 'abyssal' / 'renode'
+    return Path.home() / '.cache' / 'abyssal' / 'renode'
 
 
 def find_physics_binary(explicit=None):
@@ -328,7 +329,7 @@ def host_target(system=None, machine=None):
         'arm64': 'aarch64' if system == 'linux' else 'arm64',
     }
     if system not in platforms or machine not in architectures:
-        raise RuntimeError('no ArduPilot Renode download for %s/%s' %
+        raise RuntimeError('no Abyssal Renode download for %s/%s' %
                            (system, machine))
     return platforms[system], architectures[machine]
 
@@ -376,7 +377,7 @@ def select_renode_package(latest, system=None, machine=None):
 
 
 def fetch_renode_latest(opener=None):
-    """Fetch uncached current-version metadata from firmware.ardupilot.org."""
+    """Fetch uncached current-version metadata from firmware.abyssal.org."""
     opener = opener or urllib.request.urlopen
     separator = '&' if '?' in RENODE_LATEST_URL else '?'
     url = '%s%st=%u' % (RENODE_LATEST_URL, separator, time.time_ns())
@@ -411,7 +412,7 @@ def cached_renode(cache, latest=None, package=None):
                 not executable.is_relative_to(install) or
                 not executable.is_file()):
             return None
-        manifest = json.loads((install / 'ardupilot-renode.json').read_text())
+        manifest = json.loads((install / 'abyssal-renode.json').read_text())
     except (KeyError, OSError, ValueError, json.JSONDecodeError):
         return None
     if latest is not None and package is not None:
@@ -550,7 +551,7 @@ def install_current_renode(cache, latest=None, progress=None, opener=None):
             'runtime_identifier': package['runtime_identifier'],
             'executable': str(executable.relative_to(payload)),
         }
-        (payload / 'ardupilot-renode.json').write_text(
+        (payload / 'abyssal-renode.json').write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + '\n')
         if install.exists():
             shutil.rmtree(install)
@@ -1527,7 +1528,7 @@ def main():
     parser.add_argument('--renode', help='Renode executable passed to run.py')
     parser.add_argument('--renode-cache',
                         help='Renode and model data download cache '
-                             '(default: ~/.cache/ardupilot/renode)')
+                             '(default: ~/.cache/abyssal/renode)')
     parser.add_argument('--state-dir', help='persistent state directory passed to run.py')
     parser.add_argument('--monitor-port', type=int, default=12390)
     parser.add_argument('--uart-port', type=int, default=5762)
@@ -1581,7 +1582,7 @@ def main():
     boards = gen_board.supported_boards(ROOT)
 
     window = QWidget()
-    window.setWindowTitle('ArduPilot Renode launcher')
+    window.setWindowTitle('Abyssal Renode launcher')
     outer = QVBoxLayout(window)
 
     tabs = QTabWidget()
@@ -1734,7 +1735,7 @@ def main():
     physics_tab = QWidget()
     physics_layout = QVBoxLayout(physics_tab)
     physics_help = QLabel(
-        'Run an ArduPilot SITL vehicle model as a standalone lockstep '
+        'Run an Abyssal SITL vehicle model as a standalone lockstep '
         'sidecar. Physics can be connected and disconnected while Renode is '
         'running; reconnecting preserves the physical vehicle across a '
         'flight-controller reset. Stop the sidecar to change model or '
@@ -2056,7 +2057,7 @@ def main():
             selected = attachment.get('configuration', {}).get(
                 'orientation', default)
             orientation.setCurrentIndex(orientation.findData(selected))
-            title = ('ArduPilot orientation' if device['category'] == 'Rangefinder'
+            title = ('Abyssal orientation' if device['category'] == 'Rangefinder'
                      else 'Sensor orientation')
             form.addRow(title, orientation)
         physics_channel = None

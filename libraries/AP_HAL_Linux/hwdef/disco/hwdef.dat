@@ -11,9 +11,9 @@ COMPASS AK8963 I2C:1:0x0d ROTATION_NONE
 BARO MS5607 I2C:1:0x77
 
 
-define HAL_BOARD_LOG_DIRECTORY "/data/ftp/internal_000/ardupilot/logs"
-define HAL_BOARD_TERRAIN_DIRECTORY "/data/ftp/internal_000/ardupilot/terrain"
-define HAL_BOARD_STORAGE_DIRECTORY "/data/ftp/internal_000/ardupilot"
+define HAL_BOARD_LOG_DIRECTORY "/data/ftp/internal_000/abyssal/logs"
+define HAL_BOARD_TERRAIN_DIRECTORY "/data/ftp/internal_000/abyssal/terrain"
+define HAL_BOARD_STORAGE_DIRECTORY "/data/ftp/internal_000/abyssal"
 
 # heater support:
 define HAL_UTILS_HEAT HAL_LINUX_HEAT_PWM
@@ -43,7 +43,7 @@ define HAL_FLOW_PX4_BOTTOM_FLOW_VALUE_THRESHOLD 5000
 define HAL_RCOUT_DISCO_BLDC_I2C_BUS 1
 define HAL_RCOUT_DISCO_BLDC_I2C_ADDR 0x08
 
-define HAL_PARAM_DEFAULTS_PATH "/data/ftp/internal_000/ardupilot/disco.parm"
+define HAL_PARAM_DEFAULTS_PATH "/data/ftp/internal_000/abyssal/disco.parm"
 
 # focal length 2.21mm pixel size 3.6 um, 2x binning in each direction
 # 240x240 crop rescaled to 64x64
@@ -54,7 +54,7 @@ define HAL_PARAM_DEFAULTS_PATH "/data/ftp/internal_000/ardupilot/disco.parm"
 # the disco has challenges with its magnetic setup
 define AP_COMPASS_OFFSETS_MAX_DEFAULT 2200
 
-define HAL_GPIO_SCRIPT "/data/ftp/internal_000/ardupilot/gpio.sh"
+define HAL_GPIO_SCRIPT "/data/ftp/internal_000/abyssal/gpio.sh"
 
 define AP_BATTERY_BEBOP_ENABLED AP_BATTERY_BACKEND_DEFAULT_ENABLED
 define HAL_BATT_MONITOR_DEFAULT AP_BattMonitor::Type::BEBOP

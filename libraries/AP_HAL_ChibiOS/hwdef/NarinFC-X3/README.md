@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 Ali Berrehail -->
 # [NarinFC-X3 VOLOLAND Inc.](https://vololand.com/pages/product/computer "NarinFC-X3")
 
 ## Introduction
@@ -73,20 +74,20 @@ Compared with previous autopilots, it has better performance and higher reliabil
 ![I2C, UART2 Port](./images/1.2C1_UART2_PORT.png "I2C, UART2 Port")
 
 - I2C1
-- UART 2: Ardupilot port Serial2 GPS1
+- UART 2: Abyssal port Serial2 GPS1
 
 ### 2. UART 7, UART 4 Port
 
 ![UART 7, UART 4 Port](./images/2.UART7_UART4_PORT.png "UART 7, UART 4 Port")
 
-- UART 7: Ardupilot port Serial7 Telem_2
-- UART 4: Ardupilot port Serial4 Telem_1
+- UART 7: Abyssal port Serial7 Telem_2
+- UART 4: Abyssal port Serial4 Telem_1
 
 ### 3. UART 6, RSSI Port
 
 ![UART 6, RSSI Port](./images/3.UART6_RSSI_PORT.png "UART 6, RSSI Port")
 
-- UART 6: Ardupilot port Serial6 Receiver
+- UART 6: Abyssal port Serial6 Receiver
 
 ### 4. CAN Port
 
@@ -114,7 +115,7 @@ Compared with previous autopilots, it has better performance and higher reliabil
 
 ### 7. UART 3 Port
 
-- UART 3: Ardupilot port Serial3 MSP Display Port
+- UART 3: Abyssal port Serial3 MSP Display Port
 
 ![UART 3 Port](./images/7.UART3_PORT.png "UART 3 Port")
 
@@ -206,8 +207,8 @@ Firmware for this board can be found here in sub-folders labeled “NarinFC-X3�
 
 ## Loading Firmware
 
-This board comes with ArduPilot firmware pre-installed and other vehicle/revision ArduPilot firmware can be loaded using most Ground Control Stations.
-Firmware for these boards can be found [https://firmware.ardupilot.org](https://firmware.ardupilot.org "https://fireware.ardupilot.org") in sub-folders labeled “NarinFC-X3”.
-The board comes pre-installed with an ArduPilot bootloader, allowing the loading of \*.apj firmware files with any ArduPilot compatible ground station, such as Mission Planner.
+This board comes with Abyssal firmware pre-installed and other vehicle/revision Abyssal firmware can be loaded using most Ground Control Stations.
+Firmware for these boards can be found [https://firmware.abyssal.org](https://firmware.abyssal.org "https://fireware.abyssal.org") in sub-folders labeled “NarinFC-X3”.
+The board comes pre-installed with an Abyssal bootloader, allowing the loading of \*.apj firmware files with any Abyssal compatible ground station, such as Mission Planner.
 
 ## [VOLOLAND Inc.](https://vololand.com "VOLOLAND Inc.")

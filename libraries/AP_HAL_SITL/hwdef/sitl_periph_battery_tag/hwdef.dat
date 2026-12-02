@@ -1,6 +1,6 @@
 include ../sitl_periph/hwdef.inc
 
-define CAN_APP_NODE_NAME "org.ardupilot.battery_tag"
+define CAN_APP_NODE_NAME "org.abyssal.battery_tag"
 define APJ_BOARD_ID 101
 
 define AP_SIM_PARAM_ENABLED 0

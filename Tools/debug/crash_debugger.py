@@ -9,6 +9,7 @@ Script to catch and give backtrace of a HardFault Crash
         python crash_debugger.py <elf_file> --swd-debug --gdb-port <gdb_port> --dump-fileout <dump_fileout>
         python crash_debugger.py <elf_file> --dump-debug --dump-filein <dump_filein>
     Copyright Siddharth Bharat Purohit, CubePilot Pty. Ltd. 2021
+# Copyright (C) 2026 Ali Berrehail
     based on http://www.cyrilfougeray.com/2020/07/27/firmware-logs-with-stack-trace.html
     Released under GNU GPL version 3 or later
 """
@@ -134,7 +135,7 @@ def swd_debug(args):
 
 if __name__ == '__main__':
     global spinner, process_cmd
-    parser = argparse.ArgumentParser(description='manipulate parameter defaults in an ArduPilot firmware')
+    parser = argparse.ArgumentParser(description='manipulate parameter defaults in an Abyssal firmware')
 
     parser.add_argument('elf_file')
     parser.add_argument('--dump-debug', action='store_true', help='generate stack trace from dump file')
