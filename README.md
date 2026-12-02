@@ -22,6 +22,11 @@ seabed / pipeline inspection); the thrusters and sonar run TRACK
 (Mode 23, target tracking + sonar avoidance). The web dashboard
 (`dashboard/`) monitors both live.
 
+Parts, as labelled on the diagram: Camera Dome (sees the pipeline),
+Thrusters (6-DOF movement), LED Light Bar (lights the seabed),
+Spotlights (bright forward lights), Frame (holds all parts),
+Top Cover (protects the electronics).
+
 The vehicle code is in `ArduSub/` (51 source files, 11,726 lines). The
 shared libraries it builds on are in `libraries/` (155 libraries).
 See [DISSECTION.md](DISSECTION.md) for a full anatomical breakdown of
