@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software in academic or published work, please cite it
+  as below. Please also state the vehicle firmware and version you used
+  (as reported at boot and in the logs) or the git commit hash, since
+  results depend on the release.
+type: software
+title: Abyssal
+abstract: >-
+  Abyssal is an autopilot firmware for remotely operated underwater
+  vehicles (ROVs) and submarines, with three additions: a seabed /
+  pipeline inspection mission, underwater target tracking with sonar
+  obstacle avoidance, and a web monitoring dashboard.
+authors:
+  - family-names: Berrehail
+    given-names: Ali
+    email: allaedine501@gmail.com
+repository-code: https://github.com/ali-berrehali/abyssal
+url: https://github.com/ali-berrehali/abyssal
+license: GPL-3.0-or-later
+keywords:
+  - autopilot
+  - ROV
+  - submarine
+  - robotics
+  - underwater
+  - inspection
+version: 4.8.0
