@@ -13,6 +13,15 @@ submarines, with three additions built on top of it:
 | Underwater target tracking + sonar obstacle avoidance | `ArduSub/mode_track.cpp`, `ArduSub/track_logic.h` |
 | Web monitoring dashboard | `dashboard/` |
 
+## The vehicle
+
+![Abyssal ROV — exploded diagram, annotated with the two new modes](abyssal-rov-diagram.png)
+
+Inspection ROV, 520 × 360 mm. The camera dome runs INSPECT (Mode 22,
+seabed / pipeline inspection); the thrusters and sonar run TRACK
+(Mode 23, target tracking + sonar avoidance). The web dashboard
+(`dashboard/`) monitors both live.
+
 The vehicle code is in `ArduSub/` (51 source files, 11,726 lines). The
 shared libraries it builds on are in `libraries/` (155 libraries).
 See [DISSECTION.md](DISSECTION.md) for a full anatomical breakdown of
