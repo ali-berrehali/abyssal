@@ -1,5 +1,9 @@
 # Abyssal
 
+> ✨ Dive Deeper — 🔍 Pipeline Inspection • 🎯 Target Tracking • 📡 Sonar Avoidance • 📊 Live Dashboard
+
+![Abyssal — ROV inspecting a subsea pipeline](abyssal-hero.png)
+
 Autopilot firmware for remotely operated underwater vehicles (ROVs) and
 submarines, with three additions built on top of it:
 
