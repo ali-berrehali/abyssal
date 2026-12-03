@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 import { pathToFileURL } from 'node:url';
 
 const modulePath = process.argv[2];

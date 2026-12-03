@@ -3209,7 +3209,7 @@ void GCS_MAVLINK::send_heartbeat() const
     mavlink_msg_heartbeat_send(
         chan,
         gcs().frame_type(),
-        MAV_AUTOPILOT_ARDUPILOTMEGA,
+        ABYSSAL_MAV_AUTOPILOT_TYPE,
         base_mode(),
         gcs().custom_mode(),
         system_status());
@@ -7956,7 +7956,7 @@ void GCS_MAVLINK::send_high_latency2() const
     mavlink_msg_high_latency2_send(chan, 
         AP_HAL::millis(), //[ms] Timestamp (milliseconds since boot or Unix epoch)
         gcs().frame_type(), // Type of the MAV (quadrotor, helicopter, etc.)
-        MAV_AUTOPILOT_ARDUPILOTMEGA, // Autopilot type / class. Use MAV_AUTOPILOT_INVALID for components that are not flight controllers.
+        ABYSSAL_MAV_AUTOPILOT_TYPE, // Autopilot type / class. Use MAV_AUTOPILOT_INVALID for components that are not flight controllers.
         gcs().custom_mode(), // A bitfield for use for autopilot-specific flags (2 byte version).
         global_position_current.lat, // [degE7] Latitude
         global_position_current.lng, // [degE7] Longitude

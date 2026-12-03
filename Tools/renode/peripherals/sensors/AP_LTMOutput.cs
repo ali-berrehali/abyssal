@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Receiver and analyser for Abyssal LightTelemetry output.
 using System;
 using Antmicro.Renode.Core;

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # hardware setup for V2450, based around FMUv3 but no IO MCU and
 # custom config options for ArduCopter
 

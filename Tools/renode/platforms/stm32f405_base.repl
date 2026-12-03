@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: Antmicro <www.antmicro.com>
+// Copyright (C) 2026 Ali Berrehail
 // SPDX-License-Identifier: MIT
 //
 // STM32F405 base platform for running Abyssal under Renode.

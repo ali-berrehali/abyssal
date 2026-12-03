@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # bootloader hw definition for the TUSTIN MACH flight controller
 
 MCU STM32H7xx STM32H743xx

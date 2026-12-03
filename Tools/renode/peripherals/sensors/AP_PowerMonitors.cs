@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Physics-driven I2C power monitors used by Abyssal battery backends.
 using System;
 using Antmicro.Renode.Core;

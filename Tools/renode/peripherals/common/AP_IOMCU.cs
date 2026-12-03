@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Minimal Abyssal IO-MCU register protocol peer. It represents a healthy
 // IO board with SBUS input from AP_RCInput and keeps enough register state for
 // FMU startup, safety handling, and output writes. The firmware CRC is supplied from the

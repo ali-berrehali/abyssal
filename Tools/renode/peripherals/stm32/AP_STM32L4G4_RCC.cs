@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Register-driven STM32L4/G4 clock controller. It models the complete clock
 // tree used by Abyssal AP_Periph targets and applies changing bus clocks to
 // Renode peripherals whose timing depends on them.

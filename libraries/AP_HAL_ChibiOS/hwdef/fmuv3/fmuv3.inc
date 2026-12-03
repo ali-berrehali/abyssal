@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # hw definition file for processing by chibios_hwdef.py
 # for FMUv3 hardware (ie. for Pixhawk1, Pixhawk2 cube, XUAV2.1 etc)
 

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // STM32G474 base platform for Abyssal AP_Periph targets.
 
 flash: Memory.MappedMemory @ sysbus 0x08000000

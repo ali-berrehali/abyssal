@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 include ../3DR-L431/hwdef-bl.inc
 
 APJ_BOARD_ID AP_HW_3DR-ASAUAV

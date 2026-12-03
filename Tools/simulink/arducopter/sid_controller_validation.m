@@ -1,3 +1,4 @@
+% Copyright (C) 2026 Ali Berrehail
 % Validation of the controller model
 %
 % The script initializes and runs the Simulink model in controller

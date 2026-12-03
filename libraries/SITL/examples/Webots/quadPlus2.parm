@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # Webots Plus quadcopter, matching worlds/webots_quadPlus.wbt
 #
 # The airframe's rotors are calibrated in the world file for a thrust-to-weight

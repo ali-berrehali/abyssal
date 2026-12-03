@@ -1,3 +1,4 @@
+% Copyright (C) 2026 Ali Berrehail
 % Reads Abyssal's system identification dataflash logs and extracts the SID
 % subsections of the fligts into .mat file, discarding all irrelevant data
 %

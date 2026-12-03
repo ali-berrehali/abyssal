@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Bridge a Renode CAN hub to Abyssal's UDP multicast CAN transport.
 //
 // The wire format matches the mcast driver used by SITL, libcanard, and

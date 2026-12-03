@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: Antmicro <www.antmicro.com>
+// Copyright (C) 2026 Ali Berrehail
 // SPDX-License-Identifier: MIT
 //
 // Vendored from Renode 1.16.1 platforms/cpus/stm32f746.repl (MIT).

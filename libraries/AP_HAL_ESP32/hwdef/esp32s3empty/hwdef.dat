@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 define HAL_ESP32_BOARD_NAME "esp32s3empty"
 
 define HAL_ESP32_RMT_RX_PIN_NUMBER GPIO_NUM_14

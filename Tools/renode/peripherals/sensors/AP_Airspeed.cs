@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Physics-driven MS4525 differential-pressure sensor. The DLVR backend uses
 // the same four-byte pressure and temperature layout at address 0x28; writes
 // trigger a conversion on MS4525 and are harmless for DLVR.

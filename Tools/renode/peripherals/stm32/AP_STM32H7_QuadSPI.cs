@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // STM32H7 QUADSPI compatibility for the ChibiOS driver used by Abyssal.
 //
 // STM32H7 rev. Y devices require command-only transfers to put the command in

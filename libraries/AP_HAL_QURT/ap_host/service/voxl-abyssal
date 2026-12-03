@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2026 Ali Berrehail
 
 print_usage() {
     echo -e "\nUsage: voxl-abyssal"

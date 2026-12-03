@@ -1,3 +1,4 @@
+% Copyright (C) 2026 Ali Berrehail
 % Configuration script for the control model validation
 % Determines simulated and measured signals that are compared to validate
 % the control model

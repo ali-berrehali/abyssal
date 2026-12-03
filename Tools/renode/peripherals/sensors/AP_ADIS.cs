@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Register transports for the two ADIS protocol variants used by Abyssal,
 // with product identity, writable configuration registers and clear
 // diagnostic state. Burst and FIFO samples follow physics truth after

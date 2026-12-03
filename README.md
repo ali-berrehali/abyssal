@@ -109,6 +109,6 @@ g++ -std=c++17 -Wall -Wextra -I ArduSub ArduSub/tests/track_logic_test.cpp -o /t
 
 ## License
 
-GPLv3 — see [COPYING.txt](COPYING.txt). The license text is unchanged.
+GPLv3, based on ArduPilot — see COPYING.txt. Copyright (C) 2026 Ali Berrehail for the Abyssal modifications and additions.
 
 Copyright (c) 2026 Ali Berrehail.

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Reusable timed UART frame source for Abyssal serial peripheral models.
 using System;
 using Antmicro.Migrant;

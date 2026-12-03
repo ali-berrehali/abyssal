@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # drone specific settings
 FRAME_CLASS 1
 MOT_PWM_TYPE 3 # brushed motor PWM

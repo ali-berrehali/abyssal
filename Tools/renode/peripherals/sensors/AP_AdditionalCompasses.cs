@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Physics-driven I2C compass models used by Abyssal production backends.
 using System;
 using Antmicro.Renode.Core;

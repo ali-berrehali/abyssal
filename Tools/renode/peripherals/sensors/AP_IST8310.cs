@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Physics-driven IST8310 compass model for the Abyssal I2C backend.
 using System;
 using Antmicro.Renode.Core;

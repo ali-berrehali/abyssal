@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 //
 // Adds the STM32 timer update-DMA request omitted by Renode's stock
 // STM32_Timer model. Abyssal's DShot and serial-ESC output use TIMx_DIER.UDE

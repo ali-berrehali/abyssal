@@ -1,8 +1,9 @@
+# Copyright (C) 2026 Ali Berrehail
 repositories:
-  ardupilot:
+  abyssal:
     type: git
-    url: https://github.com/ArduPilot/ardupilot.git
-    version: master
+    url: https://github.com/ali-berrehali/abyssal.git
+    version: main
   micro_ros_agent:
     type: git
     url: https://github.com/micro-ROS/micro-ROS-Agent.git

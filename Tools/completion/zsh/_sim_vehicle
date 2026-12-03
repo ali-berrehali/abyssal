@@ -1,4 +1,5 @@
 #compdef sim_vehicle.py
+# Copyright (C) 2026 Ali Berrehail
 #autoload
 
 local -a vehicles

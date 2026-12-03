@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 //
 // Replays lost UART RX DMA requests. A real USART's DMA request is a
 // level signal: if the stream is disabled when a byte arrives, the

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # Webots tricopter, matching worlds/webots_tricopter.wbt
 #
 # The world's rotors are calibrated for a thrust-to-weight of about 2.2, so

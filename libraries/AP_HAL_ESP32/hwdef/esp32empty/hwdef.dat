@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # This board that does not contain any sensors (but pins are active),
 # it is a great help for a novice user, by flashing an empty board,
 # you can connect via Mavlink (Mission Planner - MP) and gradually add

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 
 # if the user has both isolated sensors enabled then force-enable the
 #  non-isolated IMU regardless of parameter setting.  This is done in

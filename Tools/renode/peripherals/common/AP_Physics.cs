@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Lockstep bridge between Renode virtual time and an Abyssal physics
 // sidecar. Sensor models obtain an atomic, machine-scoped truth snapshot
 // from AP_PhysicsState so every value within a sample comes from one step.

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // External GPIO stimulus for Abyssal RPM and wheel-encoder inputs. Signals
 // are scheduled only while a generator is active, so unused GPIOs add no work
 // to Renode's clock hot path.

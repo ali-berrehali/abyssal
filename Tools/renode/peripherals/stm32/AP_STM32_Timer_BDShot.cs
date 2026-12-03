@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 //
 // Bidirectional DShot bridge for one STM32 timer group.
 //

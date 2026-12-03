@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Streaming logic analyser for the renode-la libsigrok driver. Renode's UART
 // and SPI models exchange complete bytes, so this peripheral turns those byte
 // transactions back into timestamped pin edges and rasterises them only while

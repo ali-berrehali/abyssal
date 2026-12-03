@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # hw definition file for processing by chibios_hwdef.py
 #following exapmle: 
 #https://github.com/Abyssal/abyssal/blob/master/libraries/AP_HAL_ChibiOS/hwdef/mRoControlZeroH7/hwdef.dat#L105

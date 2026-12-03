@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 //
 // STM32H7 SDMMC with a working internal DMA (IDMA).
 //

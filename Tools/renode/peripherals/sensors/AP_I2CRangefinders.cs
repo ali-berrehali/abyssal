@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Physics-driven I2C rangefinders used by the Abyssal production backends.
 using System;
 using System.Collections.Generic;

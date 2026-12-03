@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Physics-driven I2C temperature-sensor models used by Abyssal backends.
 using System;
 using Antmicro.Renode.Core;

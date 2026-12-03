@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /*
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -205,7 +206,7 @@ void ADSB::send_report(const class Aircraft &aircraft)
     if (now - last_heartbeat_ms >= 1000) {
         mavlink_heartbeat_t heartbeat;
         heartbeat.type = MAV_TYPE_ADSB;
-        heartbeat.autopilot = MAV_AUTOPILOT_ARDUPILOTMEGA;
+        heartbeat.autopilot = ABYSSAL_MAV_AUTOPILOT_TYPE;
         heartbeat.base_mode = 0;
         heartbeat.system_status = 0;
         heartbeat.mavlink_version = 0;

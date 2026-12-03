@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 //
 // Independent watchdog model. Abyssal arms the IWDG by default, which
 // interferes with debugging when Renode advances peripheral time while the

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Register-oriented IMUs used by Abyssal, with physics-driven samples:
 // I2C MPU6000/ICM20789/BMI160/BMI270/ICM20948 models, and an SPI model for
 // Bosch BMI055/BMI088/BMI160/BMI270 and ST LSM9DS0/LSM6DSV/ASM330 devices.

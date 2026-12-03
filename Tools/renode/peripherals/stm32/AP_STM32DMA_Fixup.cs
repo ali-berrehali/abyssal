@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 //
 // Fixes a stock-STM32DMA behaviour that corrupts Abyssal's UART RX:
 // each stream's internal memory offset ("dataOffset") only resets when

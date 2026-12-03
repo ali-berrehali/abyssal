@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 //
 // Adds the USART IDLE condition used by ChibiOS to harvest a partial
 // UART RX DMA buffer. STM32F7_USART models RXNE and DMA requests, but

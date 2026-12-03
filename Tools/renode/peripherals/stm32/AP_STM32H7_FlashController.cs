@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // STM32H7 flash programming fixup for CPU memory-write hooks.
 //
 // Renode's stock controller validates 32-byte write sequences, but writes from

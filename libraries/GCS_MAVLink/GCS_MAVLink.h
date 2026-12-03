@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 /// @file	GCS_MAVLink.h
 /// @brief	One size fits all header for MAVLink integration.
 #pragma once
@@ -48,6 +49,11 @@ typedef uint32_t mavlink_channel_mask_t;
 #define MAVLINK_MAX_PAYLOAD_LEN 255
 
 #include "include/mavlink/v2.0/mavlink_types.h"
+
+/// Autopilot type reported by Abyssal in MAVLink heartbeats. The value (3)
+/// is the autopilot type for this firmware in the MAVLink minimal dialect;
+/// the wire value is unchanged so ground stations still recognise it.
+constexpr uint8_t ABYSSAL_MAV_AUTOPILOT_TYPE = 3;
 
 /// MAVLink streams used for each telemetry port
 extern AP_HAL::UARTDriver	*mavlink_comm_port[MAVLINK_COMM_NUM_BUFFERS];

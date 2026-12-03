@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 //
 // Cortex-M DWT: a cycle counter following virtual CPU time, plus four
 // guest watchpoint comparators when the CPU supports them. Renode leaves the DWT block

@@ -65,7 +65,7 @@ python ./gst_rtsp_to_wx.py
 ### `gst_udp_to_rtsp.py`
 
 Convert a UDP stream to RTSP. This example is configured to use the same UDP
-pipeline provided by the Abyssal Gazebo [`GstCameraPlugin`](https://github.com/ArduPilot/ardupilot_gazebo?tab=readme-ov-file#3-streaming-camera-video). By converting the
+pipeline provided by the Abyssal Gazebo `GstCameraPlugin`. By converting the
 UDP stream to RTSP is may be consumed by multiple applications
 (e.g. a camera tracking algorithm and a GCS).
 

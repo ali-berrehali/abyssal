@@ -60,7 +60,7 @@ The ROS 2 tutorials contain more details regarding [ROS 2 workspaces](https://do
 
 ```bash
 cd ~/ros2_ws/src
-wget https://raw.githubusercontent.com/Abyssal/abyssal/master/Tools/ros2/ros2.repos
+wget https://raw.githubusercontent.com/ali-berrehali/abyssal/main/Tools/ros2/ros2.repos
 vcs import --recursive < ros2.repos
 ```
 
@@ -68,7 +68,7 @@ vcs import --recursive < ros2.repos
 
 ```bash
 cd ~/ros2_ws/src
-wget https://raw.githubusercontent.com/Abyssal/abyssal/master/Tools/ros2/ros2.jazzy.repos
+wget https://raw.githubusercontent.com/ali-berrehali/abyssal/main/Tools/ros2/ros2.jazzy.repos
 vcs import --recursive < ros2.jazzy.repos
 ```
 
@@ -135,7 +135,7 @@ The `ros2_macos.repos` includes additional dependencies to build:
 
 ```bash
 cd ~/ros2_ws/src
-wget https://raw.githubusercontent.com/Abyssal/abyssal/master/Tools/ros2/ros2_macos.repos
+wget https://raw.githubusercontent.com/ali-berrehali/abyssal/main/Tools/ros2/ros2_macos.repos
 vcs import --recursive < ros2_macos.repos
 ```
 

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Receiver and analyser for Abyssal NMEA output.
 using System;
 using System.Globalization;

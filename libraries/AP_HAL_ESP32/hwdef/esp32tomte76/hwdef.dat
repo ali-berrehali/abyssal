@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # This board is tomte76's version of esp32empty.h to work with an aliexpress WROOM32 devkit clone, mpu9255 spi, bmp280 i2c, micro sd on spi2 and NEO M8 clone on UART.
 
 define HAL_ESP32_BOARD_NAME "esp32-tomte76"

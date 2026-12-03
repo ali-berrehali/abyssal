@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 -- This script will preform a control surface doublet
 -- The desired axis to perform a doublet on is selected and started with a momentary switch
 -- The plane maintains trim conditions while the switch is activated using servo overrides
@@ -18,7 +19,7 @@ local DOUBLET_FUCNTION = 19 -- which control surface (SERVOx_FUNCTION) number wi
 local DOUBLET_MAGNITUDE = 6 -- defined out of 45 deg used for set_output_scaled
 local DOUBLET_TIME = 500 -- period of doublet signal in ms
 
--- flight mode numbers for plane https://mavlink.io/en/messages/ardupilotmega.html
+-- flight mode numbers for plane (see the MAVLink documentation)
 local MODE_MANUAL = 0
 local MODE_FBWA = 5
 local K_AILERON = 4

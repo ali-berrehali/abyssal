@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Register-pointer models for barometers used by the wider Abyssal hwdef
 // set. Each exposes a stable bench sample and the identity/status behavior
 // required by its production backend.

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # extra hwdef used by build_ci.sh's mavlink-deprecations target to
 # check that Abyssal can be built without using any work-in-progress,
 # deprecated or superseded MAVLink messages.  The generated MAVLink

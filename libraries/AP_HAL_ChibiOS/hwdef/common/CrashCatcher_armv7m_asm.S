@@ -15,6 +15,7 @@
  *
  * Adapted for Abyssal.
  */
+/* Copyright (C) 2026 Ali Berrehail */
 
 #include "CrashCatcher.h"
 #include "hwdef.h"

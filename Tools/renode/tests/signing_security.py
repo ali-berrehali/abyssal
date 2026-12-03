@@ -103,7 +103,7 @@ def check_embedded_bootloader(candidate):
 
 
 def generate_dialect():
-    output = OUTPUT / 'ardupilotmega_security'
+    output = OUTPUT / 'abyssal_security'
     run_checked([
         sys.executable,
         ROOT / 'modules' / 'mavlink' / 'pymavlink' / 'tools' / 'mavgen.py',
@@ -112,7 +112,7 @@ def generate_dialect():
         'ardupilotmega.xml',
     ])
     module_path = output.with_suffix('.py')
-    spec = importlib.util.spec_from_file_location('ardupilotmega_security', module_path)
+    spec = importlib.util.spec_from_file_location('abyssal_security', module_path)
     if spec is None or spec.loader is None:
         raise RuntimeError('failed to load generated MAVLink dialect')
     module = importlib.util.module_from_spec(spec)

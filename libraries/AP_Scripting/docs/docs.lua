@@ -2872,11 +2872,11 @@ function vehicle:get_likely_flying() end
 function vehicle:get_control_mode_reason() end
 
 --  Returns current vehicle mode by mode_number.
----@return integer -- mode number. Values for each vehcile type can be found here: https://mavlink.io/en/messages/ardupilotmega.html#PLANE_MODE
+---@return integer -- mode number. Values for each vehcile type can be found in the MAVLink documentation (PLANE_MODE)
 function vehicle:get_mode() end
 
 -- Attempts to change vehicle mode to mode_number. Returns true if successful, false if mode change is not successful.
----@param mode_number integer -- mode number values for each vehcile type can be found here: https://mavlink.io/en/messages/ardupilotmega.html#PLANE_MODE
+---@param mode_number integer -- mode number values for each vehcile type can be found in the MAVLink documentation (PLANE_MODE)
 ---@return boolean -- success
 function vehicle:set_mode(mode_number) end
 

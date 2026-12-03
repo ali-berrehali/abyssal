@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # set moddebug 2
 module load graph
 @graph timespan 30

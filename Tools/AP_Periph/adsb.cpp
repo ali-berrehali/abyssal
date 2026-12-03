@@ -81,7 +81,7 @@ void AP_Periph_FW::adsb_update(void)
         mavlink_heartbeat_t heartbeat {};
         mavlink_message_t msg;
         heartbeat.type = MAV_TYPE_GENERIC;
-        heartbeat.autopilot = MAV_AUTOPILOT_ARDUPILOTMEGA;
+        heartbeat.autopilot = ABYSSAL_MAV_AUTOPILOT_TYPE;
         auto len = mavlink_msg_heartbeat_encode_status(1,
                                                        MAV_COMP_ID_PERIPHERAL,
                                                        &adsb.status,

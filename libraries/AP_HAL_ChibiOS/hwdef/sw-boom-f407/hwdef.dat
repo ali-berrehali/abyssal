@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # MCU class and specific type
 MCU STM32F4xx STM32F407xx
 

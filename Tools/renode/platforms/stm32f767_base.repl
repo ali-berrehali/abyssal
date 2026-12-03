@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // STM32F767 platform built on Renode's F746 model. The peripheral maps are
 // compatible; these declarations add the F767 memory and serial/SPI blocks
 // used by Abyssal flight-controller hwdefs.

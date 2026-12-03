@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # ARM Cortex-Mx common makefile scripts and rules.
 ##############################################################################
 # Processing options coming from the upper Makefile.

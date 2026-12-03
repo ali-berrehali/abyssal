@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # setup for ProfiLED
 SERVO10_FUNCTION 132
 SERVO11_FUNCTION 129

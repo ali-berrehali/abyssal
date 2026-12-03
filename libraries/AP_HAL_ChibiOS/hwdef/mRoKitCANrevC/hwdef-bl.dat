@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 include ../f303-periph/hwdef-bl.inc
 
 # start as DNA

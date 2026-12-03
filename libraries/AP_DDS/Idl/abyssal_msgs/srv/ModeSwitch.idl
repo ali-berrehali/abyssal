@@ -10,9 +10,9 @@ module abyssal_msgs {
       @verbatim (language="comment", text=
         "This service requests the vehicle to switch its drive/flight mode" "\n"
         "mode : Set the value to the drive/flight mode to be used" "\n"
-        "Copter : https://mavlink.io/en/messages/ardupilotmega.html#COPTER_MODE" "\n"
-        "Rover  : https://mavlink.io/en/messages/ardupilotmega.html#ROVER_MODE" "\n"
-        "Plane  : https://mavlink.io/en/messages/ardupilotmega.html#PLANE_MODE")
+        "Copter : COPTER_MODE (see the MAVLink documentation)" "\n"
+        "Rover  : ROVER_MODE (see the MAVLink documentation)" "\n"
+        "Plane  : PLANE_MODE (see the MAVLink documentation)")
       uint8 mode;
     };
     @verbatim (language="comment", text=

@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Unix domain socket terminal for host-side Abyssal tools. Renode's stock
 // server terminal only accepts TCP port numbers.
 using System;

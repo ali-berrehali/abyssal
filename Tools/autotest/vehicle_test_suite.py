@@ -10056,9 +10056,9 @@ Also, ignores heartbeats not from our target system'''
 
     def install_mavlink_module(self, modulename="mavlink"):
         dest = os.path.join("scripts", "modules", modulename)
-        ardupilotmega_xml = os.path.join(self.rootdir(), "modules", "mavlink",
+        abyssal_xml = os.path.join(self.rootdir(), "modules", "mavlink",
                                          "message_definitions", "v1.0", "ardupilotmega.xml")
-        mavgen.mavgen(mavgen.Opts(output=dest, wire_protocol='2.0', language='Lua', validate=False), [ardupilotmega_xml])
+        mavgen.mavgen(mavgen.Opts(output=dest, wire_protocol='2.0', language='Lua', validate=False), [abyssal_xml])
         self.progress("Installed mavlink module")
 
     def install_script_content(self, scriptname, content):

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # Nick K on Discord
 
 define HAL_ESP32_BOARD_NAME "esp32s3devkit"

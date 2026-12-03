@@ -1,4 +1,5 @@
 #compdef autotest.py
+# Copyright (C) 2026 Ali Berrehail
 #autoload
 
 _ap_autotest() {

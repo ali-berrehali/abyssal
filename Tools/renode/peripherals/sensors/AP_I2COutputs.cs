@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Observable I2C RGB LED controllers for Abyssal notification backends.
 using System;
 using Antmicro.Renode.Peripherals.I2C;

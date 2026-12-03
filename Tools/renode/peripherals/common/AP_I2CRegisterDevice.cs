@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Reusable 8-bit register-pointer I2C peripheral for Abyssal sensor models.
 using System;
 using Antmicro.Renode.Peripherals.I2C;

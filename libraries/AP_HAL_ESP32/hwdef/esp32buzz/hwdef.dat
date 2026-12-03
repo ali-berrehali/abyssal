@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 define HAL_ESP32_BOARD_NAME "esp32-buzz"
 
 # SPI Buses; https://docs.espressif.com/projects/esp-idf/en/v5.3.4/esp32/api-reference/peripherals/spi_master.html

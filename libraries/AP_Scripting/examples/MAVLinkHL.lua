@@ -1,3 +1,4 @@
+-- Copyright (C) 2026 Ali Berrehail
 --[[
 Lua script to simulate a HL connection over a UART
 Setup:
@@ -440,7 +441,7 @@ hl2.target_distance = 0
 hl2.wp_num = 0
 hl2.failure_flags = 0
 hl2.type = gcs:frame_type()
-hl2.autopilot = 3 -- MAV_AUTOPILOT_ARDUPILOTMEGA
+hl2.autopilot = 3 -- ABYSSAL_MAV_AUTOPILOT_TYPE
 hl2.heading = 0
 hl2.target_heading = 0
 hl2.throttle = 0

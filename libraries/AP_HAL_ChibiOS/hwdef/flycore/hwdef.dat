@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 # hw definition file for processing by chibios_hwdef.py
 # for the flycore flight controller (STM32H743VIH6)
 

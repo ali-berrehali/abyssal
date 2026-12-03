@@ -11,7 +11,7 @@ from importlib import import_module
 from dataclasses import dataclass, astuple
 
 # MAVLink message sets included in Abyssal, determined manually via recursion
-# through https://mavlink.io/en/messages/ardupilotmega.html#mavlink-include-files
+# through the MAVLink documentation (mavlink-include-files)
 class MAVLinkDialect(StrEnum):
     # in subset, superset, unknown order, for correct links
     # supported values must match imported dialect names

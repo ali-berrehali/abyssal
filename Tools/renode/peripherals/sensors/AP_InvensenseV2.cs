@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // ICM-20649/ICM-20948-compatible SPI IMU for Abyssal's Invensense-v2
 // backend. It implements banked register access, checked-register readback,
 // reset/wake behavior, and a FIFO of physics-driven samples at 1125 Hz /

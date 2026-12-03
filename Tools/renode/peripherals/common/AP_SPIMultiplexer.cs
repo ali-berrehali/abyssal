@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Renode's generic SPI multiplexer defaults its GPIO chip selects to active
 // high. Abyssal STM32 hwdefs use active-low GPIO chip selects, so configure
 // every possible input before platform wiring supplies its initial level.

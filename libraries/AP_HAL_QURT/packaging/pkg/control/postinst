@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2026 Ali Berrehail
 
 # Detect the platform for platform-specific APM setup
 PLATFORM=$(/usr/bin/voxl-platform 2>/dev/null || true)

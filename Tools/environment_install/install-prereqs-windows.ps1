@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Ali Berrehail
 #Powershell script to download and configure the APM SITL environment
 
 Import-Module BitsTransfer

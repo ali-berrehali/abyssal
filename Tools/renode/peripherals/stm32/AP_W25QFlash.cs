@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Ali Berrehail
 // Winbond W25Q flash adapter for Renode's STM32H7 QuadSPI controller.
 //
 // Dummy clocks belong to the controller transaction and do not transfer a
